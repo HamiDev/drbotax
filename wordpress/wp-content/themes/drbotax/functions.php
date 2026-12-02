@@ -15,4 +15,5 @@ require get_template_directory() . '/inc/inline-css.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/cart.php';
 require get_template_directory() . '/inc/product-categories.php';
+require get_template_directory() . '/inc/banner.php';
 require get_template_directory() . '/inc/customizer.php';

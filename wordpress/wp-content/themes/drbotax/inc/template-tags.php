@@ -181,28 +181,6 @@ function drbotax_login_title() {
 }
 
 /**
- * Hero button destination. An empty Customizer URL points at the shop.
- *
- * @return string
- */
-function drbotax_hero_button_url() {
-	$url = (string) drbotax_mod( 'hero_button_url' );
-
-	if ( '' !== $url ) {
-		return $url;
-	}
-
-	if ( function_exists( 'wc_get_page_permalink' ) ) {
-		$shop = wc_get_page_permalink( 'shop' );
-		if ( is_string( $shop ) && '' !== $shop ) {
-			return $shop;
-		}
-	}
-
-	return home_url( '/' );
-}
-
-/**
  * Footer copyright line.
  *
  * @return string

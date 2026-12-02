@@ -4,7 +4,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: var(--z-header);
-  background: var(--color-surface);
+  background: var(--color-primary-50);
   border-block-end: var(--line-width) solid var(--color-line);
   overflow: visible;
 }
@@ -18,7 +18,7 @@
   max-height: var(--header-announcement-max-height);
   overflow: hidden;
   padding-block: var(--space-xs);
-  background: var(--color-primary-50);
+  background: var(--color-primary-100);
   color: var(--color-muted);
 }
 
