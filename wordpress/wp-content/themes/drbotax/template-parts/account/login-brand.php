@@ -18,8 +18,8 @@ $drbotax_name = drbotax_site_name();
 				class="login-panel__logo"
 				src="<?php echo esc_url( drbotax_default_logo_url() ); ?>"
 				alt="<?php echo esc_attr( $drbotax_name ); ?>"
-				width="200"
-				height="67"
+				width="1024"
+				height="460"
 				decoding="async"
 			>
 		</a>

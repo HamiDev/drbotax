@@ -43,8 +43,8 @@ $drbotax_cart_count    = drbotax_cart_count();
 						class="site-header__logo"
 						src="<?php echo esc_url( drbotax_default_logo_url() ); ?>"
 						alt="<?php echo esc_attr( $drbotax_name ); ?>"
-						width="80"
-						height="80"
+						width="1024"
+						height="460"
 						decoding="async"
 					>
 				</a>
