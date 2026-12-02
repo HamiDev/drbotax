@@ -123,7 +123,7 @@ function drbotax_choice_value( $key ) {
  */
 function drbotax_font_value( $key ) {
 	$defaults = drbotax_get_defaults();
-	$fallback = isset( $defaults[ $key ] ) ? $defaults[ $key ] : 'Vazirmatn';
+	$fallback = isset( $defaults[ $key ] ) ? $defaults[ $key ] : 'Arad';
 	$value    = drbotax_sanitize_font_family( get_theme_mod( 'drbotax_' . $key, $fallback ) );
 
 	return '' !== $value ? $value : $fallback;

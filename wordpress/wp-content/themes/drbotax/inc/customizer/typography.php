@@ -17,7 +17,7 @@ function drbotax_customize_typography( $wp_customize ) {
 		'drbotax_typography',
 		array(
 			'title'       => __( 'Typography', 'drbotax' ),
-			'description' => __( 'Use the family name of an installed font. The theme includes Vazirmatn.', 'drbotax' ),
+			'description' => __( 'Use the family name of an installed font. The theme includes Arad.', 'drbotax' ),
 			'priority'    => 40,
 		)
 	);

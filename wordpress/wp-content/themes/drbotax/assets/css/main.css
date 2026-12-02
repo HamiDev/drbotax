@@ -58,7 +58,7 @@
 }
 
 :root {
-  --font-main: "Vazirmatn", "Tahoma", sans-serif;
+  --font-main: "Arad", "Tahoma", sans-serif;
   --font-size-base: 1.125rem;
   --font-size-small: 0.875rem;
   --font-size-brand: 1.75rem;
@@ -143,18 +143,11 @@ ol {
 }
 
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Arad";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 1000;
   font-display: swap;
-  src: url("../fonts/vazirmatn/vazirmatn-fd-regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/vazirmatn/vazirmatn-fd-bold.woff2") format("woff2");
+  src: url("../fonts/arad/AradFDVF.woff2") format("woff2");
 }
 body {
   color: var(--color-ink);

@@ -1,18 +1,10 @@
-// Vazirmatn Farsi Digits (OFL). Full family, Persian numerals. Files live in assets/fonts.
+// Arad Farsi Digits (OFL). Variable family, Persian numerals. File lives in assets/fonts.
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Arad";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 1000;
   font-display: swap;
-  src: url("../fonts/vazirmatn/vazirmatn-fd-regular.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Vazirmatn";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/vazirmatn/vazirmatn-fd-bold.woff2") format("woff2");
+  src: url("../fonts/arad/AradFDVF.woff2") format("woff2");
 }
 
 body {

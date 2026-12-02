@@ -20,7 +20,7 @@ function drbotax_get_defaults() {
 		'color_gold'      => '#a68456',
 		'color_line'      => '#eadfd6',
 		'color_surface'  => '#ffffff',
-		'font_main'       => 'Vazirmatn',
+		'font_main'       => 'Arad',
 		'font_size_base'  => '1.125rem',
 		'button_radius'   => '2px',
 		'content_width'   => '1120px',

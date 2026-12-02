@@ -84,12 +84,11 @@ function drbotax_enqueue_login_background() {
 }
 
 /**
- * Preload Vazirmatn Farsi Digits for body and bold text.
+ * Preload Arad Farsi Digits, the variable face used for all text.
  */
 function drbotax_preload_fonts() {
 	$files = array(
-		'/assets/fonts/vazirmatn/vazirmatn-fd-regular.woff2',
-		'/assets/fonts/vazirmatn/vazirmatn-fd-bold.woff2',
+		'/assets/fonts/arad/AradFDVF.woff2',
 	);
 
 	foreach ( $files as $file ) {

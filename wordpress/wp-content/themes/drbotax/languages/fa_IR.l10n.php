@@ -120,7 +120,7 @@ return array(
 		'Two'                          => 'دو',
 		'Typography'                   => 'تایپوگرافی',
 		'Update profile and password'  => 'به‌روزرسانی پروفایل و رمز عبور',
-		'Use the family name of an installed font. The theme includes Vazirmatn.' => 'نام قلم نصب‌شده را بنویسید. این پوسته وزیرمتن را همراه دارد.',
+		'Use the family name of an installed font. The theme includes Arad.' => 'نام قلم نصب‌شده را بنویسید. این پوسته آراد را همراه دارد.',
 		'Username'                     => 'نام کاربری',
 		'View and track recent orders' => 'مشاهده و پیگیری سفارش‌های اخیر',
 		'View product'                 => 'مشاهده محصول',
