@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Register the announcement bar. The logo lives under Site Identity.
+ * Register the utility notes. The logo lives under Site Identity.
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager.
  */
@@ -25,9 +25,18 @@ function drbotax_customize_header( $wp_customize ) {
 	drbotax_register_text(
 		$wp_customize,
 		'header_announcement',
-		__( 'Announcement', 'drbotax' ),
+		__( 'Shipping note', 'drbotax' ),
 		'drbotax_header',
 		'text',
-		__( 'Shown in a slim bar above the menu. Leave empty to hide it.', 'drbotax' )
+		__( 'Shown at the start of the bar above the menu. Leave empty to hide it.', 'drbotax' )
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'header_support',
+		__( 'Support note', 'drbotax' ),
+		'drbotax_header',
+		'text',
+		__( 'Shown at the end of the bar above the menu. Leave empty to hide it.', 'drbotax' )
 	);
 }

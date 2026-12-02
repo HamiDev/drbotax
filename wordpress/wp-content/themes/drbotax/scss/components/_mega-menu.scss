@@ -153,12 +153,13 @@
     box-shadow: 0 var(--space-xs) var(--space-m) color-mix(in srgb, var(--color-ink) 8%, transparent);
   }
 
-  // Invisible bridge so the pointer can travel from the trigger into the panel.
-  .mega-menu::before {
+  // Bridge only under the trigger, so the open panel does not cover sibling links.
+  .primary-menu > .menu-item.drbotax-mega > a::before {
     content: "";
     position: absolute;
+    z-index: var(--z-menu);
     inset-inline: 0;
-    inset-block-end: 100%;
+    inset-block-start: 100%;
     height: var(--space-m);
   }
 

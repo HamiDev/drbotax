@@ -1,16 +1,17 @@
 <?php
 /**
- * Site header: announcement, brand, search, account actions, and navigation.
+ * Site header: utility notes, brand, search, account actions, and navigation.
  *
  * @package Drbotax
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_announcement = trim( (string) drbotax_mod( 'header_announcement' ) );
-$drbotax_name         = drbotax_site_name();
-$drbotax_logged_in    = is_user_logged_in();
-$drbotax_account_url  = '';
+$drbotax_shipping    = trim( (string) drbotax_mod( 'header_announcement' ) );
+$drbotax_support     = trim( (string) drbotax_mod( 'header_support' ) );
+$drbotax_name        = drbotax_site_name();
+$drbotax_logged_in   = is_user_logged_in();
+$drbotax_account_url = '';
 
 if ( function_exists( 'wc_get_page_permalink' ) ) {
 	$drbotax_account = wc_get_page_permalink( 'myaccount' );
@@ -29,8 +30,23 @@ $drbotax_account_label = $drbotax_logged_in
 $drbotax_cart_count    = drbotax_cart_count();
 ?>
 <header class="site-header">
-	<?php if ( '' !== $drbotax_announcement ) : ?>
-		<p class="site-header__announcement"><?php echo esc_html( $drbotax_announcement ); ?></p>
+	<?php if ( '' !== $drbotax_shipping || '' !== $drbotax_support ) : ?>
+		<div class="site-header__announcement">
+			<div class="wrap site-header__utility">
+				<?php if ( '' !== $drbotax_shipping ) : ?>
+					<p class="site-header__utility-note">
+						<span class="icon-Truck" aria-hidden="true"></span>
+						<span><?php echo esc_html( $drbotax_shipping ); ?></span>
+					</p>
+				<?php endif; ?>
+				<?php if ( '' !== $drbotax_support ) : ?>
+					<p class="site-header__utility-note site-header__utility-note--end">
+						<span class="icon-Headset" aria-hidden="true"></span>
+						<span><?php echo esc_html( $drbotax_support ); ?></span>
+					</p>
+				<?php endif; ?>
+			</div>
+		</div>
 	<?php endif; ?>
 
 	<div class="wrap site-header__bar">
