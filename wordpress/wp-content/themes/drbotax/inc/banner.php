@@ -26,6 +26,7 @@ function drbotax_banner_default_image( $index ) {
 	$files = array(
 		1 => 'banner-1.webp',
 		2 => 'banner-2.webp',
+		3 => 'banner-3.webp',
 	);
 
 	if ( ! isset( $files[ $index ] ) ) {
@@ -73,7 +74,7 @@ function drbotax_banner_side( $index ) {
 /**
  * One slide from a slot, or null when the slot has no image.
  *
- * Slots 1 and 2 fall back to theme photographs. Later slots stay empty.
+ * Slots 1 through 3 fall back to theme photographs. Later slots stay empty.
  *
  * @param int $index Slot number, starting at 1.
  * @return array{desktop: string, mobile: string, alt: string, url: string, title: string, text: string, side: string}|null
