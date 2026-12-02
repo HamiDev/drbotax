@@ -16,7 +16,7 @@ function drbotax_get_defaults() {
 	return array(
 		'color_ink'       => '#241816',
 		'color_paper'     => '#faf6f3',
-		'color_accent'    => '#8c3d4e',
+		'color_accent'    => '#c10262',
 		'color_gold'      => '#a68456',
 		'color_line'      => '#eadfd6',
 		'color_surface'  => '#ffffff',

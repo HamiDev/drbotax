@@ -32,5 +32,5 @@ printf(
 - Read presentation settings with `get_theme_mod()`. Seed defaults in the Customizer and in `abstracts/_colors.scss`.
 
 ```php
-$accent = get_theme_mod( 'drbotax_color_accent', '#8c3d4e' );
+$accent = get_theme_mod( 'drbotax_color_accent', '#c10262' );
 ```

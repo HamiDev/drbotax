@@ -1,12 +1,64 @@
 :root {
+  // Brand surfaces. The Customizer overrides these.
   --color-ink: #241816;
   --color-paper: #faf6f3;
-  --color-accent: #8c3d4e;
+  --color-accent: #c10262;
   --color-gold: #a68456;
   --color-line: #eadfd6;
+  --color-surface: #ffffff;
+
+  // Primary scale. Step 500 is the brand magenta, #c10262.
+  --color-primary-50: #fff1f4;
+  --color-primary-100: #ffe2e9;
+  --color-primary-200: #ffc6d4;
+  --color-primary-300: #f597b2;
+  --color-primary-400: #dc5685;
+  --color-primary-500: #c10262;
+  --color-primary-600: #990046;
+  --color-primary-700: #780034;
+  --color-primary-800: #590024;
+  --color-primary-900: #3d0017;
+  --color-primary-950: #29000d;
+  --color-primary: var(--color-primary-500);
+
+  // Green scale. Step 600 is the green that stays readable on paper.
+  --color-green-50: #dbfbe5;
+  --color-green-100: #c6f5d5;
+  --color-green-200: #abe9bf;
+  --color-green-300: #7ecc9a;
+  --color-green-400: #55ae78;
+  --color-green-500: #2b8f58;
+  --color-green-600: #097341;
+  --color-green-700: #005a30;
+  --color-green-800: #004221;
+  --color-green-900: #002d15;
+  --color-green-950: #011c0c;
+  --color-green: var(--color-green-600);
+
+  // Blue scale. Step 600 is the blue that stays readable on paper.
+  --color-blue-50: #e3f4ff;
+  --color-blue-100: #d0eaff;
+  --color-blue-200: #b7dbff;
+  --color-blue-300: #8ebaf4;
+  --color-blue-400: #6395d3;
+  --color-blue-500: #4073b3;
+  --color-blue-600: #2c5c96;
+  --color-blue-700: #1d4576;
+  --color-blue-800: #143359;
+  --color-blue-900: #0b223e;
+  --color-blue-950: #051427;
+  --color-blue: var(--color-blue-600);
+
+  // Roles for notices and status. Soft is a background, line is a border.
+  --color-success: var(--color-green-700);
+  --color-success-soft: var(--color-green-50);
+  --color-success-line: var(--color-green-200);
+  --color-info: var(--color-blue-700);
+  --color-info-soft: var(--color-blue-50);
+  --color-info-line: var(--color-blue-200);
+
   --color-muted: color-mix(in srgb, var(--color-ink) 64%, var(--color-paper));
   --color-blush: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface));
-  --color-surface: #ffffff;
   --shadow-rest: 0 0 0 transparent;
   --shadow-soft: 0 16px 40px color-mix(in srgb, var(--color-ink) 8%, transparent);
   --shadow-lift: 0 12px 28px color-mix(in srgb, var(--color-ink) 10%, transparent);
