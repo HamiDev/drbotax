@@ -212,6 +212,22 @@ label.bottom-nav__item {
   object-fit: contain;
 }
 
+// The active dot stays out of flow so showing it never changes the bar height.
+.bottom-nav__glyph::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - (var(--space-2xs) / 2));
+  inset-inline-start: 50%;
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  margin-inline-start: calc(var(--space-2xs) / -2);
+  border-radius: var(--radius-pill);
+  background: currentcolor;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.4);
+}
+
 .bottom-nav__item.is-current,
 .bottom-nav__toggle:checked ~ .bottom-nav__bar .bottom-nav__item--shop {
   color: var(--color-accent);
@@ -219,11 +235,8 @@ label.bottom-nav__item {
 
 .bottom-nav__item.is-current .bottom-nav__glyph::after,
 .bottom-nav__toggle:checked ~ .bottom-nav__bar .bottom-nav__item--shop .bottom-nav__glyph::after {
-  content: "";
-  width: var(--space-2xs);
-  height: var(--space-2xs);
-  border-radius: var(--radius-pill);
-  background: currentcolor;
+  opacity: 1;
+  transform: scale(1);
 }
 
 .bottom-nav__logo.is-current {
@@ -285,6 +298,16 @@ body.admin-bar .bottom-nav__sheet {
 }
 
 @include mix.motion {
+  .bottom-nav__item {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .bottom-nav__glyph::after {
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
   .bottom-nav__backdrop {
     transition:
       opacity var(--duration-base) var(--ease-out),
