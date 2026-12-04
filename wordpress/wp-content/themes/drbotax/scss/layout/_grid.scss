@@ -9,10 +9,26 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// WooCommerce clearfix pseudos become grid items and steal columns.
+.woocommerce ul.products.product-grid::before,
+.woocommerce ul.products.product-grid::after,
+.woocommerce-page ul.products.product-grid::before,
+.woocommerce-page ul.products.product-grid::after {
+  content: none;
+  display: none;
 }
 
 .product-grid > li {
   display: flex;
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
   min-width: 0;
 }
 

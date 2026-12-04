@@ -1,0 +1,103 @@
+// WooCommerce store notice and status notices (info / message / error).
+
+.store-notices {
+  padding-block-start: var(--space-m);
+}
+
+.woocommerce-store-notice,
+p.demo_store {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: calc(var(--z-drawer) - 1);
+  display: none;
+  margin: 0;
+  width: 100%;
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  border: 0;
+  box-shadow: none;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-family: var(--font-main);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+  text-align: center;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.woocommerce-store-notice__dismiss-link {
+  margin-inline-start: var(--space-s);
+  color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-paper);
+  }
+}
+
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+  position: relative;
+  margin-block: 0 var(--space-m);
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-soft);
+  border-top: var(--line-width) solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-main);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+  list-style: none;
+  width: auto;
+  word-wrap: break-word;
+
+  &::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  li {
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+    list-style: none !important;
+  }
+
+  .button {
+    float: none;
+    margin-block-start: var(--space-xs);
+  }
+}
+
+.woocommerce-info {
+  border-color: var(--color-info-line);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.woocommerce-message {
+  border-color: var(--color-success-line);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.woocommerce-error {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper));
+  color: var(--color-ink);
+}

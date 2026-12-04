@@ -27,9 +27,10 @@ function drbotax_customize_layout( $wp_customize ) {
 		__( 'Content width', 'drbotax' ),
 		'drbotax_layout',
 		array(
-			'960px'  => __( 'Narrow', 'drbotax' ),
 			'1120px' => __( 'Standard', 'drbotax' ),
 			'1280px' => __( 'Wide', 'drbotax' ),
+			'1440px' => __( 'Extra wide', 'drbotax' ),
+			'1600px' => __( 'Full', 'drbotax' ),
 		)
 	);
 

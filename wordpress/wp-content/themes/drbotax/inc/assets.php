@@ -41,6 +41,7 @@ function drbotax_enqueue_assets() {
 	drbotax_enqueue_login_background();
 	drbotax_enqueue_home_category_scripts();
 	drbotax_enqueue_banner_scripts();
+	drbotax_enqueue_shop_scripts();
 
 	$header_script = get_template_directory() . '/assets/js/header.js';
 	$mega_script   = get_template_directory() . '/assets/js/mega-menu.js';
@@ -123,6 +124,34 @@ function drbotax_enqueue_banner_scripts() {
 		get_template_directory_uri() . '/assets/js/banner.js',
 		array( 'drbotax-keen-slider' ),
 		file_exists( $banner_path ) ? (string) filemtime( $banner_path ) : '0.1.0',
+		true
+	);
+}
+
+/**
+ * Filter drawer controls on shop and product taxonomy archives.
+ */
+function drbotax_enqueue_shop_scripts() {
+	if ( ! function_exists( 'drbotax_is_shop_catalog' ) || ! drbotax_is_shop_catalog() ) {
+		return;
+	}
+
+	$drawer_path = get_template_directory() . '/assets/js/filter-drawer.js';
+	$price_path  = get_template_directory() . '/assets/js/price-filter.js';
+
+	wp_enqueue_script(
+		'drbotax-filter-drawer',
+		get_template_directory_uri() . '/assets/js/filter-drawer.js',
+		array(),
+		file_exists( $drawer_path ) ? (string) filemtime( $drawer_path ) : '0.1.0',
+		true
+	);
+
+	wp_enqueue_script(
+		'drbotax-price-filter',
+		get_template_directory_uri() . '/assets/js/price-filter.js',
+		array(),
+		file_exists( $price_path ) ? (string) filemtime( $price_path ) : '0.1.0',
 		true
 	);
 }

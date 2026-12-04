@@ -57,6 +57,12 @@
     }
   }
 
+  .product-card__cart {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
   // Header size motion only after boot, so first paint is not animated.
   .site-header.is-ready .site-header__announcement {
     transition:

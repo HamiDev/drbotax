@@ -23,7 +23,7 @@ function drbotax_get_defaults() {
 		'font_main'       => 'Arad',
 		'font_size_base'  => '1.125rem',
 		'button_radius'   => '2px',
-		'content_width'   => '1120px',
+		'content_width'   => '1440px',
 		'product_columns' => '4',
 		'space_unit'      => '0.5rem',
 	);
@@ -38,7 +38,7 @@ function drbotax_choice_map() {
 	return array(
 		'font_size_base'  => array( '1rem', '1.0625rem', '1.125rem', '1.25rem' ),
 		'button_radius'   => array( '0px', '2px', '4px', '999px' ),
-		'content_width'   => array( '960px', '1120px', '1280px' ),
+		'content_width'   => array( '1120px', '1280px', '1440px', '1600px' ),
 		'product_columns' => array( '2', '3', '4' ),
 		'space_unit'      => array( '0.4rem', '0.5rem', '0.6rem' ),
 	);

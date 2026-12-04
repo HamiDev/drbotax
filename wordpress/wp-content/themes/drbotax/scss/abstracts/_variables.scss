@@ -16,8 +16,9 @@
   --space-l: calc(var(--space-unit) * 5);
   --space-xl: calc(var(--space-unit) * 8);
   --space-2xl: calc(var(--space-unit) * 13);
-  --content-width: 1120px;
+  --content-width: 1440px;
   --product-columns: 4;
+  --shop-filter-width: 18rem;
   --button-radius: 2px;
   --radius-soft: 1.25rem;
   --radius-panel: 1.75rem;
@@ -39,4 +40,5 @@
   --z-menu: 2;
   --z-header: 10;
   --z-skip: 20;
+  --z-drawer: 30;
 }

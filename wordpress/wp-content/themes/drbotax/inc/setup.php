@@ -54,7 +54,7 @@ function drbotax_setup() {
 		)
 	);
 
-	$GLOBALS['content_width'] = 1120;
+	$GLOBALS['content_width'] = 1440;
 }
 
 /**
