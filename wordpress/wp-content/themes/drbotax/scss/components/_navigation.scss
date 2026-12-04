@@ -79,7 +79,7 @@
   list-style: none;
 }
 
-@include bp.wide {
+@include bp.narrow {
   .primary-nav {
     display: flex;
     justify-content: center;

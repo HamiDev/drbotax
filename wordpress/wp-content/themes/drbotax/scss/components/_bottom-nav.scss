@@ -330,7 +330,7 @@ body.admin-bar .bottom-nav__sheet {
   }
 }
 
-@include bp.wide {
+@include bp.narrow {
   :root {
     --bottom-nav-clearance: 0px;
   }
