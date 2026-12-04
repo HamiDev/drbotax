@@ -1,12 +1,27 @@
 .drbotax a.button,
-.drbotax button.button {
+.drbotax button.button,
+.drbotax input.button,
+.drbotax .button.alt,
+.drbotax .wp-element-button,
+.drbotax .wp-block-button__link,
+.drbotax .wc-block-components-button,
+.drbotax .wc-block-components-button:not(.is-link),
+.drbotax .woocommerce a.button,
+.drbotax .woocommerce button.button,
+.drbotax .woocommerce input.button,
+.drbotax .woocommerce a.button.alt,
+.drbotax .woocommerce button.button.alt,
+.drbotax .woocommerce input.button.alt,
+.drbotax .woocommerce-cart .wc-proceed-to-checkout a.checkout-button,
+.drbotax .return-to-shop .button,
+.drbotax .woocommerce .return-to-shop .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
   margin: 0;
   border: var(--line-width) solid var(--color-accent);
-  border-radius: var(--button-radius);
+  border-radius: var(--radius-pill);
   padding: var(--space-s) var(--space-m);
   background: var(--color-accent);
   color: var(--color-paper);
@@ -15,6 +30,48 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
+}
+
+.drbotax a.button:hover,
+.drbotax button.button:hover,
+.drbotax input.button:hover,
+.drbotax .button.alt:hover,
+.drbotax .wp-element-button:hover,
+.drbotax .wp-block-button__link:hover,
+.drbotax .wc-block-components-button:hover,
+.drbotax .wc-block-components-button:not(.is-link):hover,
+.drbotax .woocommerce a.button:hover,
+.drbotax .woocommerce button.button:hover,
+.drbotax .woocommerce input.button:hover,
+.drbotax .woocommerce a.button.alt:hover,
+.drbotax .woocommerce button.button.alt:hover,
+.drbotax .woocommerce input.button.alt:hover,
+.drbotax .woocommerce-cart .wc-proceed-to-checkout a.checkout-button:hover,
+.drbotax .return-to-shop .button:hover,
+.drbotax .woocommerce .return-to-shop .button:hover,
+.drbotax a.button:focus-visible,
+.drbotax button.button:focus-visible,
+.drbotax input.button:focus-visible,
+.drbotax .button.alt:focus-visible,
+.drbotax .wp-element-button:focus-visible,
+.drbotax .wp-block-button__link:focus-visible,
+.drbotax .wc-block-components-button:focus-visible,
+.drbotax .wc-block-components-button:not(.is-link):focus-visible,
+.drbotax .woocommerce a.button:focus-visible,
+.drbotax .woocommerce button.button:focus-visible,
+.drbotax .woocommerce input.button:focus-visible,
+.drbotax .woocommerce a.button.alt:focus-visible,
+.drbotax .woocommerce button.button.alt:focus-visible,
+.drbotax .woocommerce input.button.alt:focus-visible,
+.drbotax .woocommerce-cart .wc-proceed-to-checkout a.checkout-button:focus-visible,
+.drbotax .return-to-shop .button:focus-visible,
+.drbotax .woocommerce .return-to-shop .button:focus-visible,
+.drbotax a.button:visited,
+.drbotax .wp-element-button:visited,
+.drbotax .wp-block-button__link:visited,
+.drbotax .woocommerce a.button:visited,
+.drbotax .wc-block-components-button:visited {
+  color: var(--color-paper);
 }
 
 .drbotax a.button--quiet,
