@@ -107,6 +107,63 @@ function drbotax_build_product_category_branch( array $by_parent, $parent_id ) {
 }
 
 /**
+ * Top-level product categories for the landing page carousel.
+ *
+ * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>
+ */
+function drbotax_get_home_product_categories() {
+	$categories = array();
+	$tree       = drbotax_get_product_category_tree();
+
+	drbotax_collect_home_product_categories( $tree, $categories );
+
+	if ( count( $categories ) < 4 ) {
+		foreach ( $tree as $node ) {
+			if ( empty( $node['children'] ) || ! is_array( $node['children'] ) ) {
+				continue;
+			}
+
+			drbotax_collect_home_product_categories( $node['children'], $categories );
+		}
+	}
+
+	return array_slice( $categories, 0, 12 );
+}
+
+/**
+ * Collect unique category nodes for the landing page section.
+ *
+ * @param array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}> $nodes       Candidate nodes.
+ * @param array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}> $categories Collected nodes.
+ */
+function drbotax_collect_home_product_categories( array $nodes, array &$categories ) {
+	$seen_ids = array();
+
+	foreach ( $categories as $category ) {
+		if ( empty( $category['term'] ) || ! $category['term'] instanceof WP_Term ) {
+			continue;
+		}
+
+		$seen_ids[] = (int) $category['term']->term_id;
+	}
+
+	foreach ( $nodes as $node ) {
+		if ( empty( $node['term'] ) || ! $node['term'] instanceof WP_Term ) {
+			continue;
+		}
+
+		$term_id = (int) $node['term']->term_id;
+
+		if ( in_array( $term_id, $seen_ids, true ) ) {
+			continue;
+		}
+
+		$categories[] = $node;
+		$seen_ids[]   = $term_id;
+	}
+}
+
+/**
  * Append mega menu markup to Primary items marked with the drbotax-mega class.
  *
  * @param string   $item_output Item HTML.

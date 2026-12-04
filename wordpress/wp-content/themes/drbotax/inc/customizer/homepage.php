@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Register banner slides and the featured heading.
+ * Register banner slides and homepage section headings.
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager.
  */
@@ -83,6 +83,7 @@ function drbotax_customize_homepage( $wp_customize ) {
 		);
 	}
 
+	drbotax_register_text( $wp_customize, 'categories_heading', __( 'Category section heading', 'drbotax' ), 'drbotax_homepage' );
 	drbotax_register_text( $wp_customize, 'featured_heading', __( 'Featured heading', 'drbotax' ), 'drbotax_homepage' );
 }
 

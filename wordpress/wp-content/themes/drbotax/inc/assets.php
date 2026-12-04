@@ -39,6 +39,7 @@ function drbotax_enqueue_assets() {
 	);
 
 	drbotax_enqueue_login_background();
+	drbotax_enqueue_home_category_scripts();
 	drbotax_enqueue_banner_scripts();
 
 	$header_script = get_template_directory() . '/assets/js/header.js';
@@ -62,6 +63,46 @@ function drbotax_enqueue_assets() {
 }
 
 /**
+ * Keen Slider vendor script used by homepage sliders.
+ */
+function drbotax_enqueue_keen_slider() {
+	$keen_path = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
+
+	wp_enqueue_script(
+		'drbotax-keen-slider',
+		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
+		array(),
+		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '6.8.6',
+		true
+	);
+}
+
+/**
+ * Keen Slider and the landing-page category carousel.
+ */
+function drbotax_enqueue_home_category_scripts() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	if ( count( drbotax_get_home_product_categories() ) < 2 ) {
+		return;
+	}
+
+	$script_path = get_template_directory() . '/assets/js/category-carousel.js';
+
+	drbotax_enqueue_keen_slider();
+
+	wp_enqueue_script(
+		'drbotax-category-carousel',
+		get_template_directory_uri() . '/assets/js/category-carousel.js',
+		array( 'drbotax-keen-slider' ),
+		file_exists( $script_path ) ? (string) filemtime( $script_path ) : '0.1.0',
+		true
+	);
+}
+
+/**
  * Keen Slider and the banner controls, only when the front page has more than one slide.
  */
 function drbotax_enqueue_banner_scripts() {
@@ -73,16 +114,9 @@ function drbotax_enqueue_banner_scripts() {
 		return;
 	}
 
-	$keen_path   = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
 	$banner_path = get_template_directory() . '/assets/js/banner.js';
 
-	wp_enqueue_script(
-		'drbotax-keen-slider',
-		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
-		array(),
-		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '6.8.6',
-		true
-	);
+	drbotax_enqueue_keen_slider();
 
 	wp_enqueue_script(
 		'drbotax-banner',

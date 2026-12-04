@@ -52,6 +52,7 @@ function drbotax_choice_map() {
 function drbotax_get_content_defaults() {
 	return array(
 		'featured_heading'         => __( 'Selected for you', 'drbotax' ),
+		'categories_heading'       => __( 'Product categories', 'drbotax' ),
 		'banner_title_1'           => __( 'Color, in a quieter light', 'drbotax' ),
 		'banner_text_1'            => __( 'Scent, shade, and care, side by side.', 'drbotax' ),
 		'banner_title_2'           => __( 'Care, kept light', 'drbotax' ),
