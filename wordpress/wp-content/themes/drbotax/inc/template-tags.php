@@ -246,6 +246,7 @@ function drbotax_footer_menu( $location, $title ) {
 				'menu_id'        => 'footer-menu-' . $location,
 				'depth'          => 1,
 				'fallback_cb'    => false,
+				'link_before'    => '<span class="icon-CaretDown-1" aria-hidden="true"></span>',
 			)
 		);
 
@@ -267,7 +268,7 @@ function drbotax_footer_menu( $location, $title ) {
 				}
 
 				printf(
-					'<li class="menu-item"><a href="%1$s">%2$s</a></li>',
+					'<li class="menu-item"><a href="%1$s"><span class="icon-CaretDown-1" aria-hidden="true"></span>%2$s</a></li>',
 					esc_url( $link['url'] ),
 					esc_html( $link['title'] )
 				);
