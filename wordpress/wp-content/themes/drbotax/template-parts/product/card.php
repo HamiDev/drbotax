@@ -23,7 +23,11 @@ if ( $drbotax_simple ) {
 	$drbotax_action_label = $drbotax_product->add_to_cart_text();
 } else {
 	$drbotax_action_url   = $drbotax_permalink;
-	$drbotax_action_label = __( 'View product', 'drbotax' );
+	$drbotax_action_label = sprintf(
+		/* translators: %s: product name. */
+		__( 'View %s', 'drbotax' ),
+		$drbotax_name
+	);
 }
 
 $drbotax_availability = $drbotax_product->get_availability();
@@ -46,16 +50,73 @@ if ( '' === $drbotax_stock_label ) {
 	}
 }
 
-$drbotax_price = $drbotax_product->get_price_html();
+$drbotax_price   = $drbotax_product->get_price_html();
+$drbotax_sku     = trim( (string) $drbotax_product->get_sku() );
+$drbotax_summary = trim( wp_strip_all_tags( $drbotax_product->get_short_description() ) );
+$drbotax_attrs   = drbotax_product_visible_traits( $drbotax_product );
+
+if ( function_exists( 'mb_substr' ) && function_exists( 'mb_strlen' ) ) {
+	if ( mb_strlen( $drbotax_summary ) > 120 ) {
+		$drbotax_summary = rtrim( mb_substr( $drbotax_summary, 0, 117 ) ) . '…';
+	}
+} elseif ( strlen( $drbotax_summary ) > 120 ) {
+	$drbotax_summary = rtrim( substr( $drbotax_summary, 0, 117 ) ) . '…';
+}
+
+$drbotax_image_id = $drbotax_product->get_image_id();
+$drbotax_image    = '';
+
+if ( $drbotax_image_id ) {
+	$drbotax_image = wp_get_attachment_image(
+		$drbotax_image_id,
+		'large',
+		false,
+		array(
+			'class'    => 'product-card__image',
+			'alt'      => $drbotax_name,
+			'loading'  => 'lazy',
+			'decoding' => 'async',
+		)
+	);
+}
+
+if ( ! is_string( $drbotax_image ) || '' === $drbotax_image ) {
+	$drbotax_image = $drbotax_product->get_image(
+		'large',
+		array(
+			'class'    => 'product-card__image',
+			'alt'      => $drbotax_name,
+			'loading'  => 'lazy',
+			'decoding' => 'async',
+		)
+	);
+}
 ?>
 <article <?php wc_product_class( 'product-card', $drbotax_product ); ?>>
 	<a class="product-card__media" href="<?php echo esc_url( $drbotax_permalink ); ?>">
-		<?php echo wp_kses_post( $drbotax_product->get_image( 'large' ) ); ?>
+		<?php echo $drbotax_image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() / WC_Product::get_image(). ?>
 	</a>
 	<div class="product-card__body">
 		<h3 class="product-card__title">
 			<a href="<?php echo esc_url( $drbotax_permalink ); ?>"><?php echo esc_html( $drbotax_name ); ?></a>
 		</h3>
+		<?php if ( '' !== $drbotax_summary ) : ?>
+			<p class="product-card__summary"><?php echo esc_html( $drbotax_summary ); ?></p>
+		<?php endif; ?>
+		<?php if ( ! empty( $drbotax_attrs ) ) : ?>
+			<p class="product-card__attrs"><?php echo esc_html( implode( ' · ', $drbotax_attrs ) ); ?></p>
+		<?php endif; ?>
+		<?php if ( '' !== $drbotax_sku ) : ?>
+			<p class="screen-reader-text">
+				<?php
+				printf(
+					/* translators: %s: product SKU. */
+					esc_html__( 'SKU: %s', 'drbotax' ),
+					esc_html( $drbotax_sku )
+				);
+				?>
+			</p>
+		<?php endif; ?>
 		<?php if ( $drbotax_price ) : ?>
 			<p class="product-card__price"><?php echo wp_kses_post( $drbotax_price ); ?></p>
 		<?php endif; ?>

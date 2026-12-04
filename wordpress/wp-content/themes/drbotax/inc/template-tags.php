@@ -314,6 +314,87 @@ function drbotax_social_links() {
 }
 
 /**
+ * Visible shade, size, and related traits for a product card.
+ *
+ * @param WC_Product $product Product.
+ * @return string[]
+ */
+function drbotax_product_visible_traits( $product ) {
+	if ( ! $product instanceof WC_Product ) {
+		return array();
+	}
+
+	$traits = array();
+
+	if ( $product->is_type( 'variation' ) ) {
+		foreach ( $product->get_variation_attributes() as $attribute_key => $attribute_value ) {
+			$value = is_string( $attribute_value ) ? trim( $attribute_value ) : '';
+
+			if ( '' === $value ) {
+				continue;
+			}
+
+			$traits[] = sprintf(
+				/* translators: 1: attribute label, 2: attribute value. */
+				__( '%1$s: %2$s', 'drbotax' ),
+				wc_attribute_label( str_replace( 'attribute_', '', (string) $attribute_key ) ),
+				$value
+			);
+		}
+
+		return $traits;
+	}
+
+	foreach ( $product->get_attributes() as $attribute ) {
+		if ( ! $attribute instanceof WC_Product_Attribute || ! $attribute->get_visible() ) {
+			continue;
+		}
+
+		$label   = wc_attribute_label( $attribute->get_name() );
+		$values  = array();
+		$options = $attribute->get_options();
+
+		if ( $attribute->is_taxonomy() ) {
+			$terms = wc_get_product_terms(
+				$product->get_id(),
+				$attribute->get_name(),
+				array(
+					'fields' => 'names',
+				)
+			);
+
+			if ( is_array( $terms ) ) {
+				$values = $terms;
+			}
+		} elseif ( is_array( $options ) ) {
+			$values = array_map( 'strval', $options );
+		}
+
+		$values = array_values(
+			array_filter(
+				array_map( 'trim', $values ),
+				static function ( $value ) {
+					return '' !== $value;
+				}
+			)
+		);
+
+		if ( empty( $values ) || count( $values ) > 3 ) {
+			continue;
+		}
+
+		$traits[] = sprintf(
+			/* translators: 1: attribute label, 2: attribute value list. */
+			__( '%1$s: %2$s', 'drbotax' ),
+			$label,
+			implode( ', ', $values )
+		);
+	}
+
+	return $traits;
+}
+
+/**
  * Featured products, then the latest published products.
  *
  * @return WC_Product[]

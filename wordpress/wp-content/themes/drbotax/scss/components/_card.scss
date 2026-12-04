@@ -40,6 +40,14 @@
   text-decoration: none;
 }
 
+.product-card__summary,
+.product-card__attrs {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+}
+
 .product-card__price {
   font-variant-numeric: tabular-nums;
 }

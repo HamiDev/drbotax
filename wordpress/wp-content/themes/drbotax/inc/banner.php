@@ -77,12 +77,14 @@ function drbotax_banner_side( $index ) {
  * Slots 1 through 3 fall back to theme photographs. Later slots stay empty.
  *
  * @param int $index Slot number, starting at 1.
- * @return array{desktop: string, mobile: string, alt: string, url: string, title: string, text: string, side: string}|null
+ * @return array{desktop: string, mobile: string, alt: string, url: string, title: string, text: string, side: string, width: int, height: int}|null
  */
 function drbotax_banner_slot_slide( $index ) {
 	$image_id = absint( get_theme_mod( 'drbotax_banner_image_' . $index, 0 ) );
 	$desktop  = '';
 	$alt      = '';
+	$width    = 1600;
+	$height   = 1200;
 	$title    = trim( (string) drbotax_mod( 'banner_title_' . $index ) );
 	$text     = trim( (string) drbotax_mod( 'banner_text_' . $index ) );
 
@@ -94,6 +96,18 @@ function drbotax_banner_slot_slide( $index ) {
 		}
 
 		$alt = trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+
+		$meta = wp_get_attachment_metadata( $image_id );
+
+		if ( is_array( $meta ) ) {
+			if ( ! empty( $meta['width'] ) ) {
+				$width = absint( $meta['width'] );
+			}
+
+			if ( ! empty( $meta['height'] ) ) {
+				$height = absint( $meta['height'] );
+			}
+		}
 	}
 
 	if ( '' === $desktop ) {
@@ -127,6 +141,8 @@ function drbotax_banner_slot_slide( $index ) {
 		'title'   => $title,
 		'text'    => $text,
 		'side'    => drbotax_banner_side( $index ),
+		'width'   => $width,
+		'height'  => $height,
 	);
 }
 
@@ -135,7 +151,7 @@ function drbotax_banner_slot_slide( $index ) {
  *
  * Each filled slot keeps its own image. Empty slots are skipped.
  *
- * @return array<int, array{desktop: string, mobile: string, alt: string, url: string, title: string, text: string, side: string}>
+ * @return array<int, array{desktop: string, mobile: string, alt: string, url: string, title: string, text: string, side: string, width: int, height: int}>
  */
 function drbotax_get_banner_slides() {
 	$slides = array();

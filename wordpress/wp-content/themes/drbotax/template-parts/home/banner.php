@@ -19,6 +19,9 @@ $drbotax_prev_icon = $drbotax_rtl ? 'icon-ArrowRight' : 'icon-ArrowLeft';
 $drbotax_next_icon = $drbotax_rtl ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 ?>
 <section class="banner" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Banner', 'drbotax' ); ?>">
+	<?php if ( '' === $drbotax_slides[0]['title'] ) : ?>
+		<h1 class="screen-reader-text"><?php echo esc_html( drbotax_site_name() ); ?></h1>
+	<?php endif; ?>
 	<div class="wrap banner__wrap">
 		<div class="banner__frame">
 			<div class="banner__slider keen-slider" data-banner>
@@ -42,6 +45,8 @@ $drbotax_next_icon = $drbotax_rtl ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 								class="banner__image"
 								src="<?php echo esc_url( $drbotax_slide['desktop'] ); ?>"
 								alt="<?php echo esc_attr( $drbotax_slide['alt'] ); ?>"
+								width="<?php echo esc_attr( (string) $drbotax_slide['width'] ); ?>"
+								height="<?php echo esc_attr( (string) $drbotax_slide['height'] ); ?>"
 								<?php if ( 0 === $drbotax_index ) : ?>
 									loading="eager"
 									fetchpriority="high"
@@ -54,7 +59,11 @@ $drbotax_next_icon = $drbotax_rtl ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 						<?php if ( '' !== $drbotax_slide['title'] || '' !== $drbotax_slide['text'] ) : ?>
 							<div class="banner__copy banner__copy--<?php echo esc_attr( $drbotax_side ); ?>">
 								<?php if ( '' !== $drbotax_slide['title'] ) : ?>
-									<p class="banner__title"><?php echo esc_html( $drbotax_slide['title'] ); ?></p>
+									<?php if ( 0 === $drbotax_index ) : ?>
+										<h1 class="banner__title"><?php echo esc_html( $drbotax_slide['title'] ); ?></h1>
+									<?php else : ?>
+										<p class="banner__title"><?php echo esc_html( $drbotax_slide['title'] ); ?></p>
+									<?php endif; ?>
 								<?php endif; ?>
 								<?php if ( '' !== $drbotax_slide['text'] ) : ?>
 									<p class="banner__text"><?php echo esc_html( $drbotax_slide['text'] ); ?></p>

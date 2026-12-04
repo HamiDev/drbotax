@@ -35,6 +35,7 @@ foreach ( $drbotax_social as $drbotax_link ) {
 								alt="<?php echo esc_attr( $drbotax_name ); ?>"
 								width="1024"
 								height="460"
+								loading="lazy"
 								decoding="async"
 							>
 						</a>

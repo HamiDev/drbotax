@@ -61,6 +61,7 @@ $drbotax_cart_count    = drbotax_cart_count();
 						alt="<?php echo esc_attr( $drbotax_name ); ?>"
 						width="1024"
 						height="460"
+						loading="eager"
 						decoding="async"
 					>
 				</a>
