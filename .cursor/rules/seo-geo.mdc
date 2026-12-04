@@ -1,0 +1,61 @@
+---
+description: SEO and GEO standards for Drbotax WooCommerce pages and components
+globs: wordpress/wp-content/themes/drbotax/**/*.php
+alwaysApply: false
+---
+
+# SEO & GEO
+
+Every page and template part must be discoverable by search engines and citable by generative answer engines. Prefer WordPress and WooCommerce APIs over custom head markup or duplicate meta plugins in the theme.
+
+## Document head
+
+- One unique `<title>` and meta description per view (home, catalog, product, category, cart, checkout, account, content).
+- Output canonical URLs with `rel_canonical` / `wp_get_canonical_url()`. Do not invent parallel URLs for the same product.
+- Add Open Graph and Twitter Card tags that match the visible title, description, and primary image.
+- For fa_IR (and any other locale), emit correct `lang` on `<html>` and `hreflang` when multiple locales exist.
+- Never block critical product or category content behind client-only rendering.
+
+## Semantics and content
+
+- One `h1` per page. Nest `h2`–`h3` in order; do not skip levels for style.
+- Put the primary answer or product claim in the first readable block (name, what it is, who it is for). GEO systems cite clear, factual sentences.
+- Product template parts must expose name, price, currency, availability, SKU/shade/size, and short description in plain HTML—not only in images or scripts.
+- Images need descriptive `alt` that names the product or scene. Decorative images use empty `alt`.
+- Internal links use descriptive anchors (`View rose serum`) instead of “click here”.
+- Keep copy calm and precise; avoid keyword stuffing and hidden text.
+
+## Structured data (JSON-LD)
+
+Emit schema via `wp_head` helpers, escaped and valid. Prefer one graph per page:
+
+| View | Types |
+|------|--------|
+| Sitewide | `Organization`, `WebSite` (with `SearchAction` when search exists) |
+| Catalog / category | `CollectionPage` or `ItemList`, `BreadcrumbList` |
+| Product | `Product` + `Offer` (price, currency, availability, URL) |
+| Reviews | `AggregateRating` / `Review` only from real WooCommerce data |
+| Content / FAQ | `FAQPage` or `Article` when the template truly has Q&A or article body |
+
+Do not mark up content that is not visible. Do not fake ratings or stock.
+
+## WooCommerce specifics
+
+- Use WooCommerce product data (`$product->get_*()`) as the single source for schema and visible UI.
+- Category and attribute archives need unique intros; do not ship empty term descriptions when the design shows a lead paragraph.
+- Cart, checkout, and account stay `noindex` unless there is a deliberate reason to index them.
+- Respect store permalinks; do not hardcode `/product/` paths.
+
+## Performance as SEO
+
+- Lazy-load below-the-fold images; the LCP product or hero image stays eager with width/height or aspect-ratio.
+- Enqueue only the CSS/JS the view needs. Motion stays CSS (see motion rule).
+- Prefer system-friendly image sizes from `wp_get_attachment_image()`.
+
+## Checklist before shipping a page or component
+
+1. Unique title + description + canonical.
+2. Valid heading order and one `h1`.
+3. Crawlable text for the main claim; meaningful image `alt`.
+4. Matching JSON-LD for the view type.
+5. No `noindex` on money pages (product, category, home) unless intentional.
