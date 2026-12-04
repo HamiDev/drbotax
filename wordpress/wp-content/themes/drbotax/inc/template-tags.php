@@ -350,6 +350,17 @@ function drbotax_cart_label() {
 }
 
 /**
+ * Destination for the mobile support item.
+ *
+ * Empty until a support URL is chosen.
+ *
+ * @return string
+ */
+function drbotax_support_url() {
+	return '';
+}
+
+/**
  * Heading for the fallback archive, search, and posts views.
  */
 function drbotax_archive_heading() {

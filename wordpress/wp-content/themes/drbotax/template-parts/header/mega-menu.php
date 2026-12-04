@@ -9,7 +9,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_tree = drbotax_get_product_category_tree();
+$drbotax_tree        = drbotax_get_product_category_tree();
+$drbotax_mega_prefix = 'drbotax-mega';
+
+if ( isset( $args ) && is_array( $args ) && isset( $args['id_prefix'] ) ) {
+	$drbotax_mega_candidate = sanitize_html_class( (string) $args['id_prefix'] );
+
+	if ( '' !== $drbotax_mega_candidate ) {
+		$drbotax_mega_prefix = $drbotax_mega_candidate;
+	}
+}
 ?>
 <div class="mega-menu" data-mega-menu>
 	<?php if ( empty( $drbotax_tree ) ) : ?>
@@ -20,7 +29,7 @@ $drbotax_tree = drbotax_get_product_category_tree();
 				<?php foreach ( $drbotax_tree as $drbotax_index => $drbotax_node ) : ?>
 					<?php
 					$drbotax_term  = $drbotax_node['term'];
-					$drbotax_id    = 'drbotax-mega-parent-' . (int) $drbotax_term->term_id;
+					$drbotax_id    = $drbotax_mega_prefix . '-parent-' . (int) $drbotax_term->term_id;
 					$drbotax_thumb = ! empty( $drbotax_node['thumbnail_id'] )
 						? wp_get_attachment_image(
 							(int) $drbotax_node['thumbnail_id'],
@@ -64,7 +73,7 @@ $drbotax_tree = drbotax_get_product_category_tree();
 				<?php foreach ( $drbotax_tree as $drbotax_index => $drbotax_node ) : ?>
 					<?php
 					$drbotax_term     = $drbotax_node['term'];
-					$drbotax_id       = 'drbotax-mega-parent-' . (int) $drbotax_term->term_id;
+					$drbotax_id       = $drbotax_mega_prefix . '-parent-' . (int) $drbotax_term->term_id;
 					$drbotax_url      = get_term_link( $drbotax_term );
 					$drbotax_children = $drbotax_node['children'];
 					$drbotax_active   = 0 === (int) $drbotax_index;

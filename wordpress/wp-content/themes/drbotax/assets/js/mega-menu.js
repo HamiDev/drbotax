@@ -128,6 +128,41 @@
 		}
 	}
 
+	function bindBottomShop() {
+		var toggle = document.getElementById("drbotax-bottom-shop");
+		var sheet = document.getElementById("drbotax-bottom-sheet");
+		var label = document.querySelector(".bottom-nav__item--shop");
+
+		if (!toggle) {
+			return;
+		}
+
+		function syncSheet() {
+			var open = toggle.checked && !wideQuery.matches;
+
+			if (wideQuery.matches && toggle.checked) {
+				toggle.checked = false;
+				open = false;
+			}
+
+			if (label) {
+				label.setAttribute("aria-expanded", open ? "true" : "false");
+			}
+
+			if (sheet) {
+				sheet.setAttribute("aria-hidden", open ? "false" : "true");
+			}
+		}
+
+		toggle.addEventListener("change", syncSheet);
+
+		if (typeof wideQuery.addEventListener === "function") {
+			wideQuery.addEventListener("change", syncSheet);
+		}
+
+		syncSheet();
+	}
+
 	function init() {
 		var menus = document.querySelectorAll("[data-mega-menu]");
 		var index;
@@ -137,6 +172,7 @@
 		}
 
 		bindTriggers();
+		bindBottomShop();
 	}
 
 	if (document.readyState === "loading") {

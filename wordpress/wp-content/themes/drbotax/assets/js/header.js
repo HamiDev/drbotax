@@ -2,6 +2,7 @@
 	"use strict";
 
 	var SCROLL_BUFFER = 16;
+	var wideQuery = window.matchMedia( "(min-width: 64rem)" );
 	var header;
 	var ticking = false;
 	var isScrolled = false;
@@ -35,7 +36,7 @@
 	}
 
 	function setScrolledState() {
-		if ( ! header ) {
+		if ( ! header || ! wideQuery.matches ) {
 			return;
 		}
 
@@ -65,7 +66,7 @@
 	}
 
 	function onScroll() {
-		if ( ticking ) {
+		if ( ! wideQuery.matches || ticking ) {
 			return;
 		}
 
@@ -76,8 +77,20 @@
 		} );
 	}
 
-	function onResize() {
+	function onViewportChange() {
+		if ( ! header ) {
+			return;
+		}
+
+		if ( ! wideQuery.matches ) {
+			header.classList.remove( "is-scrolled" );
+			header.classList.remove( "is-measuring" );
+			isScrolled = false;
+			return;
+		}
+
 		measureThresholds();
+		isScrolled = header.classList.contains( "is-scrolled" );
 		setScrolledState();
 	}
 
@@ -88,13 +101,15 @@
 			return;
 		}
 
-		measureThresholds();
-		isScrolled = header.classList.contains( "is-scrolled" );
-		setScrolledState();
+		onViewportChange();
 		enableReadyMotion();
 
 		window.addEventListener( "scroll", onScroll, { passive: true } );
-		window.addEventListener( "resize", onResize, { passive: true } );
+		window.addEventListener( "resize", onViewportChange, { passive: true } );
+
+		if ( typeof wideQuery.addEventListener === "function" ) {
+			wideQuery.addEventListener( "change", onViewportChange );
+		}
 	}
 
 	if ( document.readyState === "loading" ) {
