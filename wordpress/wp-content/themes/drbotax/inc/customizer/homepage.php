@@ -83,7 +83,6 @@ function drbotax_customize_homepage( $wp_customize ) {
 		);
 	}
 
-	drbotax_register_text( $wp_customize, 'categories_heading', __( 'Category section heading', 'drbotax' ), 'drbotax_homepage' );
 	drbotax_register_text( $wp_customize, 'featured_heading', __( 'Featured heading', 'drbotax' ), 'drbotax_homepage' );
 }
 

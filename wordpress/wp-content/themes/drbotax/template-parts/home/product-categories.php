@@ -7,7 +7,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_heading    = trim( (string) drbotax_mod( 'categories_heading' ) );
 $drbotax_categories = drbotax_get_home_product_categories();
 $drbotax_carousel   = count( $drbotax_categories ) > 4;
 $drbotax_slider     = 'home-categories__slider';
@@ -24,12 +23,6 @@ if ( empty( $drbotax_categories ) ) {
 ?>
 <section class="home-categories" aria-label="<?php esc_attr_e( 'Product categories', 'drbotax' ); ?>">
 	<div class="wrap">
-		<?php if ( '' !== $drbotax_heading ) : ?>
-			<header class="home-categories__header">
-				<h2 class="section__title"><?php echo esc_html( $drbotax_heading ); ?></h2>
-			</header>
-		<?php endif; ?>
-
 		<div class="home-categories__frame">
 			<div class="<?php echo esc_attr( $drbotax_slider ); ?>" role="list">
 				<?php foreach ( $drbotax_categories as $drbotax_node ) : ?>
