@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Register the copyright line.
+ * Register the about line, column titles, and copyright.
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager.
  */
@@ -19,6 +19,33 @@ function drbotax_customize_footer( $wp_customize ) {
 			'title'    => __( 'Footer', 'drbotax' ),
 			'priority' => 70,
 		)
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'footer_about',
+		__( 'About', 'drbotax' ),
+		'drbotax_footer',
+		'textarea',
+		__( 'Shown under the logo. Leave empty to hide it.', 'drbotax' )
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'footer_quick_title',
+		__( 'Quick access', 'drbotax' ),
+		'drbotax_footer',
+		'text',
+		__( 'Heading above the quick access menu. Leave empty to hide it.', 'drbotax' )
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'footer_care_title',
+		__( 'Customer care', 'drbotax' ),
+		'drbotax_footer',
+		'text',
+		__( 'Heading above the customer care menu. Leave empty to hide it.', 'drbotax' )
 	);
 
 	drbotax_register_text(

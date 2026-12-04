@@ -201,6 +201,97 @@ function drbotax_copyright_text() {
 }
 
 /**
+ * One footer menu column: heading, then the assigned menu.
+ *
+ * @param string $location Theme location.
+ * @param string $title    Visible heading. Empty hides the heading.
+ */
+function drbotax_footer_menu( $location, $title ) {
+	$location = sanitize_key( (string) $location );
+	$title    = trim( (string) $title );
+	$has_menu = has_nav_menu( $location );
+
+	if ( ! $has_menu && '' === $title ) {
+		return;
+	}
+
+	$label = $title;
+
+	if ( '' === $label ) {
+		$label = 'footer_care' === $location
+			? __( 'Customer care', 'drbotax' )
+			: __( 'Quick access', 'drbotax' );
+	}
+
+	echo '<section class="site-footer__column">';
+
+	if ( '' !== $title ) {
+		printf(
+			'<h2 class="site-footer__heading">%s</h2>',
+			esc_html( $title )
+		);
+	}
+
+	if ( $has_menu ) {
+		printf(
+			'<nav class="footer-nav" aria-label="%s">',
+			esc_attr( $label )
+		);
+
+		wp_nav_menu(
+			array(
+				'theme_location' => $location,
+				'container'      => false,
+				'menu_class'     => 'footer-menu',
+				'menu_id'        => 'footer-menu-' . $location,
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			)
+		);
+
+		echo '</nav>';
+	}
+
+	echo '</section>';
+}
+
+/**
+ * Trust seals shown in the last footer column.
+ *
+ * @return array<int, array{src: string, alt: string, width: int, height: int}>
+ */
+function drbotax_footer_seals() {
+	$base = get_template_directory_uri() . '/assets/images/seals/';
+
+	return array(
+		array(
+			'src'    => $base . 'enamad.png',
+			'alt'    => __( 'eNamad', 'drbotax' ),
+			'width'  => 125,
+			'height' => 136,
+		),
+		array(
+			'src'    => $base . 'torob.png',
+			'alt'    => __( 'Torob', 'drbotax' ),
+			'width'  => 992,
+			'height' => 1075,
+		),
+		array(
+			'src'    => $base . 'samandehi.png',
+			'alt'    => __( 'Samandehi', 'drbotax' ),
+			'width'  => 200,
+			'height' => 300,
+		),
+		array(
+			'src'    => $base . 'certificate.png',
+			'alt'    => __( 'Business certificate', 'drbotax' ),
+			'width'  => 240,
+			'height' => 360,
+		),
+	);
+}
+
+/**
  * Social profiles with empty URLs removed by the template.
  *
  * @return array<int, array{label: string, url: string}>

@@ -245,19 +245,10 @@ a {
   color: var(--color-ink);
 }
 
-body.drbotax:not(.drbotax-account-login) {
-  padding-block-end: calc(var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px));
-}
-
 .site-main {
   padding-block: var(--space-xl);
 }
 
-@media (min-width: 64rem) {
-  body.drbotax:not(.drbotax-account-login) {
-    padding-block-end: 0;
-  }
-}
 .store-notices {
   padding-block-start: var(--space-m);
 }
@@ -317,6 +308,7 @@ ul.woocommerce-error {
 }
 
 .site-header {
+  display: none;
   position: relative;
   z-index: var(--z-header);
   background: var(--color-primary-50);
@@ -513,6 +505,7 @@ ul.woocommerce-error {
 
 @media (min-width: 64rem) {
   .site-header {
+    display: block;
     position: sticky;
     inset-block-start: 0;
   }
@@ -549,8 +542,19 @@ ul.woocommerce-error {
   }
 }
 .site-footer {
-  border-block-start: var(--line-width) solid var(--color-line);
-  padding-block: var(--space-xl);
+  background: var(--color-accent);
+  color: var(--color-paper);
+  padding-block-start: var(--space-l);
+  padding-block-end: calc(var(--space-l) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer a {
+  color: var(--color-paper);
+  text-decoration: none;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-paper);
 }
 
 .site-footer__inner {
@@ -558,32 +562,106 @@ ul.woocommerce-error {
   gap: var(--space-l);
 }
 
+.site-footer__columns {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.site-footer__column {
+  min-width: 0;
+}
+
+.site-footer__brand {
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+}
+
+.site-footer__mark {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-soft);
+}
+
+.site-footer__logo-link,
+.site-footer__mark .custom-logo-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.site-footer__logo,
+.site-footer__mark .custom-logo {
+  display: block;
+  width: auto;
+  max-height: var(--header-logo-height);
+  object-fit: contain;
+}
+
+.site-footer__heading {
+  margin-block-end: var(--space-s);
+  font-size: var(--font-size-base);
+}
+
+.site-footer__about {
+  max-width: calc(var(--menu-min-width) * 2);
+  color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  font-size: var(--font-size-small);
+  white-space: pre-line;
+}
+
 .site-footer__copyright {
-  margin-block-start: var(--space-xs);
-  color: var(--color-muted);
+  color: color-mix(in srgb, var(--color-paper) 78%, transparent);
   font-size: var(--font-size-small);
 }
 
 .footer-menu {
   display: grid;
   gap: var(--space-xs);
-}
-
-.footer-menu a,
-.social-links a {
-  color: var(--color-ink);
-  text-decoration: none;
+  font-size: var(--font-size-small);
 }
 
 .social-links__list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-s) var(--space-m);
+  font-size: var(--font-size-small);
+}
+
+.site-footer__seals {
+  align-self: start;
+}
+
+.site-footer__seal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+  width: min(100%, var(--space-2xl) * 2 + var(--space-s));
+}
+
+.site-footer__seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-xs);
+  background: var(--color-paper);
+  border-radius: var(--radius-soft);
+}
+
+.site-footer__seal img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(var(--space-2xl) + var(--space-xs));
+  height: auto;
+  object-fit: contain;
 }
 
 @media (min-width: 64rem) {
-  .site-footer__inner {
-    grid-template-columns: repeat(auto-fit, minmax(var(--menu-min-width), 1fr));
+  .site-footer__columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
   }
 }
@@ -2476,9 +2554,11 @@ body.admin-bar .bottom-nav__sheet {
   }
   .primary-menu a:hover,
   .site-header__actions a:hover,
-  .site-footer a:hover,
   .product-card__title a:hover {
     color: var(--color-accent);
+  }
+  .site-footer a:hover {
+    color: color-mix(in srgb, var(--color-paper) 72%, white);
   }
 }
 @media (prefers-reduced-motion: reduce) {

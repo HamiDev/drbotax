@@ -117,9 +117,12 @@
 
   .primary-menu a:hover,
   .site-header__actions a:hover,
-  .site-footer a:hover,
   .product-card__title a:hover {
     color: var(--color-accent);
+  }
+
+  .site-footer a:hover {
+    color: color-mix(in srgb, var(--color-paper) 72%, white);
   }
 }
 

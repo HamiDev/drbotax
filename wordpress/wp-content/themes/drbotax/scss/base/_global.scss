@@ -1,5 +1,3 @@
-@use "../abstracts/breakpoints" as bp;
-
 a {
   color: var(--color-accent);
 }
@@ -18,18 +16,8 @@ a {
   color: var(--color-ink);
 }
 
-body.drbotax:not(.drbotax-account-login) {
-  padding-block-end: calc(var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px));
-}
-
 .site-main {
   padding-block: var(--space-xl);
-}
-
-@include bp.wide {
-  body.drbotax:not(.drbotax-account-login) {
-    padding-block-end: 0;
-  }
 }
 
 .store-notices {

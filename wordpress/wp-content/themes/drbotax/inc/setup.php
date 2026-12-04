@@ -48,8 +48,9 @@ function drbotax_setup() {
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary', 'drbotax' ),
-			'footer'  => __( 'Footer', 'drbotax' ),
+			'primary'     => __( 'Primary', 'drbotax' ),
+			'footer'      => __( 'Quick access', 'drbotax' ),
+			'footer_care' => __( 'Customer care', 'drbotax' ),
 		)
 	);
 
