@@ -116,6 +116,7 @@ function drbotax_account_menu_item_classes( $classes, $endpoint ) {
  */
 function drbotax_primary_menu_fallback() {
 	$shop_url = home_url( '/' );
+	$about_url = function_exists( 'drbotax_get_about_page_url' ) ? drbotax_get_about_page_url() : home_url( '/about-us/' );
 
 	if ( function_exists( 'wc_get_page_permalink' ) ) {
 		$shop = wc_get_page_permalink( 'shop' );
@@ -129,6 +130,11 @@ function drbotax_primary_menu_fallback() {
 		'<li class="menu-item"><a href="%1$s">%2$s</a></li>',
 		esc_url( $shop_url ),
 		esc_html__( 'Shop', 'drbotax' )
+	);
+	printf(
+		'<li class="menu-item"><a href="%1$s">%2$s</a></li>',
+		esc_url( $about_url ),
+		esc_html( function_exists( 'drbotax_about_page_title' ) ? drbotax_about_page_title() : 'درباره ما' )
 	);
 	echo '</ul>';
 }

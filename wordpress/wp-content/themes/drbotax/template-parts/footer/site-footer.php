@@ -46,6 +46,8 @@ foreach ( $drbotax_social as $drbotax_link ) {
 					<p class="site-footer__about"><?php echo esc_html( $drbotax_about ); ?></p>
 				<?php endif; ?>
 
+				<p class="site-footer__copyright"><?php echo esc_html( drbotax_copyright_text() ); ?></p>
+
 				<?php if ( $drbotax_has_social ) : ?>
 					<nav class="social-links" aria-label="<?php esc_attr_e( 'Social links', 'drbotax' ); ?>">
 						<ul class="social-links__list">
@@ -84,7 +86,5 @@ foreach ( $drbotax_social as $drbotax_link ) {
 				</ul>
 			</section>
 		</div>
-
-		<p class="site-footer__copyright"><?php echo esc_html( drbotax_copyright_text() ); ?></p>
 	</div>
 </footer>

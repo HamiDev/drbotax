@@ -1,7 +1,7 @@
 @use "../abstracts/breakpoints" as bp;
 
 .site-header {
-  display: none;
+  display: block;
   position: relative;
   z-index: var(--z-header);
   background: var(--color-primary-50);
@@ -10,16 +10,11 @@
 }
 
 .site-header .wrap {
-  width: min(calc(100% - var(--space-l) * 2), var(--header-width));
+  width: min(calc(100% - var(--space-s) * 2), var(--header-width));
 }
 
 .site-header__announcement {
-  margin: 0;
-  max-height: var(--header-announcement-max-height);
-  overflow: hidden;
-  padding-block: var(--space-xs);
-  background: var(--color-primary-100);
-  color: var(--color-muted);
+  display: none;
 }
 
 .site-header__utility {
@@ -46,12 +41,10 @@
 
 .site-header__bar {
   display: grid;
-  grid-template-columns: auto auto;
-  grid-template-areas:
-    "brand actions"
-    "search search";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "brand search";
   align-items: center;
-  gap: var(--space-m);
+  gap: var(--space-s);
   padding-block: var(--space-xs);
 }
 
@@ -59,7 +52,7 @@
   grid-area: brand;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   min-width: 0;
   line-height: 0;
 }
@@ -75,7 +68,7 @@
 .custom-logo {
   display: block;
   width: auto;
-  max-height: var(--header-logo-height);
+  max-height: calc(var(--header-logo-height) * 0.7);
   object-fit: contain;
 }
 
@@ -132,7 +125,7 @@
 
 .site-header__actions {
   grid-area: actions;
-  display: flex;
+  display: none;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
@@ -149,6 +142,10 @@
   text-decoration: none;
   font-size: 1.35rem;
   line-height: 1;
+}
+
+.site-header__actions .site-header__account {
+  display: none;
 }
 
 .site-header__cart {
@@ -174,6 +171,7 @@
 }
 
 .site-header__nav {
+  display: none;
   padding-block-end: var(--space-s);
 }
 
@@ -200,9 +198,26 @@
 
 @include bp.wide {
   .site-header {
-    display: block;
     position: sticky;
     inset-block-start: 0;
+  }
+
+  .site-header__actions .site-header__account {
+    display: inline-flex;
+  }
+
+  .site-header__announcement {
+    display: block;
+    margin: 0;
+    max-height: var(--header-announcement-max-height);
+    overflow: hidden;
+    padding-block: var(--space-xs);
+    background: var(--color-primary-100);
+    color: var(--color-muted);
+  }
+
+  .site-header .wrap {
+    width: min(calc(100% - var(--space-l) * 2), var(--header-width));
   }
 
   .site-header__bar {
@@ -217,11 +232,18 @@
     max-width: var(--header-search-max);
   }
 
+  .site-header__logo,
+  .custom-logo {
+    max-height: var(--header-logo-height);
+  }
+
   .site-header__actions {
+    display: flex;
     justify-self: end;
   }
 
   .site-header__nav {
+    display: block;
     max-height: var(--header-nav-max-height);
     overflow: visible;
     padding-block-start: 0;

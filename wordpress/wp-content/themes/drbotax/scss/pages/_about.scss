@@ -1,0 +1,68 @@
+.site-main--about {
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.about-page__wrap {
+  max-width: 56rem;
+}
+
+.about-page__header {
+  margin-block-end: var(--space-l);
+}
+
+.about-page__title {
+  text-align: center;
+}
+
+.about-page__content {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.about-page__lead {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.9;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.about-page__highlights {
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.about-page__highlights > .wp-block-column {
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-soft);
+  padding: var(--space-m);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-page__section {
+  padding: var(--space-l);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-paper));
+  border: var(--line-width) solid color-mix(in srgb, var(--color-line) 88%, var(--color-paper));
+}
+
+.about-page__section--accent {
+  background: var(--color-blush);
+}
+
+.about-page__list {
+  display: grid;
+  gap: var(--space-s);
+  padding-inline-start: var(--space-m);
+  list-style: disc;
+}
+
+@media (max-width: 48rem) {
+  .site-main--about {
+    padding-block: var(--space-l) var(--space-xl);
+  }
+
+  .about-page__section {
+    padding: var(--space-m);
+  }
+}

@@ -144,15 +144,62 @@ if ( isset( $args ) && is_array( $args ) && isset( $args['id_prefix'] ) ) {
 									<?php
 									$drbotax_child_term = $drbotax_child['term'];
 									$drbotax_child_url  = get_term_link( $drbotax_child_term );
+									$drbotax_grand      = $drbotax_child['children'];
+									$drbotax_child_id   = $drbotax_id . '-child-' . (int) $drbotax_child_term->term_id;
 									?>
-									<?php if ( ! is_wp_error( $drbotax_child_url ) ) : ?>
-										<li>
-											<a href="<?php echo esc_url( $drbotax_child_url ); ?>">
-												<span><?php echo esc_html( $drbotax_child_term->name ); ?></span>
-												<span class="icon-ArrowLeft" aria-hidden="true"></span>
-											</a>
-										</li>
-									<?php endif; ?>
+									<li class="mega-menu__mobile-item<?php echo empty( $drbotax_grand ) ? '' : ' has-children'; ?>">
+										<div class="mega-menu__mobile-row">
+											<?php if ( ! is_wp_error( $drbotax_child_url ) ) : ?>
+												<a class="mega-menu__mobile-link" href="<?php echo esc_url( $drbotax_child_url ); ?>">
+													<span><?php echo esc_html( $drbotax_child_term->name ); ?></span>
+												</a>
+											<?php else : ?>
+												<span class="mega-menu__mobile-link mega-menu__mobile-link--static"><?php echo esc_html( $drbotax_child_term->name ); ?></span>
+											<?php endif; ?>
+
+											<?php if ( ! empty( $drbotax_grand ) ) : ?>
+												<button
+													type="button"
+													class="mega-menu__mobile-toggle"
+													aria-expanded="false"
+													aria-controls="<?php echo esc_attr( $drbotax_child_id . '-panel' ); ?>"
+												>
+													<span class="screen-reader-text">
+														<?php
+														printf(
+															/* translators: %s: product category name. */
+															esc_html__( 'Show subcategories for %s', 'drbotax' ),
+															esc_html( $drbotax_child_term->name )
+														);
+														?>
+													</span>
+													<span class="icon-CaretDown" aria-hidden="true"></span>
+												</button>
+											<?php endif; ?>
+										</div>
+
+										<?php if ( ! empty( $drbotax_grand ) ) : ?>
+											<ul
+												class="mega-menu__mobile-submenu"
+												id="<?php echo esc_attr( $drbotax_child_id . '-panel' ); ?>"
+												hidden
+											>
+												<?php foreach ( $drbotax_grand as $drbotax_leaf ) : ?>
+													<?php
+													$drbotax_leaf_term = $drbotax_leaf['term'];
+													$drbotax_leaf_url  = get_term_link( $drbotax_leaf_term );
+													?>
+													<?php if ( ! is_wp_error( $drbotax_leaf_url ) ) : ?>
+														<li>
+															<a href="<?php echo esc_url( $drbotax_leaf_url ); ?>">
+																<?php echo esc_html( $drbotax_leaf_term->name ); ?>
+															</a>
+														</li>
+													<?php endif; ?>
+												<?php endforeach; ?>
+											</ul>
+										<?php endif; ?>
+									</li>
 								<?php endforeach; ?>
 							</ul>
 						<?php endif; ?>

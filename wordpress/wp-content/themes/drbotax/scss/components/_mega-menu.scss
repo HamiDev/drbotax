@@ -135,21 +135,91 @@
   list-style: none;
 }
 
-.mega-menu__mobile-links a {
+.mega-menu__mobile-item {
+  border-block-end: var(--line-width) solid var(--color-line);
+}
+
+.mega-menu__mobile-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
+}
+
+.mega-menu__mobile-link {
+  flex: 1 1 auto;
   min-height: 2.75rem;
   padding-inline: var(--space-xs);
-  border-block-end: var(--line-width) solid var(--color-line);
   color: var(--color-ink);
   text-decoration: none;
 }
 
-.mega-menu__mobile-links a .icon-ArrowLeft {
+.mega-menu__mobile-link--static {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mega-menu__mobile-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mega-menu__mobile-toggle .icon-CaretDown {
   color: var(--color-muted);
   font-size: 0.85rem;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.mega-menu__mobile-toggle[aria-expanded="true"] .icon-CaretDown {
+  transform: rotate(180deg);
+}
+
+.mega-menu__mobile-submenu {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 var(--space-2xs);
+  list-style: none;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    height var(--duration-base) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.mega-menu__mobile-submenu[hidden] {
+  display: none;
+}
+
+.mega-menu__mobile-submenu.is-animating {
+  display: grid;
+}
+
+.mega-menu__mobile-submenu a {
+  display: block;
+  padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-m);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+}
+
+.mega-menu__mobile-link:hover,
+.mega-menu__mobile-link:focus-visible,
+.mega-menu__mobile-toggle:hover,
+.mega-menu__mobile-toggle:focus-visible,
+.mega-menu__mobile-submenu a:hover,
+.mega-menu__mobile-submenu a:focus-visible {
+  color: var(--color-accent);
 }
 
 @include bp.wide {

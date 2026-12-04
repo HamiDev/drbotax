@@ -250,6 +250,32 @@ function drbotax_footer_menu( $location, $title ) {
 		);
 
 		echo '</nav>';
+	} else {
+		$fallback_links = function_exists( 'drbotax_footer_fallback_links' ) ? drbotax_footer_fallback_links( $location ) : array();
+
+		if ( ! empty( $fallback_links ) ) {
+			printf(
+				'<nav class="footer-nav" aria-label="%s">',
+				esc_attr( $label )
+			);
+
+			echo '<ul class="footer-menu">';
+
+			foreach ( $fallback_links as $link ) {
+				if ( empty( $link['url'] ) || empty( $link['title'] ) ) {
+					continue;
+				}
+
+				printf(
+					'<li class="menu-item"><a href="%1$s">%2$s</a></li>',
+					esc_url( $link['url'] ),
+					esc_html( $link['title'] )
+				);
+			}
+
+			echo '</ul>';
+			echo '</nav>';
+		}
 	}
 
 	echo '</section>';
