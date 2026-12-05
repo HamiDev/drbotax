@@ -4,14 +4,29 @@
   display: block;
   position: relative;
   z-index: var(--z-header);
+  isolation: isolate;
+  overflow: visible;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--color-accent) 22%, var(--color-primary-100)) 0%,
     color-mix(in srgb, var(--color-primary-100) 92%, var(--color-primary-50)) 28%,
-    var(--color-primary-50) 68%,
-    var(--color-paper) 100%
+    var(--color-primary-50) 58%,
+    color-mix(in srgb, var(--color-paper) 72%, transparent) 78%,
+    transparent 100%
   );
-  overflow: visible;
+  opacity: 1;
+}
+
+.site-header.is-scrolled::before {
+  opacity: 0;
 }
 
 .site-header .wrap {

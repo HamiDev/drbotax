@@ -64,6 +64,10 @@
   }
 
   // Header size motion only after boot, so first paint is not animated.
+  .site-header.is-ready::before {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
   .site-header.is-ready .site-header__announcement {
     transition:
       max-height var(--duration-base) var(--ease-out),
