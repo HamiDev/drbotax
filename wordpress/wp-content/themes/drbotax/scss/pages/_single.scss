@@ -1,1 +1,23 @@
-// Single views are styled when that template is built.
+@use "../abstracts/breakpoints" as bp;
+
+.site-main--product {
+  padding-block-start: var(--space-m);
+  padding-block-end: var(--space-2xl);
+  background: color-mix(in srgb, var(--color-line) 28%, var(--color-paper));
+}
+
+.product-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.product-page .woocommerce-notices-wrapper:empty {
+  display: none;
+}
+
+@include bp.narrow {
+  .site-main--product {
+    padding-block-start: var(--space-l);
+  }
+}

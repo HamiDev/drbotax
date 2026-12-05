@@ -42,6 +42,7 @@ function drbotax_enqueue_assets() {
 	drbotax_enqueue_home_category_scripts();
 	drbotax_enqueue_banner_scripts();
 	drbotax_enqueue_shop_scripts();
+	drbotax_enqueue_product_scripts();
 
 	$header_script = get_template_directory() . '/assets/js/header.js';
 	$mega_script   = get_template_directory() . '/assets/js/mega-menu.js';
@@ -125,6 +126,43 @@ function drbotax_enqueue_banner_scripts() {
 		array( 'drbotax-keen-slider' ),
 		file_exists( $banner_path ) ? (string) filemtime( $banner_path ) : '0.1.0',
 		true
+	);
+}
+
+/**
+ * Quantity stepper and gallery thumbnails on the single product page.
+ */
+function drbotax_enqueue_product_scripts() {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return;
+	}
+
+	$qty_path    = get_template_directory() . '/assets/js/product-quantity.js';
+	$thumbs_path = get_template_directory() . '/assets/js/product-gallery-thumbs.js';
+
+	wp_enqueue_script(
+		'drbotax-product-quantity',
+		get_template_directory_uri() . '/assets/js/product-quantity.js',
+		array(),
+		file_exists( $qty_path ) ? (string) filemtime( $qty_path ) : '0.1.0',
+		true
+	);
+
+	wp_enqueue_script(
+		'drbotax-product-gallery-thumbs',
+		get_template_directory_uri() . '/assets/js/product-gallery-thumbs.js',
+		array( 'jquery' ),
+		file_exists( $thumbs_path ) ? (string) filemtime( $thumbs_path ) : '0.1.0',
+		true
+	);
+
+	wp_localize_script(
+		'drbotax-product-gallery-thumbs',
+		'drbotaxProductGallery',
+		array(
+			'prev' => __( 'Previous thumbnails', 'drbotax' ),
+			'next' => __( 'Next thumbnails', 'drbotax' ),
+		)
 	);
 }
 
