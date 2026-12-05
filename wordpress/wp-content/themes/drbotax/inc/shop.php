@@ -430,3 +430,120 @@ function drbotax_shop_attribute_filter_link( $taxonomy, $term, $query_type = 'or
 		'active' => $active,
 	);
 }
+
+/**
+ * Breadcrumb items for the shop catalog masthead.
+ *
+ * @return array<int, array{name: string, url: string}>
+ */
+function drbotax_shop_breadcrumb_items() {
+	if ( ! drbotax_is_shop_catalog() ) {
+		return array();
+	}
+
+	$items = array(
+		array(
+			'name' => __( 'Home', 'drbotax' ),
+			'url'  => home_url( '/' ),
+		),
+	);
+
+	$shop_id  = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+	$shop_url = $shop_id > 0 ? get_permalink( $shop_id ) : '';
+	$shop_name = $shop_id > 0 ? get_the_title( $shop_id ) : __( 'Shop', 'drbotax' );
+
+	if ( ! is_string( $shop_url ) || '' === $shop_url ) {
+		$shop_url = home_url( '/' );
+	}
+
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		$items[] = array(
+			'name' => $shop_name,
+			'url'  => '',
+		);
+
+		return $items;
+	}
+
+	$items[] = array(
+		'name' => $shop_name,
+		'url'  => $shop_url,
+	);
+
+	$term = get_queried_object();
+
+	if ( ! $term instanceof WP_Term ) {
+		return $items;
+	}
+
+	$taxonomy = $term->taxonomy;
+
+	if ( is_string( $taxonomy ) && '' !== $taxonomy ) {
+		$ancestors = array_reverse( get_ancestors( $term->term_id, $taxonomy ) );
+
+		foreach ( $ancestors as $ancestor_id ) {
+			$ancestor = get_term( (int) $ancestor_id, $taxonomy );
+
+			if ( ! $ancestor instanceof WP_Term || is_wp_error( $ancestor ) ) {
+				continue;
+			}
+
+			$link = get_term_link( $ancestor );
+
+			if ( is_wp_error( $link ) ) {
+				continue;
+			}
+
+			$items[] = array(
+				'name' => $ancestor->name,
+				'url'  => $link,
+			);
+		}
+	}
+
+	$items[] = array(
+		'name' => $term->name,
+		'url'  => '',
+	);
+
+	return $items;
+}
+
+/**
+ * Optional lead copy for the shop catalog masthead.
+ *
+ * @return string Plain text, ready for escaping or autop.
+ */
+function drbotax_shop_header_description() {
+	$content = '';
+
+	if ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) {
+		$term = get_queried_object();
+
+		if ( $term instanceof WP_Term ) {
+			$content = (string) $term->description;
+		}
+	} elseif ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
+		$shop_id = (int) wc_get_page_id( 'shop' );
+
+		if ( $shop_id > 0 ) {
+			$shop_page = get_post( $shop_id );
+
+			if ( $shop_page instanceof WP_Post ) {
+				$content = (string) $shop_page->post_excerpt;
+
+				if ( '' === trim( $content ) ) {
+					$content = (string) $shop_page->post_content;
+				}
+			}
+		}
+	}
+
+	$content = trim( wp_strip_all_tags( $content ) );
+
+	if ( '' === $content ) {
+		return '';
+	}
+
+	return wp_trim_words( $content, 28, '…' );
+}
