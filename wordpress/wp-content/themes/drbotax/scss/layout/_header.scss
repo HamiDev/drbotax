@@ -182,8 +182,8 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-paper);
+  background: var(--color-primary-300);
+  color: var(--color-accent);
   font-size: 1.15rem;
   cursor: pointer;
 }
@@ -208,11 +208,6 @@
   font-size: 0.65rem;
   font-weight: 700;
   line-height: 1;
-}
-
-.site-header.is-measuring,
-.site-header.is-measuring * {
-  transition: none !important;
 }
 
 @include bp.wide {
@@ -262,15 +257,15 @@
     width: min(100%, 42rem);
     gap: var(--space-2xs);
     padding: var(--space-2xs);
-    border-radius: var(--radius-soft);
-    background: color-mix(in srgb, var(--color-line) 42%, var(--color-paper));
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-50);
   }
 
   .site-header__search-form input[type="search"] {
     min-height: 2.5rem;
     padding-block: var(--space-2xs);
     padding-inline: var(--space-s);
-    border-radius: 0;
+    border-radius: var(--radius-pill);
     background: transparent;
   }
 
@@ -280,14 +275,14 @@
     width: 2.5rem;
     height: 2.5rem;
     transform: none;
-    border-radius: var(--space-s);
+    border-radius: var(--radius-pill);
   }
 
   .site-header__actions {
     gap: var(--space-xs);
   }
 
-  .site-header__account {
+  .site-header__actions .site-header__account {
     min-width: 0;
     height: 2.75rem;
     padding-inline: var(--space-m);
@@ -298,7 +293,11 @@
   }
 
   .site-header__account-label {
-    display: inline;
+    display: inline-block;
+    max-width: 8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: calc(var(--font-size-small) * 0.875);
     font-weight: 600;
   }
@@ -329,52 +328,43 @@
     font-weight: 600;
   }
 
-  .site-header__nav {
-    display: flex;
+  // Beat `.primary-nav { display: flex }` so the row can collapse with grid.
+  .site-header__nav.primary-nav {
+    display: grid;
+    grid-template-rows: 1fr;
     margin: 0;
     padding-block: var(--space-xs);
     padding-inline: 0;
     border-radius: 0;
     background: transparent;
+    opacity: 1;
   }
 
-  .site-header.is-scrolled {
-    padding-block: 0;
-  }
-
-  .site-header.is-scrolled .site-header__shell {
-    width: min(calc(100% - var(--space-xl) * 2), var(--header-width-compact));
-    padding: var(--space-xs) var(--space-s);
-    border: var(--line-width) solid color-mix(in srgb, var(--color-paper) 84%, transparent);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .site-header.is-scrolled .site-header__shell::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: color-mix(in srgb, var(--color-paper) 78%, transparent);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
+  .site-header__nav > * {
+    min-height: 0;
   }
 
   .site-header.is-scrolled .site-header__row {
-    padding-block: var(--space-2xs);
-    border-block-end: 0;
+    padding-block: var(--space-xs);
   }
 
-  .site-header.is-scrolled .site-header__nav {
-    display: none;
+  .site-header.is-scrolled .site-header__nav.primary-nav {
+    grid-template-rows: 0fr;
+    padding-block: 0;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
   }
 
-  .site-header.is-scrolled .site-header__logo,
-  .site-header.is-scrolled .custom-logo {
-    max-height: var(--header-logo-height-compact);
+  // Clip only while collapsed so open mega / sub-menus are not cut off.
+  .site-header.is-scrolled .site-header__nav > * {
+    overflow: hidden;
   }
+}
+
+.site-header.is-measuring,
+.site-header.is-measuring * {
+  transition: none !important;
 }
 
 @include mixins.motion {
@@ -389,7 +379,7 @@
       box-shadow var(--duration-fast) var(--ease-out);
   }
 
-  .site-header__account:hover {
+  .site-header__actions .site-header__account:hover {
     background: color-mix(in srgb, var(--color-ink) 18%, var(--color-accent));
     border-color: transparent;
     color: var(--color-paper);
@@ -403,6 +393,6 @@
   }
 
   .site-header__search-submit:hover {
-    background: color-mix(in srgb, var(--color-ink) 18%, var(--color-accent));
+    background: color-mix(in srgb, var(--color-ink) 12%, var(--color-primary-300));
   }
 }

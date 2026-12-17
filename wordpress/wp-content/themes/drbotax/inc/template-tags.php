@@ -7,6 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+add_filter( 'nav_menu_item_title', 'drbotax_primary_menu_item_icon', 10, 4 );
+
 /**
  * Default full logo URL when no Customizer logo is set.
  *
@@ -104,6 +106,55 @@ function drbotax_is_current_account_menu_item( $endpoint ) {
 	}
 
 	return true;
+}
+
+/**
+ * Prepend a Phosphor icon to Primary menu item titles.
+ *
+ * Set CSS class `drbotax-icon-{GlyphName}` on the menu item
+ * (Appearance → Menus → Screen Options → CSS Classes).
+ *
+ * @param string   $title The menu item title.
+ * @param WP_Post  $item  Menu item.
+ * @param stdClass $args  Menu args.
+ * @param int      $depth Depth.
+ * @return string
+ */
+function drbotax_primary_menu_item_icon( $title, $item, $args, $depth ) {
+	unset( $depth );
+
+	$location = isset( $args->theme_location ) ? (string) $args->theme_location : '';
+
+	if ( 'primary' !== $location || ! $item instanceof WP_Post ) {
+		return $title;
+	}
+
+	$classes = is_array( $item->classes ) ? $item->classes : array();
+	$icon    = '';
+
+	foreach ( $classes as $class ) {
+		if ( ! is_string( $class ) || 0 !== strpos( $class, 'drbotax-icon-' ) ) {
+			continue;
+		}
+
+		$stem = substr( $class, strlen( 'drbotax-icon-' ) );
+		$stem = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $stem );
+
+		if ( is_string( $stem ) && '' !== $stem ) {
+			$icon = $stem;
+			break;
+		}
+	}
+
+	if ( '' === $icon ) {
+		return $title;
+	}
+
+	return sprintf(
+		'<span class="icon-%1$s" aria-hidden="true"></span>%2$s',
+		esc_attr( $icon ),
+		$title
+	);
 }
 
 /**

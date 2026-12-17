@@ -25,10 +25,17 @@ if ( '' === $drbotax_account_url ) {
 	$drbotax_account_url = $drbotax_logged_in ? home_url( '/' ) : wp_login_url();
 }
 
-$drbotax_account_label = $drbotax_logged_in
-	? __( 'Account', 'drbotax' )
-	: __( 'Log in / Register', 'drbotax' );
-$drbotax_cart_count    = drbotax_cart_count();
+$drbotax_account_label = __( 'Log in / Register', 'drbotax' );
+
+if ( $drbotax_logged_in ) {
+	$drbotax_user          = wp_get_current_user();
+	$drbotax_display_name  = $drbotax_user instanceof WP_User ? trim( (string) $drbotax_user->display_name ) : '';
+	$drbotax_account_label = '' !== $drbotax_display_name
+		? $drbotax_display_name
+		: __( 'Account', 'drbotax' );
+}
+
+$drbotax_cart_count = drbotax_cart_count();
 ?>
 <header class="site-header">
 	<div class="site-header__shell">

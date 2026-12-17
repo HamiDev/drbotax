@@ -63,30 +63,17 @@
       transform var(--duration-fast) var(--ease-out);
   }
 
-  // Header size motion only after boot, so first paint is not animated.
-  .site-header.is-ready {
-    transition: padding-block var(--duration-base) var(--ease-out);
-  }
-
-  .site-header.is-ready .site-header__shell {
-    transition: width var(--duration-base) var(--ease-out);
-  }
-
-  .site-header.is-ready .site-header__utility {
-    transition:
-      max-height var(--duration-base) var(--ease-out),
-      margin-block var(--duration-base) var(--ease-out),
-      padding-block var(--duration-base) var(--ease-out),
-      opacity var(--duration-fast) var(--ease-out);
-  }
-
+  // Header motion only after boot, so refresh mid-scroll does not animate open → closed.
   .site-header.is-ready .site-header__row {
     transition: padding-block var(--duration-base) var(--ease-out);
   }
 
-  .site-header.is-ready .site-header__logo,
-  .site-header.is-ready .custom-logo {
-    transition: max-height var(--duration-base) var(--ease-out);
+  .site-header.is-ready .site-header__nav {
+    transition:
+      grid-template-rows var(--duration-base) var(--ease-out),
+      padding-block var(--duration-base) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      visibility var(--duration-fast) var(--ease-out);
   }
 
   .drbotax a.button,

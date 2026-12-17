@@ -10,7 +10,7 @@
 	var exitThreshold = 8;
 
 	/**
-	 * Compacting the sticky header shortens the document and lowers scrollY.
+	 * Collapsing the nav shortens the sticky header and lowers scrollY.
 	 * Enter must sit above that height delta so the class cannot flip back.
 	 * Transitions are disabled while measuring so heights are final, not mid-animation.
 	 */
@@ -53,7 +53,7 @@
 
 	/**
 	 * Enable size transitions only after the initial scrolled state has painted,
-	 * so refresh does not animate the logo from compact to full.
+	 * so refresh does not animate the nav from open to closed.
 	 */
 	function enableReadyMotion() {
 		window.requestAnimationFrame( function () {
