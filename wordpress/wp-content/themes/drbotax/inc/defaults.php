@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 function drbotax_get_defaults() {
 	return array(
 		'color_ink'       => '#241816',
-		'color_paper'     => '#ffffff',
+		'color_paper'     => '#fffafb',
 		'color_accent'    => '#c10262',
 		'color_gold'      => '#a68456',
 		'color_line'      => '#eadfd6',
