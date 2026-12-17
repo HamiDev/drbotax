@@ -64,18 +64,23 @@
   }
 
   // Header size motion only after boot, so first paint is not animated.
-  .site-header.is-ready::before {
-    transition: opacity var(--duration-base) var(--ease-out);
+  .site-header.is-ready {
+    transition: padding-block var(--duration-base) var(--ease-out);
   }
 
-  .site-header.is-ready .site-header__announcement {
+  .site-header.is-ready .site-header__shell {
+    transition: width var(--duration-base) var(--ease-out);
+  }
+
+  .site-header.is-ready .site-header__utility {
     transition:
       max-height var(--duration-base) var(--ease-out),
+      margin-block var(--duration-base) var(--ease-out),
       padding-block var(--duration-base) var(--ease-out),
       opacity var(--duration-fast) var(--ease-out);
   }
 
-  .site-header.is-ready .site-header__bar {
+  .site-header.is-ready .site-header__row {
     transition: padding-block var(--duration-base) var(--ease-out);
   }
 
@@ -84,26 +89,11 @@
     transition: max-height var(--duration-base) var(--ease-out);
   }
 
-  .site-header.is-ready .site-header__nav {
-    transition:
-      max-height var(--duration-base) var(--ease-out),
-      opacity var(--duration-fast) var(--ease-out),
-      transform var(--duration-base) var(--ease-out),
-      overflow 0s linear var(--duration-base);
-  }
-
-  .site-header.is-ready.is-scrolled .site-header__nav {
-    transition:
-      max-height var(--duration-base) var(--ease-out),
-      opacity var(--duration-fast) var(--ease-out),
-      transform var(--duration-base) var(--ease-out),
-      overflow 0s linear 0s;
-  }
-
   .drbotax a.button,
   .drbotax button.button,
   .primary-menu a,
   .site-header__actions a,
+  .site-header__search-open,
   .site-footer a {
     transition:
       background-color var(--duration-fast) var(--ease-out),
@@ -126,7 +116,6 @@
   }
 
   .primary-menu a:hover,
-  .site-header__actions a:hover,
   .product-card__title a:hover {
     color: var(--color-accent);
   }

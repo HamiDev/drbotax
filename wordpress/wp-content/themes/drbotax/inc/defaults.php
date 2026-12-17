@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 function drbotax_get_defaults() {
 	return array(
 		'color_ink'       => '#241816',
-		'color_paper'     => '#faf6f3',
+		'color_paper'     => '#ffffff',
 		'color_accent'    => '#c10262',
 		'color_gold'      => '#a68456',
 		'color_line'      => '#eadfd6',
@@ -63,8 +63,12 @@ function drbotax_get_content_defaults() {
 		'empty_cart_title'         => __( 'Your cart is empty', 'drbotax' ),
 		'empty_cart_text'          => __( 'Browse the edit and bring something soft home.', 'drbotax' ),
 		'empty_cart_button_label'  => __( 'Continue shopping', 'drbotax' ),
-		'header_announcement'      => __( 'Free shipping on orders over 2,000,000 tomans', 'drbotax' ),
-		'header_support'           => __( 'Support is here for you', 'drbotax' ),
+		'header_phone'             => '',
+		'header_address'           => '',
+		'promo_snapp_title'        => __( 'Pay in installments with Snapp Pay', 'drbotax' ),
+		'promo_snapp_url'          => '',
+		'promo_digipay_title'      => __( 'Pay in installments with DigiPay', 'drbotax' ),
+		'promo_digipay_url'        => '',
 		'footer_about'             => __( 'Scent, shade, and care, chosen for everyday use.', 'drbotax' ),
 		'footer_quick_title'       => __( 'Quick access', 'drbotax' ),
 		'footer_care_title'        => __( 'Customer care', 'drbotax' ),

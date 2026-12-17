@@ -167,3 +167,106 @@ function drbotax_get_banner_slides() {
 
 	return $slides;
 }
+
+/**
+ * Theme artwork used when an installment card has no Customizer image.
+ *
+ * @param string $setting_id Theme mod id.
+ * @return string
+ */
+function drbotax_installment_promo_default_image( $setting_id ) {
+	$files = array(
+		'drbotax_promo_snapp_image'   => array(
+			'file'   => 'promo-snapp.jpg',
+			'width'  => 1024,
+			'height' => 341,
+		),
+		'drbotax_promo_digipay_image' => array(
+			'file'   => 'promo-digipay.jpg',
+			'width'  => 739,
+			'height' => 415,
+		),
+	);
+
+	if ( ! isset( $files[ $setting_id ] ) ) {
+		return '';
+	}
+
+	$file = $files[ $setting_id ];
+	$path = get_template_directory() . '/assets/images/' . $file['file'];
+
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+
+	return sprintf(
+		'<img class="installment-promo__image" src="%1$s" alt="" width="%2$d" height="%3$d" loading="lazy" decoding="async" />',
+		esc_url( get_template_directory_uri() . '/assets/images/' . $file['file'] ),
+		(int) $file['width'],
+		(int) $file['height']
+	);
+}
+
+/**
+ * Attachment markup for one installment card.
+ *
+ * A Customizer image replaces the theme artwork.
+ *
+ * @param string $setting_id Theme mod id.
+ * @return string
+ */
+function drbotax_installment_promo_image( $setting_id ) {
+	$image_id = absint( get_theme_mod( $setting_id, 0 ) );
+
+	if ( ! $image_id || ! wp_attachment_is_image( $image_id ) ) {
+		return drbotax_installment_promo_default_image( $setting_id );
+	}
+
+	$html = wp_get_attachment_image(
+		$image_id,
+		'large',
+		false,
+		array(
+			'class' => 'installment-promo__image',
+		)
+	);
+
+	return is_string( $html ) && '' !== $html ? $html : drbotax_installment_promo_default_image( $setting_id );
+}
+
+/**
+ * The two installment cards beside the homepage slideshow.
+ *
+ * @return array<int, array{title: string, url: string, image: string}>
+ */
+function drbotax_get_installment_promos() {
+	$definitions = array(
+		array(
+			'title' => 'promo_snapp_title',
+			'url'   => 'promo_snapp_url',
+			'image' => 'drbotax_promo_snapp_image',
+		),
+		array(
+			'title' => 'promo_digipay_title',
+			'url'   => 'promo_digipay_url',
+			'image' => 'drbotax_promo_digipay_image',
+		),
+	);
+	$promos      = array();
+
+	foreach ( $definitions as $definition ) {
+		$title = trim( (string) drbotax_mod( $definition['title'] ) );
+
+		if ( '' === $title ) {
+			continue;
+		}
+
+		$promos[] = array(
+			'title' => $title,
+			'url'   => esc_url_raw( (string) drbotax_mod( $definition['url'] ) ),
+			'image' => drbotax_installment_promo_image( $definition['image'] ),
+		);
+	}
+
+	return $promos;
+}

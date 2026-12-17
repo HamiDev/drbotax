@@ -24,19 +24,19 @@ function drbotax_customize_header( $wp_customize ) {
 
 	drbotax_register_text(
 		$wp_customize,
-		'header_announcement',
-		__( 'Shipping note', 'drbotax' ),
+		'header_phone',
+		__( 'Phone', 'drbotax' ),
 		'drbotax_header',
 		'text',
-		__( 'Shown at the start of the bar above the menu. Leave empty to hide it.', 'drbotax' )
+		__( 'Shown in the header. Leave empty to hide it.', 'drbotax' )
 	);
 
 	drbotax_register_text(
 		$wp_customize,
-		'header_support',
-		__( 'Support note', 'drbotax' ),
+		'header_address',
+		__( 'Address', 'drbotax' ),
 		'drbotax_header',
 		'text',
-		__( 'Shown at the end of the bar above the menu. Leave empty to hide it.', 'drbotax' )
+		__( 'Shown in the header. Leave empty to hide it.', 'drbotax' )
 	);
 }

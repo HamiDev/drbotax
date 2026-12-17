@@ -8,8 +8,6 @@
 }
 
 body {
-  position: relative;
-  isolation: isolate;
   color: var(--color-ink);
   background: var(--color-paper);
   font-family: var(--font-main);
@@ -17,19 +15,6 @@ body {
   font-weight: 400;
   line-height: var(--line-height-body);
   overflow-wrap: break-word;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("../images/bg-pattern.webp");
-  background-repeat: repeat;
-  background-position: top center;
-  background-size: 28rem;
-  opacity: 0.3;
 }
 
 h1,

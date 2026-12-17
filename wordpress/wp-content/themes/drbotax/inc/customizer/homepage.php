@@ -83,6 +83,52 @@ function drbotax_customize_homepage( $wp_customize ) {
 		);
 	}
 
+	drbotax_register_banner_image(
+		$wp_customize,
+		'drbotax_promo_snapp_image',
+		__( 'Snapp Pay image', 'drbotax' ),
+		__( 'Optional. Shown on the installment card.', 'drbotax' )
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'promo_snapp_title',
+		__( 'Snapp Pay heading', 'drbotax' ),
+		'drbotax_homepage'
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'promo_snapp_url',
+		__( 'Snapp Pay link', 'drbotax' ),
+		'drbotax_homepage',
+		'url',
+		__( 'Optional. The whole card becomes a link.', 'drbotax' )
+	);
+
+	drbotax_register_banner_image(
+		$wp_customize,
+		'drbotax_promo_digipay_image',
+		__( 'DigiPay image', 'drbotax' ),
+		__( 'Optional. Shown on the installment card.', 'drbotax' )
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'promo_digipay_title',
+		__( 'DigiPay heading', 'drbotax' ),
+		'drbotax_homepage'
+	);
+
+	drbotax_register_text(
+		$wp_customize,
+		'promo_digipay_url',
+		__( 'DigiPay link', 'drbotax' ),
+		'drbotax_homepage',
+		'url',
+		__( 'Optional. The whole card becomes a link.', 'drbotax' )
+	);
+
 	drbotax_register_text( $wp_customize, 'featured_heading', __( 'Featured heading', 'drbotax' ), 'drbotax_homepage' );
 }
 
