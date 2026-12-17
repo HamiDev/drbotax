@@ -1,0 +1,38 @@
+---
+description: Frontend JavaScript standards for the Drbotax theme
+globs: wordpress/wp-content/themes/drbotax/assets/js/**/*.js
+alwaysApply: false
+---
+
+# JavaScript
+
+ES6+ where supported by the enqueue pipeline; keep files small and focused. No React/Vue/Alpine unless there is a clear architectural reason. No inline event handlers in PHP markup.
+
+## Organization
+
+- One concern per file under `assets/js/` (`header.js`, `mega-menu.js`, `filter-drawer.js`, `product-quantity.js`, …).
+- Approved vendors only under `assets/js/vendor/` (Keen Slider is the current carousel dependency).
+- Wrap modules in an IIFE (or equivalent) with `"use strict";` to avoid globals — match existing files.
+- Enqueue from `inc/assets.php` with footer loading, `filemtime` versions, and **conditional** loading (home-only, shop-only, product-only).
+
+## Behavior
+
+- Prefer CSS for hover/open animations; JS handles state, focus, and WC integration.
+- Use event delegation on stable parents when lists re-render.
+- Idempotent init: guard against duplicate listeners when WooCommerce fragments or AJAX refresh the DOM.
+- Re-run only the needed initializer after AJAX (add-to-cart, cart fragments), not a full page boot.
+- Query breakpoints with the same values as SCSS (`40rem` / `64rem`).
+- Keep DOM reads/writes minimal; batch class/attribute updates.
+- Data attributes (`data-mega-parent`, `data-mega-panel`) as hooks between markup and scripts.
+
+## Accessibility
+
+- Toggle `hidden` / `aria-*` in sync with visual state.
+- Trap or manage focus in drawers and modals; restore focus on close.
+- Keyboard support for mega menu, drawers, and carousels.
+
+## Do not
+
+- Introduce jQuery for new code unless a WooCommerce script dependency already requires it.
+- Poll the DOM on an interval when events or MutationObserver (sparingly) would suffice.
+- Ship unused vendor weight for a single decorative effect.

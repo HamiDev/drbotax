@@ -1,5 +1,5 @@
 ---
-description: Theme template structure and semantic markup
+description: Theme templates, template parts, and semantic markup
 globs: wordpress/wp-content/themes/drbotax/**/*.php
 alwaysApply: false
 ---
@@ -10,12 +10,22 @@ Page templates compose sections. They do not contain large HTML blocks. Put each
 
 ```php
 get_header();
-get_template_part( 'template-parts/home/hero' );
+get_template_part( 'template-parts/home/banner' );
 get_template_part( 'template-parts/home/featured-products' );
 get_footer();
 ```
 
-- Use semantic HTML5: `header`, `nav`, `main`, `article`, `section`, `footer`, and `button` for actions.
-- WooCommerce overrides live in `woocommerce/` and change only the markup the design requires.
-- Product images need descriptive `alt` text. Interactive controls need a visible `:focus-visible` style.
-- One template part renders one region (hero, product card, mini cart, footer). Share the product card between the catalog and the homepage.
+## Structure
+
+- Group parts by domain: `header/`, `footer/`, `home/`, `product/`, `store/`, `cart/`, `account/`, `content/`, `pages/`.
+- Pass data via the `$args` array to `get_template_part()`; do not rely on ambient globals when avoidable.
+- One template part = one region (hero/banner, product card, filters drawer, footer). Share the product card across catalog, homepage, related, and search.
+- WooCommerce overrides live in `woocommerce/` and stay thin; reusable UI still belongs in `template-parts/`.
+
+## Markup
+
+- Semantic HTML5: `header`, `nav`, `main`, `article`, `section`, `footer`; `button` for actions that are not navigation.
+- BEM class names matching the SCSS component (`product-card`, `product-card__media`).
+- State classes: `is-active`, `is-filled`, `is-open` (not bespoke verb classes).
+- Product images need descriptive `alt`. Decorative icons: `aria-hidden="true"`.
+- Interactive controls need a visible `:focus-visible` style (defined in SCSS tokens).

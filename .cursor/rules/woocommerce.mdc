@@ -1,0 +1,44 @@
+---
+description: WooCommerce integration rules for the Drbotax storefront
+globs: wordpress/wp-content/themes/drbotax/{inc,woocommerce,template-parts}/**/*
+alwaysApply: false
+---
+
+# WooCommerce
+
+Declare support in `inc/setup.php` (`woocommerce`, gallery zoom/lightbox/slider). Never break core cart, checkout, account, or variation flows when customizing appearance.
+
+## Prefer hooks, then overrides
+
+1. Adjust markup and placement with WooCommerce actions/filters.
+2. Override templates under `woocommerce/` only when hooks cannot achieve the design.
+3. Keep overrides minimal — change only the markup the design needs.
+4. Isolate shop logic in `inc/shop.php`, `inc/product.php`, `inc/cart.php`, etc.
+
+## Surfaces to customize
+
+| Area | Approach |
+|------|----------|
+| Shop / category archives | `woocommerce/archive-product.php` + `template-parts/store/*` |
+| Product card | Shared `template-parts/product/card.php` via loop override |
+| Single product | Hooks + focused overrides (`content-single-product.php`, add-to-cart) |
+| Gallery / variations | Enhance WC gallery; keep variation form functional |
+| Filters / sorting | `template-parts/store/filters*.php` + conditional JS |
+| Search results | Same product card; preserve query params |
+| Cart / empty cart | Hooks + `template-parts/cart/*` |
+| Mini cart / drawers | Template part + CSS motion; sync with WC fragments if used |
+| Checkout / My Account | Style via SCSS; override templates sparingly |
+| Related / upsells / cross-sells | Reuse product card; do not invent a second card markup |
+
+## Product data
+
+- Use `$product->get_*()` / `wc_get_product()` as the single source for name, price, stock, SKU, attributes, and images.
+- Shade, size, and other attributes must stay visible and selectable — beauty shoppers need them obvious.
+- Variable products: do not replace the variation form with a non-accessible custom control unless it stays wired to WC variation events.
+- Notices: style WooCommerce notices; do not suppress error/success feedback.
+
+## Safety
+
+- Guard with `class_exists( 'WooCommerce' )` / `function_exists( 'WC' )` where theme code can run without WooCommerce.
+- Conditional enqueue: shop scripts on shop/product views only (`inc/assets.php` pattern).
+- After AJAX (fragments, add-to-cart), re-init only the components that need it — see JavaScript rule.

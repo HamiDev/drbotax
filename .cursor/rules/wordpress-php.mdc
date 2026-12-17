@@ -6,11 +6,11 @@ alwaysApply: false
 
 # WordPress PHP
 
-Follow WordPress Coding Standards. Indent PHP with tabs. Prefix functions, hooks, and options with `drbotax_`.
+Follow WordPress Coding Standards. Indent PHP with tabs. Prefix functions, hooks, options, and script handles with `drbotax_`. Guard every file with `defined( 'ABSPATH' ) || exit;`.
 
 ## Data in, data out
 
-Sanitize input with `sanitize_text_field()`, `sanitize_email()`, or `esc_url_raw()`. Escape output with `esc_html()`, `esc_attr()`, `esc_url()`, or `wp_kses_post()`. Unslash superglobals before sanitizing. Verify a nonce on every form.
+Sanitize input (`sanitize_text_field()`, `sanitize_email()`, `esc_url_raw()`, …). Escape output (`esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`). Unslash superglobals before sanitizing. Verify a nonce on every form.
 
 ```php
 check_admin_referer( 'drbotax_save_settings' );
@@ -26,10 +26,12 @@ printf(
 
 ## WordPress APIs
 
-- Load assets with `wp_enqueue_style()` and `wp_enqueue_script()`. Scripts load in the footer.
-- Query posts and products with `WP_Query` or `wc_get_products()`. Write SQL only when those APIs cannot express the query, and then use `$wpdb->prepare()`.
-- Translate shopper-facing strings with the `drbotax` text domain.
-- Read presentation settings with `get_theme_mod()`. Seed defaults in the Customizer and in `abstracts/_colors.scss`.
+- Load assets with `wp_enqueue_style()` / `wp_enqueue_script()`. Scripts in the footer (`true`). Version with `filemtime()` when practical.
+- Query with `WP_Query` or `wc_get_products()`. Raw SQL only when those cannot express the need, then `$wpdb->prepare()`.
+- Translate shopper-facing strings with text domain `drbotax`.
+- Read presentation settings with `get_theme_mod()`. Defaults live in `inc/defaults.php` and matching SCSS tokens in `abstracts/`.
+- Local variables in templates may use a `$drbotax_` prefix to avoid collisions with WordPress globals.
+- No inline CSS or JS in templates unless a technical constraint requires it (prefer `inc/inline-css.php` for Customizer tokens).
 
 ```php
 $accent = get_theme_mod( 'drbotax_color_accent', '#c10262' );

@@ -1,0 +1,38 @@
+---
+description: Performance and Core Web Vitals rules for Drbotax
+globs: wordpress/wp-content/themes/drbotax/**/*.{php,scss,js}
+alwaysApply: false
+---
+
+# Performance
+
+Beauty shops live on imagery — optimize without dulling the product presentation.
+
+## Assets
+
+- One compiled CSS bundle from SCSS; avoid extra stylesheets unless conditionally justified (icons are already separate).
+- Conditional JS: enqueue shop/product/home scripts only on views that need them (`inc/assets.php`).
+- Scripts in footer. No duplicate libraries. Prefer CSS over JS for UI chrome.
+- Fonts: preload critical faces from PHP (`drbotax_preload_fonts`); limit family/weight count; use `font-display` that avoids long invisible text.
+
+## Images
+
+- Use `wp_get_attachment_image()` / WC image helpers with proper sizes.
+- Lazy-load below-the-fold images (`loading="lazy"`, `decoding="async"`).
+- LCP image (hero or primary product): eager, with width/height or aspect-ratio to prevent CLS.
+- Prefer modern formats in theme assets when authored (e.g. webp patterns already in `assets/images/`).
+
+## Runtime
+
+- Minimize DOM depth in loops (product grids).
+- Animate with `transform`/`opacity` only; motion must not hurt scroll or INP.
+- Avoid layout-thrashing JS; no forced sync reflows in hot paths.
+- Efficient product queries: `wc_get_products` / targeted `WP_Query`; no unbounded meta queries on archive templates.
+- Do not load cart/checkout-only CSS/JS globally.
+
+## Checklist for new features
+
+1. Is this script/style conditional?
+2. Does the LCP element stay stable (no late-loading hero swap)?
+3. Are grid images sized and lazy-loaded correctly?
+4. Does motion stay off the main thread’s layout path?

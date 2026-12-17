@@ -1,0 +1,32 @@
+---
+description: Beauty-brand UI/UX design language for Drbotax
+globs: wordpress/wp-content/themes/drbotax/{scss,template-parts,woocommerce}/**/*
+alwaysApply: false
+---
+
+# UI / UX — Beauty Retail
+
+Design for a modern cosmetics and personal-care brand: refined, calm, product-led. One design system across home, catalog, product, cart, and account — do not invent a new visual language per page.
+
+## Priorities
+
+- Product imagery is the hero: large, sharp, uncluttered.
+- Elegant typography with clear hierarchy; body stays readable; display sizes reserved for true moments.
+- Balanced whitespace from the spacing scale — not arbitrary paddings.
+- Sophisticated use of ink / paper / accent / gold; accent for CTAs and key moments, not decoration everywhere.
+- Obvious shade, size, price, stock, and primary action on product surfaces.
+- Intuitive navigation (header, mega menu, mobile bottom nav) and a frictionless path to cart/checkout.
+
+## Composition
+
+- First viewport of marketing surfaces: brand + one message + one CTA group + dominant imagery — avoid dashboard clutter, stat strips, and promo chip piles.
+- Cards are interaction containers (product, category), not decorative boxes. Prefer open layouts with space and type over heavy borders/shadows.
+- One job per section: one headline, one short support line, one primary action when needed.
+- Avoid excessive ornament, glassmorphism, neon glow, and generic “AI aesthetic” purple gradients.
+
+## Shopping UX
+
+- Product card: image → name → price/rating → cart or view action.
+- Single product: gallery and buy path stay above-the-fold on desktop; sticky buy bar is acceptable on mobile when it helps conversion without covering critical content.
+- Filters and sorting stay usable on small screens (drawer pattern already used for shop filters).
+- Empty cart and account states should feel on-brand, not like default WooCommerce chrome.

@@ -1,0 +1,41 @@
+---
+description: Accessibility requirements for the Drbotax theme
+globs: wordpress/wp-content/themes/drbotax/**/*.{php,scss,js}
+alwaysApply: false
+---
+
+# Accessibility
+
+Accessibility is required for every storefront surface — catalog, product, cart, checkout, account, and chrome (header, drawers, mega menu).
+
+## Markup and structure
+
+- Semantic HTML5 landmarks; one `h1` per view; heading levels in order.
+- Buttons for actions, links for navigation. Do not make clickable `div`s.
+- Forms: visible labels (or durable `aria-label` when the design hides the label), associated errors, and WooCommerce validation messaging preserved.
+- Images: descriptive `alt` for products/scenes; empty `alt` for decorative images; icons that repeat adjacent text get `aria-hidden="true"`.
+
+## Keyboard and focus
+
+- All interactive controls reachable and operable by keyboard.
+- Visible `:focus-visible` using `--focus-width` / `--focus-offset` tokens — never `outline: none` without a replacement.
+- Drawers, mega menu, and modals: open/close with Escape where expected; manage focus; restore focus to the invoker on close.
+- Do not rely on hover alone for essential shop actions (shade select, add to cart, filters).
+
+## ARIA
+
+- Use ARIA only to fill semantic gaps (`role="img"` + `aria-label` on custom star ratings is fine).
+- Keep `aria-expanded`, `aria-selected`, `hidden`, and `aria-controls` synchronized with JS state.
+- Live regions for add-to-cart / notice updates when feedback is not otherwise announced.
+
+## Perception
+
+- Maintain sufficient contrast for text and UI chrome on paper/ink/accent surfaces (including gold on paper).
+- Respect `prefers-reduced-motion` (see motion rule).
+- Tap targets comfortable on mobile; bottom nav and filter controls must stay usable.
+
+## Do not ship
+
+- Keyboard traps outside intentional modal focus locks.
+- Auto-playing motion that cannot be paused.
+- Color as the only signal for sale/stock/error state.

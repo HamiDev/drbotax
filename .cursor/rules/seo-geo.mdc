@@ -6,7 +6,7 @@ alwaysApply: false
 
 # SEO & GEO
 
-Every page and template part must be discoverable by search engines and citable by generative answer engines. Prefer WordPress and WooCommerce APIs over custom head markup or duplicate meta plugins in the theme.
+Every page and template part must be discoverable by search engines and citable by generative answer engines. Prefer WordPress and WooCommerce APIs over custom head markup or duplicate meta plugins in the theme. Implement helpers in `inc/seo.php`.
 
 ## Document head
 
@@ -20,7 +20,7 @@ Every page and template part must be discoverable by search engines and citable 
 
 - One `h1` per page. Nest `h2`–`h3` in order; do not skip levels for style.
 - Put the primary answer or product claim in the first readable block (name, what it is, who it is for). GEO systems cite clear, factual sentences.
-- Product template parts must expose name, price, currency, availability, SKU/shade/size, and short description in plain HTML—not only in images or scripts.
+- Product template parts must expose name, price, currency, availability, SKU/shade/size, and short description in plain HTML — not only in images or scripts.
 - Images need descriptive `alt` that names the product or scene. Decorative images use empty `alt`.
 - Internal links use descriptive anchors (`View rose serum`) instead of “click here”.
 - Keep copy calm and precise; avoid keyword stuffing and hidden text.

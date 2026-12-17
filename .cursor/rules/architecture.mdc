@@ -1,0 +1,55 @@
+---
+description: Drbotax theme directory layout and PHP organization
+globs: wordpress/wp-content/themes/drbotax/**/*
+alwaysApply: false
+---
+
+# Theme Architecture
+
+`functions.php` is an entry point only. It requires focused files under `inc/`. Never dump feature logic into `functions.php`.
+
+## Directory map
+
+```
+drbotax/
+  functions.php              # require list only
+  style.css                  # theme header metadata
+  front-page.php, *.php      # thin templates that compose parts
+  inc/
+    setup.php                # theme supports, menus, body classes
+    assets.php               # enqueue CSS/JS (conditional)
+    defaults.php             # Customizer / token defaults
+    sanitize.php             # shared sanitizers
+    inline-css.php           # Customizer → CSS custom properties
+    template-tags.php        # pure presentation helpers
+    seo.php                  # head / schema helpers
+    shop.php, product.php, cart.php, …
+    customizer.php           # loads customizer/*.php panels
+    customizer/              # one panel/section file per concern
+  template-parts/
+    header/, footer/, home/, product/, store/, cart/, account/, content/, pages/
+  woocommerce/               # WC template overrides (minimal)
+  scss/                      # source styles → assets/css/main.css
+  assets/
+    css/main.css             # compiled (commit)
+    js/                      # one concern per file
+    js/vendor/               # approved third-party only (e.g. keen-slider)
+    icons/, images/, fonts/
+  languages/
+```
+
+## Separation of concerns
+
+| Layer | Lives in | Does |
+|-------|----------|------|
+| Bootstrap | `functions.php`, `inc/setup.php` | Supports, menus, textdomain |
+| Behavior / data | `inc/*.php` | Hooks, queries, Customizer, enqueue |
+| Presentation helpers | `inc/template-tags.php` | Small escaped render helpers |
+| Markup | templates + `template-parts/` | Structure only; no business logic |
+| Styles | `scss/` | Tokens + components |
+| Scripts | `assets/js/` | Progressive enhancement |
+
+- Prefer hooks and filters over changing core behavior.
+- Keep WooCommerce logic in shop/product/cart-related `inc/` files, not in general setup.
+- Customizer panels: one file per domain under `inc/customizer/` (colors, typography, buttons, header, footer, spacing, social, homepage, …).
+- Do not invent custom post types for catalog data WooCommerce already models (products, categories, attributes).

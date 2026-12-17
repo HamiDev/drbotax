@@ -1,0 +1,32 @@
+---
+description: Reusable component boundaries for the Drbotax theme
+globs: wordpress/wp-content/themes/drbotax/{template-parts,scss/components,assets/js}/**/*
+alwaysApply: false
+---
+
+# Components
+
+Build the storefront from reusable components. Each has one responsibility, shared markup when reused, and matching SCSS (and JS only if needed).
+
+## When to extract
+
+Extract a template part + SCSS partial when the UI is reused or is a coherent interactive unit (product card, filter drawer, mega menu, buy bar). Do **not** create a file for every trivial span or icon wrapper.
+
+## Catalog of expected components
+
+Buttons · product cards · badges · price · rating · galleries · category cards · brand logos · navigation · mega menu · bottom nav · search · mini cart / drawers · banners · sliders · breadcrumbs · pagination · newsletter · modals · tabs / accordions · notices · shop toolbar / filters.
+
+## Contract
+
+- Accept configurable data (`$args`, theme mods, product objects) — no hardcoded marketing copy inside shared components.
+- Own SCSS in `scss/components/_*.scss` (one component per partial).
+- Own JS in `assets/js/<name>.js` only when CSS cannot handle the interaction; enqueue conditionally.
+- Naming: BEM block = component (`product-card`, `mega-menu`, `shop-filters`).
+- Responsive within the component using shared breakpoint mixins — not one-off media queries with magic numbers.
+- Beauty-shop specifics on product card: image dominant, name, price, rating, clear add-to-cart or “view” action; shade/size cues when relevant.
+
+## Anti-patterns
+
+- Duplicating product card markup in homepage vs archive.
+- Putting cart drawer markup only inside a WooCommerce override when a shared part would serve header + cart page.
+- Mixing layout page styles into a reusable component partial (page chrome belongs in `scss/pages/` or `scss/layout/`).

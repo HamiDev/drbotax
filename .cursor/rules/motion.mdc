@@ -1,42 +1,53 @@
 ---
-description: CSS motion for the Drbotax storefront
-globs: "**/*.scss"
+description: CSS motion system for the Drbotax storefront
+globs: "**/*.{scss,js}"
 alwaysApply: false
 ---
 
 # Motion
 
-Animate with CSS in `utilities/_motion.scss` and the component partial that owns the element. Reach for JavaScript only when CSS cannot express the interaction.
+Animate with CSS in `utilities/_motion.scss` and the component partial that owns the element. Use JavaScript only when CSS cannot express the interaction (focus traps, carousel logic, WC AJAX rebind).
 
-Use `transform` and `opacity`. Duration tokens: `--duration-fast: 180ms`, `--duration-base: 280ms`, `--duration-slow: 560ms`. Easing: `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`.
+## Tokens
 
-- Cards lift `4px` and deepen the shadow on hover.
-- Buttons transition color and shadow. No bounce, elastic, or infinite loops.
-- Drawers and the mini cart slide with `translateX` or `translateY`.
-- Hero and product-grid entrance can stagger, capped at six children.
-- `scroll-behavior: smooth` applies only when the shopper allows motion.
+Use existing custom properties — do not invent one-off durations in components:
+
+- `--duration-fast: 180ms` · `--duration-base: 280ms` · `--duration-slow: 560ms`
+- `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`
+- `--lift-distance`, `--rise-distance`, `--stagger-step`
+
+Prefer `transform` and `opacity`. Avoid animating `width`, `height`, `top`, or properties that trigger layout thrash.
+
+## Patterns
+
+- Product cards: lift (`translateY`) + shadow deepen on hover.
+- Buttons: color/shadow transitions; no bounce, elastic, or infinite loops.
+- Drawers / mini cart / filter panel: `translateX` / `translateY`.
+- Mega menu / dropdowns: opacity + transform; keep keyboard operable.
+- Image hover: restrained scale on the image layer, not the whole layout.
+- Add-to-cart feedback: brief, non-blocking; do not block checkout.
+- Entrances: optional stagger, capped (e.g. six children).
+- Sliders: Keen Slider when needed; keep transitions modest.
+- Skeletons/loading: subtle opacity pulse only if content load is slow enough to need it.
+
+## Reduced motion
+
+Wrap purposeful motion in the `motion` mixin (`abstracts/_mixins.scss`). Always respect `prefers-reduced-motion`:
 
 ```scss
-@media (prefers-reduced-motion: no-preference) {
+@use "../abstracts/mixins" as mixins;
+
+@include mixins.motion {
   .product-card {
     transition:
       transform var(--duration-base) var(--ease-out),
       box-shadow var(--duration-base) var(--ease-out);
 
     &:hover {
-      transform: translateY(-4px);
+      transform: translateY(calc(-1 * var(--lift-distance)));
     }
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
 ```
+
+Never sacrifice usability or accessibility for visual effects.

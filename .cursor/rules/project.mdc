@@ -1,27 +1,37 @@
 ---
-description: Drbotax shop context, stack, and theme boundaries
+description: Drbotax philosophy, stack, and theme boundaries
 alwaysApply: true
 ---
 
 # Drbotax
 
-Drbotax is a WooCommerce shop for beauty and cosmetic products. The storefront is a custom theme at `wordpress/wp-content/themes/drbotax`. Text domain and function prefix: `drbotax`.
+WooCommerce shop for cosmetics, skincare, beauty, and personal care. Theme only:
+
+`wordpress/wp-content/themes/drbotax`
+
+Text domain and function/hook/option prefix: `drbotax`.
 
 ## Stack
 
-- Docker Compose runs WordPress (`wordpress:7.1.5-php8.4-apache`), MySQL 8.4, and phpMyAdmin.
+- Docker Compose: WordPress (`wordpress:7.1.5-php8.4-apache`), MySQL 8.4, phpMyAdmin.
 - Shop: `http://localhost:8080`. Database UI: `http://localhost:8081`.
-- Secrets live in `.env`. Commit `.env.example` only.
+- Secrets in `.env`. Commit `.env.example` only.
 
-## Product
+## Philosophy
 
-- The shop is product-first: large photography, quiet type, generous space, and a short path from product to cart.
-- Declare WooCommerce support. Use WooCommerce hooks and `woocommerce/` template overrides for catalog, product, cart, checkout, and account.
-- Beauty retail tone: calm and precise. Shade, size, price, and availability stay obvious.
+- Modern, elegant, premium beauty retail — calm, precise, product-first.
+- Large photography, quiet type, generous whitespace, clear shade/size/price/availability.
+- Short path from product discovery to cart and checkout.
+- Modular, reusable components; maintainable and extensible code.
+- Separation of concerns: PHP logic in `inc/`, markup in templates/`template-parts/`, styles in `scss/`, behavior in `assets/js/`.
+- Follow WordPress and WooCommerce coding standards.
+- Prefer native APIs; avoid unnecessary dependencies and over-engineering.
+- Smooth motion where it helps; never at the cost of usability or accessibility.
 
 ## Boundaries
 
-- Change the theme only. Leave WordPress core, plugins, and uploads outside `wp-content/themes/drbotax` untouched.
-- Put color, typography, buttons, header, footer, layout, spacing, logo, and social links in the Theme Customizer. Components read those values. Do not hardcode them.
-- One function, one SCSS partial, and one template part each do one job.
-- Motion is CSS. See the SCSS and motion rules.
+- Change the theme only. Leave core, plugins, and uploads outside the theme untouched.
+- Colors, typography, buttons, header, footer, layout, spacing, logo, and social links live in the Theme Customizer. Components read those values via CSS custom properties / `get_theme_mod()`. Do not hardcode them in components.
+- One function, one SCSS partial, one JS module, and one template part each do one job.
+- Motion is CSS-first. See motion, SCSS, and JavaScript rules.
+- See `AGENTS.md` for the full rule map.

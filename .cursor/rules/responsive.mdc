@@ -1,0 +1,45 @@
+---
+description: Mobile-first responsive rules and breakpoints for Drbotax
+globs: "**/*.{scss,js,php}"
+alwaysApply: false
+---
+
+# Responsive Design
+
+Mobile-first. Start from the small-screen layout, then enhance with shared mixins from `abstracts/_breakpoints.scss`.
+
+## Breakpoints
+
+| Token | Value | Mixin | Role |
+|-------|-------|-------|------|
+| `$narrow` | `40rem` | `narrow` | Large phones / small tablets |
+| `$wide` | `64rem` | `wide` | Desktop navigation, multi-column shop |
+
+Match JS media queries to the same values (see `mega-menu.js`: `(min-width: 64rem)`). Do not scatter magic pixel breakpoints in components.
+
+```scss
+@use "../abstracts/breakpoints" as bp;
+
+.product-grid {
+  grid-template-columns: 1fr;
+
+  @include bp.narrow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.wide {
+    grid-template-columns: repeat(var(--product-columns), 1fr);
+  }
+}
+```
+
+## Experience rules
+
+- Do not merely shrink desktop layouts. Design appropriate mobile patterns (bottom nav, filter drawer, sticky buy bar).
+- Navigation: desktop mega menu vs compact/mobile patterns must both stay usable and accessible.
+- Product grids: fewer columns on small screens; preserve tap targets (≥ ~44px).
+- Galleries: swipe-friendly on touch; thumbnails must not crush the buy box on narrow viewports.
+- Filters: drawer/off-canvas on small screens; sidebar acceptable from `wide` up when space allows.
+- Checkout and account forms: single column on small screens; comfortable input size; no horizontal scroll.
+- Wide desktops: respect `--content-width` (1440px); do not let product text lines grow endlessly.
+- Test critical paths at small phone, large phone, tablet, laptop, desktop, and wide desktop widths.

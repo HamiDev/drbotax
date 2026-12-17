@@ -1,40 +1,64 @@
 ---
-description: SCSS architecture, tokens, and Customizer-driven color
+description: SCSS architecture, design tokens, and Customizer-driven styles
 globs: "**/*.scss"
 alwaysApply: false
 ---
 
 # SCSS
 
-Use the modern Sass module system: `@use` and `@forward`. Never use `@import`.
+Use the modern Sass module system: `@use` and `@forward`. Never `@import`.
 
-Entry file: `scss/styles.scss`. Compile it with Dart Sass to `assets/css/main.css` and commit the CSS. `style.css` stays the WordPress theme header. PHP enqueues `assets/css/main.css`.
+Entry: `scss/styles.scss` → Dart Sass → `assets/css/main.css` (commit CSS). `style.css` is the WordPress theme header only. PHP enqueues `assets/css/main.css`.
+
+## Tree
 
 ```
 scss/
   abstracts/   _variables.scss _colors.scss _mixins.scss _functions.scss _breakpoints.scss
   base/        _reset.scss _typography.scss _global.scss
   layout/      _header.scss _footer.scss _grid.scss
-  components/  _button.scss _card.scss _form.scss _hero.scss _navigation.scss
-  pages/       _home.scss _single.scss _archive.scss
+  components/  one partial per UI component
+  pages/       _home.scss _single.scss _archive.scss _about.scss …
+  woocommerce/ optional when WC surfaces need dedicated partials (_cart.scss, _checkout.scss)
   utilities/   _helpers.scss _spacing.scss _motion.scss
   styles.scss
 ```
 
-One component per partial. Add `_product.scss`, `_cart.scss`, and `_checkout.scss` when those views are built.
+Add a `woocommerce/` SCSS folder when cart/checkout/account styles outgrow `components/`. Until then, keep WC-facing UI in focused component partials (`_product.scss`, `_shop-filters.scss`, `_cart-empty.scss`, …).
 
 ## Tokens
 
-Components consume custom properties. They do not contain raw hex, font names, or spacing literals. Defaults live in `abstracts/`. The Customizer overrides the properties at runtime.
+- **SCSS** for build-time helpers (breakpoint values, mixins).
+- **CSS custom properties** on `:root` for runtime design tokens (colors, space, type, radii, shadows, motion, z-index).
+- Components consume `var(--*)` only. No raw hex, font stacks, or spacing literals in component rules.
+- Customizer overrides properties via `inc/inline-css.php`. Keep defaults aligned across `abstracts/_colors.scss`, `abstracts/_variables.scss`, and `inc/defaults.php`.
 
 ```scss
-@use "../abstracts/colors" as colors;
-
 .button {
   background: var(--color-accent);
   color: var(--color-paper);
   padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-pill);
+  transition: background var(--duration-fast) var(--ease-out);
 }
 ```
 
-Default palette, replaced when the Customizer is set: ink `#241816`, paper `#faf6f3`, accent `#c10262`, gold `#a68456`, line `#eadfd6`. The accent is the brand magenta. Primary, green, and blue scales live beside it in `abstracts/_colors.scss` as `--color-primary-*`, `--color-green-*`, and `--color-blue-*`. Headings use a serif, UI a sans-serif, both stored as custom properties. Enqueue webfonts from PHP.
+## Token inventory (centralize here)
+
+| Domain | Examples |
+|--------|----------|
+| Color | `--color-ink`, `--color-paper`, `--color-accent`, `--color-gold`, `--color-line`, primary/green/blue scales, success/info roles |
+| Type | `--font-main`, `--font-size-*`, `--line-height-*` |
+| Space | `--space-unit` scale (`2xs`–`2xl`) |
+| Layout | `--content-width`, `--product-columns`, `--shop-filter-width`, header widths |
+| Radius | `--button-radius`, `--radius-soft`, `--radius-panel`, `--radius-pill` |
+| Shadow | `--shadow-rest`, `--shadow-soft`, `--shadow-lift` |
+| Motion | `--duration-*`, `--ease-out`, `--lift-distance`, `--stagger-step` |
+| Z-index | `--z-menu`, `--z-header`, `--z-skip`, `--z-drawer` (add new layers only in abstracts) |
+| Focus | `--focus-width`, `--focus-offset` |
+
+Default palette: ink `#241816`, paper `#faf6f3`, accent `#c10262`, gold `#a68456`, line `#eadfd6`. Enqueue webfonts from PHP.
+
+## Naming
+
+BEM for components. Body class `.drbotax` scopes theme overrides over plugin CSS when needed. State: `is-*`.
