@@ -1,6 +1,6 @@
 <?php
 /**
- * Product category carousel for the landing page.
+ * Product category grid for the landing page.
  *
  * @package Drbotax
  */
@@ -8,14 +8,6 @@
 defined( 'ABSPATH' ) || exit;
 
 $drbotax_categories = drbotax_get_home_product_categories();
-$drbotax_carousel   = count( $drbotax_categories ) > 4;
-$drbotax_slider     = 'home-categories__slider';
-
-if ( $drbotax_carousel ) {
-	$drbotax_slider .= ' home-categories__slider--carousel';
-} else {
-	$drbotax_slider .= ' home-categories__slider--static';
-}
 
 if ( empty( $drbotax_categories ) ) {
 	return;
@@ -24,7 +16,7 @@ if ( empty( $drbotax_categories ) ) {
 <section class="home-categories" aria-label="<?php esc_attr_e( 'Product categories', 'drbotax' ); ?>">
 	<div class="wrap">
 		<div class="home-categories__frame">
-			<div class="<?php echo esc_attr( $drbotax_slider ); ?>" role="list">
+			<div class="home-categories__list" role="list">
 				<?php foreach ( $drbotax_categories as $drbotax_node ) : ?>
 					<?php
 					$drbotax_term         = $drbotax_node['term'];
@@ -50,7 +42,7 @@ if ( empty( $drbotax_categories ) ) {
 						);
 					}
 					?>
-					<div class="home-categories__slide" role="listitem">
+					<div class="home-categories__item" role="listitem">
 						<a class="home-categories__card" href="<?php echo esc_url( $drbotax_category_url ); ?>">
 							<span class="home-categories__media" aria-hidden="true">
 								<?php if ( is_string( $drbotax_thumbnail ) && '' !== $drbotax_thumbnail ) : ?>

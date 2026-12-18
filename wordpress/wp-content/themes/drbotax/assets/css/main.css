@@ -1,6 +1,6 @@
 :root {
   --color-ink: #241816;
-  --color-paper: #fffafb;
+  --color-paper: #fbf1f1;
   --color-accent: #c10262;
   --color-gold: #a68456;
   --color-line: #eadfd6;
@@ -1434,34 +1434,15 @@ a {
   width: 100%;
 }
 
-.home-categories__slider {
-  width: 100%;
-}
-
-.home-categories__slide {
-  min-width: 0;
-}
-
-.home-categories__slider--static {
+.home-categories__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-m) var(--space-s);
+  width: 100%;
 }
 
-.home-categories__slider--carousel {
-  display: grid;
-  grid-auto-columns: calc((100% - var(--space-s)) / 2);
-  grid-auto-flow: column;
-  gap: var(--space-m) var(--space-s);
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  padding-block-end: var(--space-xs);
-  scroll-snap-type: inline mandatory;
-  -webkit-overflow-scrolling: touch;
-}
-
-.home-categories__slider--carousel .home-categories__slide {
-  scroll-snap-align: start;
+.home-categories__item {
+  min-width: 0;
 }
 
 .home-categories__card {
@@ -1511,8 +1492,8 @@ a {
 }
 
 @media (min-width: 40rem) {
-  .home-categories__slider--static {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .home-categories__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-l) var(--space-m);
   }
   .home-categories__media {
@@ -1522,9 +1503,9 @@ a {
     font-size: var(--font-size-base);
   }
 }
-@media (min-width: 60rem) {
-  .home-categories__slider--carousel {
-    grid-auto-columns: calc((100% - var(--space-m) * 3) / 4);
+@media (min-width: 64rem) {
+  .home-categories__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (prefers-reduced-motion: no-preference) {

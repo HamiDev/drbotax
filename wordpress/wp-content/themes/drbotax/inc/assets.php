@@ -39,7 +39,6 @@ function drbotax_enqueue_assets() {
 	);
 
 	drbotax_enqueue_login_background();
-	drbotax_enqueue_home_category_scripts();
 	drbotax_enqueue_banner_scripts();
 	drbotax_enqueue_shop_scripts();
 	drbotax_enqueue_product_scripts();
@@ -75,31 +74,6 @@ function drbotax_enqueue_keen_slider() {
 		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
 		array(),
 		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '6.8.6',
-		true
-	);
-}
-
-/**
- * Keen Slider and the landing-page category carousel.
- */
-function drbotax_enqueue_home_category_scripts() {
-	if ( ! is_front_page() ) {
-		return;
-	}
-
-	if ( count( drbotax_get_home_product_categories() ) < 2 ) {
-		return;
-	}
-
-	$script_path = get_template_directory() . '/assets/js/category-carousel.js';
-
-	drbotax_enqueue_keen_slider();
-
-	wp_enqueue_script(
-		'drbotax-category-carousel',
-		get_template_directory_uri() . '/assets/js/category-carousel.js',
-		array( 'drbotax-keen-slider' ),
-		file_exists( $script_path ) ? (string) filemtime( $script_path ) : '0.1.0',
 		true
 	);
 }
