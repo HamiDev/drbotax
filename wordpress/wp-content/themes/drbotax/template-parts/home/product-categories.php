@@ -35,16 +35,18 @@ if ( empty( $drbotax_categories ) ) {
 					if ( $drbotax_image_id > 0 ) {
 						$drbotax_thumbnail = wp_get_attachment_image(
 							$drbotax_image_id,
-							'medium',
+							'medium_large',
 							false,
 							array(
 								'class'    => 'home-categories__image',
-								'alt'      => $drbotax_term->name,
+								'alt'      => '',
 								'loading'  => 'lazy',
 								'decoding' => 'async',
 							)
 						);
 					}
+
+					$drbotax_arrow_icon = is_rtl() ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 					?>
 					<div class="home-categories__item" role="listitem">
 						<a class="home-categories__card" href="<?php echo esc_url( $drbotax_category_url ); ?>">
@@ -55,7 +57,10 @@ if ( empty( $drbotax_categories ) ) {
 									<span class="home-categories__placeholder icon-SquaresFour"></span>
 								<?php endif; ?>
 							</span>
-							<span class="home-categories__name"><?php echo esc_html( $drbotax_term->name ); ?></span>
+							<span class="home-categories__caption">
+								<span class="home-categories__name"><?php echo esc_html( $drbotax_term->name ); ?></span>
+								<span class="home-categories__go <?php echo esc_attr( $drbotax_arrow_icon ); ?>" aria-hidden="true"></span>
+							</span>
 						</a>
 					</div>
 				<?php endforeach; ?>
