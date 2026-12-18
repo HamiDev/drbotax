@@ -17,23 +17,63 @@ function drbotax_banner_slot_count() {
 }
 
 /**
+ * Theme photographs used when a slot has no Customizer image.
+ *
+ * @return array<int, array{file: string, width: int, height: int}>
+ */
+function drbotax_banner_default_files() {
+	return array(
+		1 => array(
+			'file'   => 'banner-1.webp',
+			'width'  => 1024,
+			'height' => 590,
+		),
+		2 => array(
+			'file'   => 'banner-2.webp',
+			'width'  => 1024,
+			'height' => 585,
+		),
+		3 => array(
+			'file'   => 'banner-3.webp',
+			'width'  => 1024,
+			'height' => 585,
+		),
+	);
+}
+
+/**
  * Theme image used when a slot has no Customizer image.
  *
  * @param int $index Slot number, starting at 1.
  * @return string
  */
 function drbotax_banner_default_image( $index ) {
-	$files = array(
-		1 => 'banner-1.webp',
-		2 => 'banner-2.webp',
-		3 => 'banner-3.webp',
-	);
+	$files = drbotax_banner_default_files();
 
 	if ( ! isset( $files[ $index ] ) ) {
 		return '';
 	}
 
-	return get_template_directory_uri() . '/assets/images/' . $files[ $index ];
+	return get_template_directory_uri() . '/assets/images/' . $files[ $index ]['file'];
+}
+
+/**
+ * Pixel size of a theme fallback photograph.
+ *
+ * @param int $index Slot number, starting at 1.
+ * @return array{width: int, height: int}|null
+ */
+function drbotax_banner_default_size( $index ) {
+	$files = drbotax_banner_default_files();
+
+	if ( ! isset( $files[ $index ] ) ) {
+		return null;
+	}
+
+	return array(
+		'width'  => $files[ $index ]['width'],
+		'height' => $files[ $index ]['height'],
+	);
 }
 
 /**
@@ -75,6 +115,12 @@ function drbotax_banner_slot_slide( $index ) {
 
 	if ( '' === $desktop ) {
 		$desktop = drbotax_banner_default_image( $index );
+		$size    = drbotax_banner_default_size( $index );
+
+		if ( is_array( $size ) ) {
+			$width  = $size['width'];
+			$height = $size['height'];
+		}
 	}
 
 	if ( '' === $desktop ) {

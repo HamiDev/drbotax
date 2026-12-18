@@ -11,13 +11,15 @@
 }
 
 .home-categories__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
   gap: var(--space-m) var(--space-s);
   width: 100%;
 }
 
 .home-categories__item {
+  flex: 1 1 calc((100% - var(--space-s)) / 2);
   min-width: 0;
 }
 
@@ -62,15 +64,18 @@
 
 .home-categories__name {
   display: block;
-  max-width: 12ch;
+  max-width: 100%;
   font-size: var(--font-size-small);
   line-height: 1.6;
 }
 
 @include bp.narrow {
   .home-categories__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-l) var(--space-m);
+  }
+
+  .home-categories__item {
+    flex-basis: calc((100% - (2 * var(--space-m))) / 3);
   }
 
   .home-categories__media {
@@ -83,8 +88,8 @@
 }
 
 @include bp.wide {
-  .home-categories__list {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .home-categories__item {
+    flex-basis: calc((100% - (5 * var(--space-m))) / 6);
   }
 }
 

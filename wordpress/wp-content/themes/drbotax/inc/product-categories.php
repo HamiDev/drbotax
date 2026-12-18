@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Transient key for the cached category tree.
  */
-define( 'DRBOTAX_PRODUCT_CAT_TREE_TRANSIENT', 'drbotax_product_cat_tree_v2' );
+define( 'DRBOTAX_PRODUCT_CAT_TREE_TRANSIENT', 'drbotax_product_cat_tree_v3' );
 
 add_action( 'created_product_cat', 'drbotax_flush_product_category_tree' );
 add_action( 'edited_product_cat', 'drbotax_flush_product_category_tree' );
@@ -28,7 +28,7 @@ function drbotax_flush_product_category_tree() {
 /**
  * Nested product_cat tree for shop filters and taxonomy fallbacks.
  *
- * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>}>}>
+ * @return array<int, array{term: WP_Term, thumbnail_id: int, home_image_id: int, children: array<int, mixed>}>
  */
 function drbotax_get_product_category_tree() {
 	if ( ! taxonomy_exists( 'product_cat' ) ) {
@@ -86,7 +86,7 @@ function drbotax_get_product_category_tree() {
  *
  * @param array<int, WP_Term[]> $by_parent Terms grouped by parent ID.
  * @param int                   $parent_id Parent term ID.
- * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>
+ * @return array<int, array{term: WP_Term, thumbnail_id: int, home_image_id: int, children: array<int, mixed>}>
  */
 function drbotax_build_product_category_branch( array $by_parent, $parent_id ) {
 	$parent_id = absint( $parent_id );
@@ -98,9 +98,10 @@ function drbotax_build_product_category_branch( array $by_parent, $parent_id ) {
 
 	foreach ( $by_parent[ $parent_id ] as $term ) {
 		$branch[] = array(
-			'term'         => $term,
-			'thumbnail_id' => absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) ),
-			'children'     => drbotax_build_product_category_branch( $by_parent, (int) $term->term_id ),
+			'term'          => $term,
+			'thumbnail_id'  => absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) ),
+			'home_image_id' => absint( get_term_meta( $term->term_id, DRBOTAX_HOME_IMAGE_META_KEY, true ) ),
+			'children'      => drbotax_build_product_category_branch( $by_parent, (int) $term->term_id ),
 		);
 	}
 
@@ -110,8 +111,8 @@ function drbotax_build_product_category_branch( array $by_parent, $parent_id ) {
 /**
  * Index category tree nodes by term ID.
  *
- * @param array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}> $nodes Tree nodes.
- * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>
+ * @param array<int, array{term: WP_Term, thumbnail_id: int, home_image_id: int, children: array<int, mixed>}> $nodes Tree nodes.
+ * @return array<int, array{term: WP_Term, thumbnail_id: int, home_image_id: int, children: array<int, mixed>}>
  */
 function drbotax_index_product_category_nodes( array $nodes ) {
 	$indexed = array();

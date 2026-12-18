@@ -26,11 +26,15 @@ if ( empty( $drbotax_categories ) ) {
 						continue;
 					}
 
+					$drbotax_image_id = ! empty( $drbotax_node['home_image_id'] )
+						? (int) $drbotax_node['home_image_id']
+						: ( ! empty( $drbotax_node['thumbnail_id'] ) ? (int) $drbotax_node['thumbnail_id'] : 0 );
+
 					$drbotax_thumbnail = '';
 
-					if ( ! empty( $drbotax_node['thumbnail_id'] ) ) {
+					if ( $drbotax_image_id > 0 ) {
 						$drbotax_thumbnail = wp_get_attachment_image(
-							(int) $drbotax_node['thumbnail_id'],
+							$drbotax_image_id,
 							'medium',
 							false,
 							array(

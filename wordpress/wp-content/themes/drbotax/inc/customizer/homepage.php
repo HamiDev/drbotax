@@ -42,7 +42,7 @@ function drbotax_customize_homepage( $wp_customize ) {
 				__( 'Slide %d mobile image', 'drbotax' ),
 				$index
 			),
-			__( 'Optional. Shown on small screens. The desktop image is cropped when this is empty.', 'drbotax' )
+			__( 'Optional. Shown on small screens.', 'drbotax' )
 		);
 
 		drbotax_register_text(

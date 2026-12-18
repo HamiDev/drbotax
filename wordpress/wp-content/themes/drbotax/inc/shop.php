@@ -175,9 +175,10 @@ function drbotax_prune_shop_filter_categories( array $nodes ) {
 		}
 
 		$kept[] = array(
-			'term'         => $node['term'],
-			'thumbnail_id' => isset( $node['thumbnail_id'] ) ? absint( $node['thumbnail_id'] ) : 0,
-			'children'     => $children,
+			'term'          => $node['term'],
+			'thumbnail_id'  => isset( $node['thumbnail_id'] ) ? absint( $node['thumbnail_id'] ) : 0,
+			'home_image_id' => isset( $node['home_image_id'] ) ? absint( $node['home_image_id'] ) : 0,
+			'children'      => $children,
 		);
 	}
 
