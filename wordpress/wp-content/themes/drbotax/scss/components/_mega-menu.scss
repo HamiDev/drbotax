@@ -5,6 +5,11 @@
   position: static;
 }
 
+// Native submenu is the order source for the mega panel; hide the dropdown UI.
+.primary-menu > .menu-item.drbotax-mega > .sub-menu {
+  display: none;
+}
+
 .mega-menu {
   display: none;
   margin: 0;

@@ -3,22 +3,32 @@
  * Product category mega menu panel.
  *
  * Trigger: Primary menu item with CSS class `drbotax-mega`.
+ * Order: menu assigned to “Mega menu categories”, else children under that
+ * Primary trigger, else the product category taxonomy tree.
  *
  * @package Drbotax
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_tree        = drbotax_get_product_category_tree();
-$drbotax_mega_prefix = 'drbotax-mega';
+$drbotax_parent_item_id = 0;
+$drbotax_mega_prefix    = 'drbotax-mega';
 
-if ( isset( $args ) && is_array( $args ) && isset( $args['id_prefix'] ) ) {
-	$drbotax_mega_candidate = sanitize_html_class( (string) $args['id_prefix'] );
+if ( isset( $args ) && is_array( $args ) ) {
+	if ( isset( $args['parent_item_id'] ) ) {
+		$drbotax_parent_item_id = absint( $args['parent_item_id'] );
+	}
 
-	if ( '' !== $drbotax_mega_candidate ) {
-		$drbotax_mega_prefix = $drbotax_mega_candidate;
+	if ( isset( $args['id_prefix'] ) ) {
+		$drbotax_mega_candidate = sanitize_html_class( (string) $args['id_prefix'] );
+
+		if ( '' !== $drbotax_mega_candidate ) {
+			$drbotax_mega_prefix = $drbotax_mega_candidate;
+		}
 	}
 }
+
+$drbotax_tree = drbotax_get_mega_menu_category_tree( $drbotax_parent_item_id );
 ?>
 <div class="mega-menu" data-mega-menu>
 	<?php if ( empty( $drbotax_tree ) ) : ?>

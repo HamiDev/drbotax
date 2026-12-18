@@ -47,30 +47,6 @@ function drbotax_customize_homepage( $wp_customize ) {
 
 		drbotax_register_text(
 			$wp_customize,
-			'banner_title_' . $index,
-			sprintf(
-				/* translators: %d: slide number. */
-				__( 'Slide %d heading', 'drbotax' ),
-				$index
-			),
-			'drbotax_homepage'
-		);
-
-		drbotax_register_text(
-			$wp_customize,
-			'banner_text_' . $index,
-			sprintf(
-				/* translators: %d: slide number. */
-				__( 'Slide %d subheading', 'drbotax' ),
-				$index
-			),
-			'drbotax_homepage'
-		);
-
-		drbotax_register_banner_side( $wp_customize, $index );
-
-		drbotax_register_text(
-			$wp_customize,
 			'banner_url_' . $index,
 			sprintf(
 				/* translators: %d: slide number. */
@@ -130,40 +106,6 @@ function drbotax_customize_homepage( $wp_customize ) {
 	);
 
 	drbotax_register_text( $wp_customize, 'featured_heading', __( 'Featured heading', 'drbotax' ), 'drbotax_homepage' );
-}
-
-/**
- * Add the text-side choice for one banner slot.
- *
- * @param WP_Customize_Manager $wp_customize Customizer manager.
- * @param int                  $index        Slot number, starting at 1.
- */
-function drbotax_register_banner_side( $wp_customize, $index ) {
-	$wp_customize->add_setting(
-		'drbotax_banner_side_' . $index,
-		array(
-			'default'           => drbotax_banner_side_default( $index ),
-			'sanitize_callback' => 'drbotax_sanitize_banner_side',
-			'transport'         => 'refresh',
-		)
-	);
-
-	$wp_customize->add_control(
-		'drbotax_banner_side_' . $index,
-		array(
-			'label'   => sprintf(
-				/* translators: %d: slide number. */
-				__( 'Slide %d text side', 'drbotax' ),
-				$index
-			),
-			'section' => 'drbotax_homepage',
-			'type'    => 'select',
-			'choices' => array(
-				'right' => __( 'Right', 'drbotax' ),
-				'left'  => __( 'Left', 'drbotax' ),
-			),
-		)
-	);
 }
 
 /**

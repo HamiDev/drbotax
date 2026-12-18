@@ -19,14 +19,6 @@ $drbotax_rtl       = is_rtl();
 $drbotax_prev_icon = $drbotax_rtl ? 'icon-ArrowRight' : 'icon-ArrowLeft';
 $drbotax_next_icon = $drbotax_rtl ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 $drbotax_split     = ! empty( $drbotax_slides ) && ! empty( $drbotax_promos );
-$drbotax_shop_url  = home_url( '/' );
-
-if ( function_exists( 'wc_get_page_permalink' ) ) {
-	$drbotax_shop = wc_get_page_permalink( 'shop' );
-	if ( is_string( $drbotax_shop ) && '' !== $drbotax_shop ) {
-		$drbotax_shop_url = $drbotax_shop;
-	}
-}
 ?>
 <section
 	class="banner"
@@ -35,7 +27,7 @@ if ( function_exists( 'wc_get_page_permalink' ) ) {
 	<?php endif; ?>
 	aria-label="<?php esc_attr_e( 'Banner', 'drbotax' ); ?>"
 >
-	<?php if ( ! empty( $drbotax_slides ) && '' === $drbotax_slides[0]['title'] ) : ?>
+	<?php if ( ! empty( $drbotax_slides ) ) : ?>
 		<h1 class="screen-reader-text"><?php echo esc_html( drbotax_site_name() ); ?></h1>
 	<?php endif; ?>
 	<div class="wrap banner__wrap">
@@ -52,13 +44,16 @@ if ( function_exists( 'wc_get_page_permalink' ) ) {
 						<div class="banner__slider keen-slider" data-banner>
 							<?php foreach ( $drbotax_slides as $drbotax_index => $drbotax_slide ) : ?>
 								<?php
-								$drbotax_side        = 'left' === $drbotax_slide['side'] ? 'left' : 'right';
-								$drbotax_slide_class = 'banner__slide banner__slide--' . $drbotax_side . ' keen-slider__slide';
+								$drbotax_slide_class = 'banner__slide keen-slider__slide';
 								if ( 0 === $drbotax_index ) {
 									$drbotax_slide_class .= ' is-current';
 								}
+								$drbotax_slide_url = $drbotax_slide['url'];
 								?>
 								<div class="<?php echo esc_attr( $drbotax_slide_class ); ?>"<?php echo 0 === $drbotax_index ? '' : ' aria-hidden="true"'; ?>>
+									<?php if ( '' !== $drbotax_slide_url ) : ?>
+										<a class="banner__link" href="<?php echo esc_url( $drbotax_slide_url ); ?>">
+									<?php endif; ?>
 									<picture class="banner__picture">
 										<?php if ( '' !== $drbotax_slide['mobile'] ) : ?>
 											<source media="(max-width: 39.99rem)" srcset="<?php echo esc_url( $drbotax_slide['mobile'] ); ?>">
@@ -78,25 +73,9 @@ if ( function_exists( 'wc_get_page_permalink' ) ) {
 											decoding="async"
 										>
 									</picture>
-									<div class="banner__copy">
-										<?php if ( '' !== $drbotax_slide['text'] ) : ?>
-											<p class="banner__text"><?php echo esc_html( $drbotax_slide['text'] ); ?></p>
-										<?php endif; ?>
-										<?php if ( '' !== $drbotax_slide['title'] ) : ?>
-											<?php if ( 0 === $drbotax_index ) : ?>
-												<h1 class="banner__title"><?php echo esc_html( $drbotax_slide['title'] ); ?></h1>
-											<?php else : ?>
-												<p class="banner__title"><?php echo esc_html( $drbotax_slide['title'] ); ?></p>
-											<?php endif; ?>
-										<?php endif; ?>
-										<?php
-										$drbotax_slide_url = '' !== $drbotax_slide['url'] ? $drbotax_slide['url'] : $drbotax_shop_url;
-										?>
-										<a class="banner__button" href="<?php echo esc_url( $drbotax_slide_url ); ?>">
-											<?php esc_html_e( 'Shop now', 'drbotax' ); ?>
-											<span class="<?php echo esc_attr( $drbotax_next_icon ); ?>" aria-hidden="true"></span>
+									<?php if ( '' !== $drbotax_slide_url ) : ?>
 										</a>
-									</div>
+									<?php endif; ?>
 								</div>
 							<?php endforeach; ?>
 						</div>

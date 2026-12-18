@@ -65,15 +65,7 @@ function drbotax_seo_get_description() {
 			$description = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
 		}
 	} elseif ( is_front_page() ) {
-		$slides = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
-
-		if ( ! empty( $slides[0]['text'] ) ) {
-			$description = $slides[0]['text'];
-		} elseif ( ! empty( $slides[0]['title'] ) ) {
-			$description = $slides[0]['title'];
-		} else {
-			$description = (string) drbotax_mod( 'footer_about' );
-		}
+		$description = (string) drbotax_mod( 'footer_about' );
 	}
 
 	if ( '' === trim( wp_strip_all_tags( (string) $description ) ) ) {

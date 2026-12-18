@@ -52,12 +52,6 @@ function drbotax_choice_map() {
 function drbotax_get_content_defaults() {
 	return array(
 		'featured_heading'         => __( 'Selected for you', 'drbotax' ),
-		'banner_title_1'           => __( 'Color, in a quieter light', 'drbotax' ),
-		'banner_text_1'            => __( 'Scent, shade, and care, side by side.', 'drbotax' ),
-		'banner_title_2'           => __( 'Care, kept light', 'drbotax' ),
-		'banner_text_2'            => __( 'Simple formulas for skin that wants less.', 'drbotax' ),
-		'banner_title_3'           => __( 'Hair, kept calm', 'drbotax' ),
-		'banner_text_3'            => __( 'Therapy for hair that wants to feel soft again.', 'drbotax' ),
 		'login_title'              => '',
 		'login_text'               => __( 'Sign in to continue to your account.', 'drbotax' ),
 		'empty_cart_title'         => __( 'Your cart is empty', 'drbotax' ),
