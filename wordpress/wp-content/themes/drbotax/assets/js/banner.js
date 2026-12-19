@@ -7,25 +7,24 @@
 		return;
 	}
 
-	var frame = root.closest( ".banner__frame" );
-	var slides = root.querySelectorAll( ".banner__slide" );
+	var track = root.querySelector( "[data-banner-track]" );
+	var slides = root.querySelectorAll( ".home-hero__slide" );
 
-	if ( ! frame || slides.length < 2 ) {
+	if ( ! track || slides.length < 2 ) {
 		return;
 	}
 
 	var reduce = window.matchMedia( "(prefers-reduced-motion: reduce)" ).matches;
 	var rtl = "rtl" === document.documentElement.dir;
-	var prev = frame.querySelector( "[data-banner-prev]" );
-	var next = frame.querySelector( "[data-banner-next]" );
-	var dots = frame.querySelectorAll( "[data-banner-dot]" );
+	var dots = root.querySelectorAll( "[data-banner-dot]" );
 	var duration = reduce ? 0 : 560;
-	var interval = 3000;
+	var interval = 5000;
 	var timer;
 
-	var slider = new KeenSlider( root, {
+	var slider = new KeenSlider( track, {
 		loop: true,
 		rtl: rtl,
+		selector: ".home-hero__slide",
 		defaultAnimation: {
 			duration: duration,
 		},
@@ -53,12 +52,12 @@
 	}
 
 	/**
-	 * True while the shopper is reading or the tab is hidden.
+	 * True while the shopper is reading, dragging, or motion is reduced.
 	 *
 	 * @return {boolean} Whether autoplay should wait.
 	 */
 	function held() {
-		return document.hidden || frame.matches( ":hover" ) || null !== frame.querySelector( ":focus-visible" );
+		return reduce || document.hidden || root.matches( ":hover" ) || null !== root.querySelector( ":focus" );
 	}
 
 	/**
@@ -102,18 +101,10 @@
 				dot.removeAttribute( "aria-current" );
 			}
 		} );
-	}
 
-	if ( prev ) {
-		prev.addEventListener( "click", function () {
-			slider.prev();
-		} );
-	}
-
-	if ( next ) {
-		next.addEventListener( "click", function () {
-			slider.next();
-		} );
+		if ( document.activeElement && document.activeElement.closest( "[data-banner-dot]" ) && dots[ current ] ) {
+			dots[ current ].focus();
+		}
 	}
 
 	dots.forEach( function ( dot ) {
@@ -124,22 +115,14 @@
 		} );
 	} );
 
-	frame.addEventListener( "mouseenter", clearTimer );
-	frame.addEventListener( "mouseleave", schedule );
-	frame.addEventListener( "focusin", clearTimer );
-	frame.addEventListener( "focusout", schedule );
-	document.addEventListener( "visibilitychange", function () {
-		if ( document.hidden ) {
-			clearTimer();
-		} else {
-			schedule();
-		}
-	} );
-
-	frame.addEventListener( "keydown", function ( event ) {
+	root.addEventListener( "keydown", function ( event ) {
 		var forward;
 
 		if ( "ArrowLeft" !== event.key && "ArrowRight" !== event.key ) {
+			return;
+		}
+
+		if ( event.target && event.target.closest( "a, button, input, textarea, select" ) && ! event.target.closest( "[data-banner-dot]" ) ) {
 			return;
 		}
 
@@ -156,5 +139,17 @@
 		}
 
 		event.preventDefault();
+	} );
+
+	root.addEventListener( "mouseenter", clearTimer );
+	root.addEventListener( "mouseleave", schedule );
+	root.addEventListener( "focusin", clearTimer );
+	root.addEventListener( "focusout", schedule );
+	document.addEventListener( "visibilitychange", function () {
+		if ( document.hidden ) {
+			clearTimer();
+		} else {
+			schedule();
+		}
 	} );
 }() );

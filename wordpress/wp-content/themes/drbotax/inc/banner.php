@@ -17,147 +17,181 @@ function drbotax_banner_slot_count() {
 }
 
 /**
- * Theme photographs used when a slot has no Customizer image.
+ * Previous single-hero copy, used until slide 1 is saved in the Customizer.
  *
- * @return array<int, array{file: string, width: int, height: int}>
- */
-function drbotax_banner_default_files() {
-	return array(
-		1 => array(
-			'file'   => 'banner-1.webp',
-			'width'  => 1024,
-			'height' => 590,
-		),
-		2 => array(
-			'file'   => 'banner-2.webp',
-			'width'  => 1024,
-			'height' => 585,
-		),
-		3 => array(
-			'file'   => 'banner-3.webp',
-			'width'  => 1024,
-			'height' => 585,
-		),
-	);
-}
-
-/**
- * Theme image used when a slot has no Customizer image.
- *
- * @param int $index Slot number, starting at 1.
+ * @param string $field eyebrow, title, text, button_label, or button_url.
  * @return string
  */
-function drbotax_banner_default_image( $index ) {
-	$files = drbotax_banner_default_files();
+function drbotax_banner_legacy_value( $field ) {
+	$field = sanitize_key( (string) $field );
 
-	if ( ! isset( $files[ $index ] ) ) {
+	if ( 'title' === $field ) {
+		$title = trim( (string) drbotax_mod( 'hero_title' ) );
+		$line  = trim( (string) drbotax_mod( 'hero_title_line' ) );
+
+		if ( '' !== $line ) {
+			$title = '' !== $title ? $title . "\n" . $line : $line;
+		}
+
+		return $title;
+	}
+
+	$map = array(
+		'eyebrow'      => 'hero_eyebrow',
+		'text'         => 'hero_text',
+		'button_label' => 'hero_button_label',
+		'button_url'   => 'hero_button_url',
+	);
+
+	if ( ! isset( $map[ $field ] ) ) {
 		return '';
 	}
 
-	return get_template_directory_uri() . '/assets/images/' . $files[ $index ]['file'];
+	return trim( (string) drbotax_mod( $map[ $field ] ) );
 }
 
 /**
- * Pixel size of a theme fallback photograph.
+ * Saved or fallback copy for one banner field.
  *
- * @param int $index Slot number, starting at 1.
- * @return array{width: int, height: int}|null
+ * Slide 1 still reads the previous single-hero settings until the new
+ * Customizer fields are saved.
+ *
+ * @param int    $index Slot number, starting at 1.
+ * @param string $field eyebrow, title, text, button_label, or button_url.
+ * @return string
  */
-function drbotax_banner_default_size( $index ) {
-	$files = drbotax_banner_default_files();
+function drbotax_banner_slide_value( $index, $field ) {
+	$index = absint( $index );
+	$field = sanitize_key( (string) $field );
+	$key   = 'drbotax_hero_slide_' . $field . '_' . $index;
+	$mods  = get_theme_mods();
 
-	if ( ! isset( $files[ $index ] ) ) {
+	if ( is_array( $mods ) && array_key_exists( $key, $mods ) ) {
+		return trim( (string) $mods[ $key ] );
+	}
+
+	if ( 1 !== $index ) {
+		return '';
+	}
+
+	return drbotax_banner_legacy_value( $field );
+}
+
+/**
+ * Button destination for one slide. An empty setting opens the shop.
+ *
+ * @param string $url Saved URL.
+ * @return string
+ */
+function drbotax_banner_slide_url( $url ) {
+	$url = trim( (string) $url );
+
+	if ( '' !== $url ) {
+		return $url;
+	}
+
+	return drbotax_shop_url();
+}
+
+/**
+ * Attachment data for one Customizer banner image.
+ *
+ * @param int $image_id Attachment id.
+ * @return array{id: int, url: string, alt: string, width: int, height: int}|null
+ */
+function drbotax_banner_slide_image( $image_id ) {
+	$image_id = absint( $image_id );
+
+	if ( ! $image_id || ! wp_attachment_is_image( $image_id ) ) {
 		return null;
 	}
 
+	$image_url = wp_get_attachment_image_url( $image_id, 'full' );
+
+	if ( ! is_string( $image_url ) || '' === $image_url ) {
+		return null;
+	}
+
+	$width  = 0;
+	$height = 0;
+	$meta   = wp_get_attachment_metadata( $image_id );
+
+	if ( is_array( $meta ) ) {
+		if ( ! empty( $meta['width'] ) ) {
+			$width = absint( $meta['width'] );
+		}
+
+		if ( ! empty( $meta['height'] ) ) {
+			$height = absint( $meta['height'] );
+		}
+	}
+
 	return array(
-		'width'  => $files[ $index ]['width'],
-		'height' => $files[ $index ]['height'],
+		'id'     => $image_id,
+		'url'    => $image_url,
+		'alt'    => trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) ),
+		'width'  => $width,
+		'height' => $height,
 	);
 }
 
 /**
- * One slide from a slot, or null when the slot has no image.
+ * One slide from a slot, or null when a later slot is empty.
  *
- * Slots 1 through 3 fall back to theme photographs. Later slots stay empty.
+ * Slide 1 always returns, using the previous hero copy when needed.
  *
  * @param int $index Slot number, starting at 1.
- * @return array{desktop: string, mobile: string, alt: string, url: string, width: int, height: int}|null
+ * @return array{eyebrow: string, title: string, text: string, button_label: string, button_url: string, image_id: int, desktop: string, alt: string, width: int, height: int}|null
  */
 function drbotax_banner_slot_slide( $index ) {
-	$image_id = absint( get_theme_mod( 'drbotax_banner_image_' . $index, 0 ) );
-	$desktop  = '';
-	$alt      = '';
-	$width    = 1600;
-	$height   = 1200;
+	$index        = absint( $index );
+	$eyebrow      = drbotax_banner_slide_value( $index, 'eyebrow' );
+	$title        = drbotax_banner_slide_value( $index, 'title' );
+	$text         = drbotax_banner_slide_value( $index, 'text' );
+	$button_label = drbotax_banner_slide_value( $index, 'button_label' );
+	$button_url   = drbotax_banner_slide_url( drbotax_banner_slide_value( $index, 'button_url' ) );
+	$image        = drbotax_banner_slide_image( absint( get_theme_mod( 'drbotax_banner_image_' . $index, 0 ) ) );
+	$has_copy     = '' !== $eyebrow || '' !== $title || '' !== $text || '' !== $button_label;
+	$has_image    = is_array( $image );
 
-	if ( $image_id && wp_attachment_is_image( $image_id ) ) {
-		$image_url = wp_get_attachment_image_url( $image_id, 'full' );
-
-		if ( is_string( $image_url ) ) {
-			$desktop = $image_url;
-		}
-
-		$alt = trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
-
-		$meta = wp_get_attachment_metadata( $image_id );
-
-		if ( is_array( $meta ) ) {
-			if ( ! empty( $meta['width'] ) ) {
-				$width = absint( $meta['width'] );
-			}
-
-			if ( ! empty( $meta['height'] ) ) {
-				$height = absint( $meta['height'] );
-			}
-		}
-	}
-
-	if ( '' === $desktop ) {
-		$desktop = drbotax_banner_default_image( $index );
-		$size    = drbotax_banner_default_size( $index );
-
-		if ( is_array( $size ) ) {
-			$width  = $size['width'];
-			$height = $size['height'];
-		}
-	}
-
-	if ( '' === $desktop ) {
+	if ( 1 !== $index && ! $has_copy && ! $has_image ) {
 		return null;
 	}
 
-	if ( '' === $alt ) {
-		$alt = __( 'Banner', 'drbotax' );
+	if ( 1 === $index && '' === $title ) {
+		$title = drbotax_site_name();
 	}
 
-	$mobile_id = absint( get_theme_mod( 'drbotax_banner_image_mobile_' . $index, 0 ) );
-	$mobile    = '';
+	$alt = '';
 
-	if ( $mobile_id && wp_attachment_is_image( $mobile_id ) ) {
-		$mobile_url = wp_get_attachment_image_url( $mobile_id, 'large' );
+	if ( $has_image ) {
+		$alt = $image['alt'];
 
-		if ( is_string( $mobile_url ) ) {
-			$mobile = $mobile_url;
+		if ( '' === $alt ) {
+			$alt = '' !== $title ? $title : __( 'Banner', 'drbotax' );
 		}
 	}
 
 	return array(
-		'desktop' => $desktop,
-		'mobile'  => $mobile,
-		'alt'     => $alt,
-		'url'     => esc_url_raw( (string) get_theme_mod( 'drbotax_banner_url_' . $index, '' ) ),
-		'width'   => $width,
-		'height'  => $height,
+		'eyebrow'      => $eyebrow,
+		'title'        => $title,
+		'text'         => $text,
+		'button_label' => $button_label,
+		'button_url'   => $button_url,
+		'image_id'     => $has_image ? $image['id'] : 0,
+		'desktop'      => $has_image ? $image['url'] : '',
+		'alt'          => $alt,
+		'width'        => $has_image ? $image['width'] : 0,
+		'height'       => $has_image ? $image['height'] : 0,
 	);
 }
 
 /**
  * Slides for the homepage banner.
  *
- * Each filled slot keeps its own image. Empty slots are skipped.
+ * Each filled slot keeps its own copy and image. Empty slots are skipped.
  *
- * @return array<int, array{desktop: string, mobile: string, alt: string, url: string, width: int, height: int}>
+ * @return array<int, array{eyebrow: string, title: string, text: string, button_label: string, button_url: string, image_id: int, desktop: string, alt: string, width: int, height: int}>
  */
 function drbotax_get_banner_slides() {
 	$slides = array();
@@ -275,4 +309,112 @@ function drbotax_get_installment_promos() {
 	}
 
 	return $promos;
+}
+
+/**
+ * End of the current site day.
+ *
+ * @return DateTimeImmutable
+ */
+function drbotax_daily_offer_deadline() {
+	$now = new DateTimeImmutable( 'now', wp_timezone() );
+
+	return $now->setTime( 23, 59, 59 );
+}
+
+/**
+ * Hours, minutes, and seconds left in the site day.
+ *
+ * @return string
+ */
+function drbotax_daily_offer_clock() {
+	$diff    = max( 0, drbotax_daily_offer_deadline()->getTimestamp() - time() );
+	$hours   = (int) floor( $diff / HOUR_IN_SECONDS );
+	$minutes = (int) floor( ( $diff % HOUR_IN_SECONDS ) / MINUTE_IN_SECONDS );
+	$seconds = (int) ( $diff % MINUTE_IN_SECONDS );
+
+	return sprintf( '%02d:%02d:%02d', $hours, $minutes, $seconds );
+}
+
+/**
+ * Published, in-stock product IDs for homepage picks.
+ *
+ * @return int[]
+ */
+function drbotax_in_stock_product_ids() {
+	if ( ! function_exists( 'wc_get_products' ) ) {
+		return array();
+	}
+
+	$ids = wc_get_products(
+		array(
+			'status'       => 'publish',
+			'limit'        => 40,
+			'return'       => 'ids',
+			'stock_status' => 'instock',
+			'orderby'      => 'date',
+			'order'        => 'DESC',
+		)
+	);
+
+	if ( ! is_array( $ids ) ) {
+		return array();
+	}
+
+	return array_values( array_filter( array_map( 'absint', $ids ) ) );
+}
+
+/**
+ * Stable index for one calendar day.
+ *
+ * @param int[]  $ids  Product IDs.
+ * @param string $salt Distinguishes two picks on the same day.
+ * @return int
+ */
+function drbotax_daily_product_id( array $ids, $salt ) {
+	$ids = array_values( array_filter( array_map( 'absint', $ids ) ) );
+
+	if ( empty( $ids ) ) {
+		return 0;
+	}
+
+	$seed = abs( (int) crc32( wp_date( 'Y-m-d' ) . '|' . (string) $salt ) );
+
+	return $ids[ $seed % count( $ids ) ];
+}
+
+/**
+ * One in-stock product chosen for the current day.
+ *
+ * The choice stays put until midnight so the offer and its countdown match.
+ *
+ * @return WC_Product|null
+ */
+function drbotax_get_daily_offer_product() {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return null;
+	}
+
+	$day        = wp_date( 'Y-m-d' );
+	$transient  = 'drbotax_daily_offer_' . $day;
+	$cached_id  = absint( get_transient( $transient ) );
+	$cached     = $cached_id ? wc_get_product( $cached_id ) : null;
+
+	if ( $cached instanceof WC_Product && 'publish' === $cached->get_status() && $cached->is_in_stock() ) {
+		return $cached;
+	}
+
+	$product_id = drbotax_daily_product_id( drbotax_in_stock_product_ids(), 'offer' );
+
+	if ( ! $product_id ) {
+		delete_transient( $transient );
+		return null;
+	}
+
+	$ttl = max( MINUTE_IN_SECONDS, drbotax_daily_offer_deadline()->getTimestamp() - time() );
+	set_transient( $transient, $product_id, $ttl );
+
+	$product = wc_get_product( $product_id );
+
+	return $product instanceof WC_Product ? $product : null;
 }

@@ -64,35 +64,39 @@ function drbotax_enqueue_assets() {
 }
 
 /**
- * Keen Slider vendor script used by homepage sliders.
- */
-function drbotax_enqueue_keen_slider() {
-	$keen_path = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
-
-	wp_enqueue_script(
-		'drbotax-keen-slider',
-		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
-		array(),
-		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '6.8.6',
-		true
-	);
-}
-
-/**
- * Keen Slider and the banner controls, only when the front page has more than one slide.
+ * Homepage offer countdown and banner slideshow. Loaded only on the front page.
  */
 function drbotax_enqueue_banner_scripts() {
 	if ( ! is_front_page() ) {
 		return;
 	}
 
-	if ( count( drbotax_get_banner_slides() ) < 2 ) {
+	$offer_path = get_template_directory() . '/assets/js/today-offer.js';
+
+	wp_enqueue_script(
+		'drbotax-today-offer',
+		get_template_directory_uri() . '/assets/js/today-offer.js',
+		array(),
+		file_exists( $offer_path ) ? (string) filemtime( $offer_path ) : '0.1.0',
+		true
+	);
+
+	$slides = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
+
+	if ( count( $slides ) < 2 ) {
 		return;
 	}
 
+	$keen_path   = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
 	$banner_path = get_template_directory() . '/assets/js/banner.js';
 
-	drbotax_enqueue_keen_slider();
+	wp_enqueue_script(
+		'drbotax-keen-slider',
+		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
+		array(),
+		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '0.1.0',
+		true
+	);
 
 	wp_enqueue_script(
 		'drbotax-banner',

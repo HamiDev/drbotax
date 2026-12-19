@@ -580,6 +580,39 @@ function drbotax_empty_cart_image_url() {
 }
 
 /**
+ * Shop page URL, or the home URL when the shop page is missing.
+ *
+ * @return string
+ */
+function drbotax_shop_url() {
+	if ( function_exists( 'wc_get_page_permalink' ) ) {
+		$shop = wc_get_page_permalink( 'shop' );
+
+		if ( is_string( $shop ) && '' !== $shop ) {
+			return $shop;
+		}
+	}
+
+	return home_url( '/' );
+}
+
+/**
+ * Theme-mod URL, or the shop when the setting is empty.
+ *
+ * @param string $key Theme-mod suffix.
+ * @return string
+ */
+function drbotax_mod_url_or_shop( $key ) {
+	$url = trim( (string) drbotax_mod( $key ) );
+
+	if ( '' !== $url ) {
+		return $url;
+	}
+
+	return drbotax_shop_url();
+}
+
+/**
  * Shop destination for the empty cart CTA.
  *
  * @return string

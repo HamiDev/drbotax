@@ -423,6 +423,35 @@ function drbotax_get_mega_menu_category_tree( $parent_item_id = 0 ) {
 }
 
 /**
+ * Top-level category links for the header menu.
+ *
+ * @return array<int, array{url: string, label: string}>
+ */
+function drbotax_get_header_category_links() {
+	$links = array();
+	$tree  = drbotax_get_mega_menu_category_tree();
+
+	foreach ( $tree as $node ) {
+		if ( empty( $node['term'] ) || ! $node['term'] instanceof WP_Term ) {
+			continue;
+		}
+
+		$url = get_term_link( $node['term'] );
+
+		if ( is_wp_error( $url ) ) {
+			continue;
+		}
+
+		$links[] = array(
+			'url'   => $url,
+			'label' => $node['term']->name,
+		);
+	}
+
+	return $links;
+}
+
+/**
  * Top-level product categories for the landing page carousel.
  *
  * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>

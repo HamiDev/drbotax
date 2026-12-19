@@ -1,89 +1,65 @@
 <?php
 /**
- * Homepage banner slideshow.
+ * Homepage hero: banner slideshow, today's offer, and the routine card.
  *
  * @package Drbotax
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_slides = drbotax_get_banner_slides();
+$drbotax_slides = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
+$drbotax_count  = count( $drbotax_slides );
+$drbotax_slider = $drbotax_count > 1;
 
-if ( empty( $drbotax_slides ) ) {
+if ( $drbotax_count < 1 ) {
 	return;
 }
-
-$drbotax_multiple  = count( $drbotax_slides ) > 1;
-$drbotax_rtl       = is_rtl();
-$drbotax_prev_icon = $drbotax_rtl ? 'icon-ArrowRight' : 'icon-ArrowLeft';
-$drbotax_next_icon = $drbotax_rtl ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 ?>
-<section
-	class="banner"
-	aria-roledescription="carousel"
-	aria-label="<?php esc_attr_e( 'Banner', 'drbotax' ); ?>"
->
-	<h1 class="screen-reader-text"><?php echo esc_html( drbotax_site_name() ); ?></h1>
-	<div class="wrap">
-		<div class="banner__frame">
-			<div class="banner__slider keen-slider" data-banner>
+<section class="home-hero" aria-label="<?php esc_attr_e( 'Banner', 'drbotax' ); ?>">
+	<div class="wrap home-hero__layout">
+		<div class="home-hero__banner"<?php echo $drbotax_slider ? ' data-banner' : ''; ?>>
+			<div
+				class="home-hero__track<?php echo $drbotax_slider ? ' keen-slider' : ''; ?>"
+				<?php echo $drbotax_slider ? ' data-banner-track' : ''; ?>
+			>
 				<?php foreach ( $drbotax_slides as $drbotax_index => $drbotax_slide ) : ?>
 					<?php
-					$drbotax_slide_class = 'banner__slide keen-slider__slide';
-					if ( 0 === $drbotax_index ) {
-						$drbotax_slide_class .= ' is-current';
-					}
-					$drbotax_slide_url = $drbotax_slide['url'];
+					get_template_part(
+						'template-parts/home/banner-slide',
+						null,
+						array(
+							'slide'    => $drbotax_slide,
+							'is_first' => 0 === (int) $drbotax_index,
+							'slider'   => $drbotax_slider,
+						)
+					);
 					?>
-					<div class="<?php echo esc_attr( $drbotax_slide_class ); ?>"<?php echo 0 === $drbotax_index ? '' : ' aria-hidden="true"'; ?>>
-						<?php if ( '' !== $drbotax_slide_url ) : ?>
-							<a class="banner__link" href="<?php echo esc_url( $drbotax_slide_url ); ?>">
-						<?php endif; ?>
-						<picture class="banner__picture">
-							<?php if ( '' !== $drbotax_slide['mobile'] ) : ?>
-								<source media="(max-width: 39.99rem)" srcset="<?php echo esc_url( $drbotax_slide['mobile'] ); ?>">
-							<?php endif; ?>
-							<img
-								class="banner__image"
-								src="<?php echo esc_url( $drbotax_slide['desktop'] ); ?>"
-								alt="<?php echo esc_attr( $drbotax_slide['alt'] ); ?>"
-								width="<?php echo esc_attr( (string) $drbotax_slide['width'] ); ?>"
-								height="<?php echo esc_attr( (string) $drbotax_slide['height'] ); ?>"
-								<?php if ( 0 === $drbotax_index ) : ?>
-									loading="eager"
-									fetchpriority="high"
-								<?php else : ?>
-									loading="lazy"
-								<?php endif; ?>
-								decoding="async"
-							>
-						</picture>
-						<?php if ( '' !== $drbotax_slide_url ) : ?>
-							</a>
-						<?php endif; ?>
-					</div>
 				<?php endforeach; ?>
 			</div>
-
-			<?php if ( $drbotax_multiple ) : ?>
-				<button class="banner__arrow banner__arrow--prev" type="button" data-banner-prev aria-label="<?php esc_attr_e( 'Previous', 'drbotax' ); ?>">
-					<span class="<?php echo esc_attr( $drbotax_prev_icon ); ?>" aria-hidden="true"></span>
-				</button>
-				<button class="banner__arrow banner__arrow--next" type="button" data-banner-next aria-label="<?php esc_attr_e( 'Next', 'drbotax' ); ?>">
-					<span class="<?php echo esc_attr( $drbotax_next_icon ); ?>" aria-hidden="true"></span>
-				</button>
-				<div class="banner__dots">
+			<?php if ( $drbotax_slider ) : ?>
+				<div class="home-hero__dots">
 					<?php foreach ( $drbotax_slides as $drbotax_index => $drbotax_slide ) : ?>
+						<?php
+						$drbotax_dot_label = sprintf(
+							/* translators: %d: slide number. */
+							__( 'Show slide %d', 'drbotax' ),
+							(int) $drbotax_index + 1
+						);
+						?>
 						<button
-							class="banner__dot<?php echo 0 === $drbotax_index ? ' is-active' : ''; ?>"
 							type="button"
+							class="home-hero__dot<?php echo 0 === (int) $drbotax_index ? ' is-active' : ''; ?>"
 							data-banner-dot="<?php echo esc_attr( (string) $drbotax_index ); ?>"
-							aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number. */ __( 'Go to slide %d', 'drbotax' ), $drbotax_index + 1 ) ); ?>"
-							<?php echo 0 === $drbotax_index ? 'aria-current="true"' : ''; ?>
+							aria-label="<?php echo esc_attr( $drbotax_dot_label ); ?>"
+							<?php echo 0 === (int) $drbotax_index ? ' aria-current="true"' : ''; ?>
 						></button>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
+		</div>
+		<div class="home-hero__aside">
+			<?php get_template_part( 'template-parts/home/today-offer' ); ?>
+			<?php get_template_part( 'template-parts/home/routine' ); ?>
 		</div>
 	</div>
 </section>

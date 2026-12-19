@@ -1,16 +1,14 @@
 <?php
 /**
- * Site header: brand, search, account, cart, contact, and desktop menu.
+ * Site header: brand, search, account, cart, and category menu.
  *
  * @package Drbotax
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_phone       = trim( (string) drbotax_mod( 'header_phone' ) );
-$drbotax_address     = trim( (string) drbotax_mod( 'header_address' ) );
-$drbotax_tel         = drbotax_tel_href( $drbotax_phone );
 $drbotax_name        = drbotax_site_name();
+$drbotax_tagline     = trim( (string) drbotax_mod( 'header_tagline' ) );
 $drbotax_logged_in   = is_user_logged_in();
 $drbotax_account_url = '';
 
@@ -35,31 +33,13 @@ if ( $drbotax_logged_in ) {
 		: __( 'Account', 'drbotax' );
 }
 
-$drbotax_cart_count = drbotax_cart_count();
+$drbotax_cart_count   = drbotax_cart_count();
+$drbotax_links        = function_exists( 'drbotax_get_header_category_links' ) ? drbotax_get_header_category_links() : array();
+$drbotax_offers_label = trim( (string) drbotax_mod( 'header_offers_label' ) );
+$drbotax_offers_url   = drbotax_mod_url_or_shop( 'header_offers_url' );
 ?>
 <header class="site-header">
 	<div class="site-header__shell">
-		<?php if ( '' !== $drbotax_phone || '' !== $drbotax_address ) : ?>
-			<div class="site-header__utility">
-				<?php if ( '' !== $drbotax_phone ) : ?>
-					<p class="site-header__utility-note">
-						<span class="icon-Phone" aria-hidden="true"></span>
-						<?php if ( '' !== $drbotax_tel ) : ?>
-							<a href="<?php echo esc_url( 'tel:' . $drbotax_tel ); ?>"><?php echo esc_html( $drbotax_phone ); ?></a>
-						<?php else : ?>
-							<span><?php echo esc_html( $drbotax_phone ); ?></span>
-						<?php endif; ?>
-					</p>
-				<?php endif; ?>
-				<?php if ( '' !== $drbotax_address ) : ?>
-					<p class="site-header__utility-note">
-						<span class="icon-MapPin" aria-hidden="true"></span>
-						<span><?php echo esc_html( $drbotax_address ); ?></span>
-					</p>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
-
 		<div class="site-header__row">
 			<div class="site-header__brand">
 				<?php if ( has_custom_logo() ) : ?>
@@ -76,6 +56,9 @@ $drbotax_cart_count = drbotax_cart_count();
 							decoding="async"
 						>
 					</a>
+				<?php endif; ?>
+				<?php if ( '' !== $drbotax_tagline ) : ?>
+					<p class="site-header__tagline"><?php echo esc_html( $drbotax_tagline ); ?></p>
 				<?php endif; ?>
 			</div>
 
@@ -96,40 +79,57 @@ $drbotax_cart_count = drbotax_cart_count();
 						aria-label="<?php echo esc_attr( drbotax_cart_label() ); ?>"
 					>
 						<span class="icon-ShoppingCart" aria-hidden="true"></span>
-						<?php if ( $drbotax_cart_count > 0 ) : ?>
-							<span class="site-header__count"><?php echo esc_html( (string) $drbotax_cart_count ); ?></span>
-						<?php endif; ?>
+						<span class="site-header__cart-label"><?php esc_html_e( 'Cart', 'drbotax' ); ?></span>
+						<span class="site-header__count"><?php echo esc_html( (string) $drbotax_cart_count ); ?></span>
 					</a>
-				<?php endif; ?>
-				<?php if ( '' !== $drbotax_phone ) : ?>
-					<?php if ( '' !== $drbotax_tel ) : ?>
-						<a class="site-header__contact" href="<?php echo esc_url( 'tel:' . $drbotax_tel ); ?>">
-							<span class="icon-Phone" aria-hidden="true"></span>
-							<span class="site-header__contact-label"><?php esc_html_e( 'Contact', 'drbotax' ); ?></span>
-						</a>
-					<?php else : ?>
-						<span class="site-header__contact">
-							<span class="icon-Phone" aria-hidden="true"></span>
-							<span class="site-header__contact-label"><?php echo esc_html( $drbotax_phone ); ?></span>
-						</span>
-					<?php endif; ?>
 				<?php endif; ?>
 			</div>
 		</div>
+	</div>
 
-		<nav class="site-header__nav primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'drbotax' ); ?>">
+	<nav class="site-header__nav" aria-label="<?php esc_attr_e( 'Primary', 'drbotax' ); ?>">
+		<div class="site-header__shell">
+			<div class="site-header__nav-bar">
+			<div class="site-header__nav-links">
+				<button
+					class="site-header__categories"
+					type="button"
+					aria-expanded="false"
+					aria-controls="drbotax-header-mega"
+					aria-haspopup="true"
+				>
+					<span class="icon-List" aria-hidden="true"></span>
+					<span><?php esc_html_e( 'Categories', 'drbotax' ); ?></span>
+				</button>
+				<?php if ( ! empty( $drbotax_links ) ) : ?>
+					<span class="site-header__nav-rule" aria-hidden="true"></span>
+					<ul class="site-header__cats">
+						<?php foreach ( $drbotax_links as $drbotax_link ) : ?>
+							<li>
+								<a href="<?php echo esc_url( $drbotax_link['url'] ); ?>"><?php echo esc_html( $drbotax_link['label'] ); ?></a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+			</div>
+			<?php if ( '' !== $drbotax_offers_label ) : ?>
+				<a class="site-header__offers" href="<?php echo esc_url( $drbotax_offers_url ); ?>">
+					<span class="icon-Fire" aria-hidden="true"></span>
+					<span><?php echo esc_html( $drbotax_offers_label ); ?></span>
+				</a>
+			<?php endif; ?>
+			</div>
+			<div class="site-header__mega" id="drbotax-header-mega" hidden>
 			<?php
-			wp_nav_menu(
+			get_template_part(
+				'template-parts/header/mega-menu',
+				null,
 				array(
-					'theme_location' => 'primary',
-					'container'      => false,
-					'menu_class'     => 'primary-menu',
-					'menu_id'        => 'primary-menu',
-					'fallback_cb'    => 'drbotax_primary_menu_fallback',
-					'depth'          => 2,
+					'id_prefix' => 'drbotax-header',
 				)
 			);
 			?>
-		</nav>
-	</div>
+			</div>
+		</div>
+	</nav>
 </header>

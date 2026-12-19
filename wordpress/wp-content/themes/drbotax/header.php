@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'drbotax' ); ?></a>
 <?php
 if ( ! drbotax_is_account_login() ) {
+	get_template_part( 'template-parts/header/announcement' );
 	get_template_part( 'template-parts/header/site-header' );
 }
 ?>

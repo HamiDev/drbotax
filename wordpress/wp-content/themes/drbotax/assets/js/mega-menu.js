@@ -275,6 +275,114 @@
 		syncSheet();
 	}
 
+	function bindHeaderMega() {
+		var nav = document.querySelector(".site-header__nav");
+
+		if (!nav || nav.getAttribute("data-header-mega") === "ready") {
+			return;
+		}
+
+		nav.setAttribute("data-header-mega", "ready");
+
+		var button = nav.querySelector(".site-header__categories");
+		var panel = document.getElementById("drbotax-header-mega");
+
+		if (!button || !panel) {
+			return;
+		}
+
+		var closeTimer = null;
+
+		function openMega() {
+			window.clearTimeout(closeTimer);
+			nav.classList.add("is-mega-open");
+			button.setAttribute("aria-expanded", "true");
+			panel.hidden = false;
+		}
+
+		function closeMega() {
+			nav.classList.remove("is-mega-open");
+			button.setAttribute("aria-expanded", "false");
+			panel.hidden = true;
+		}
+
+		function scheduleClose() {
+			window.clearTimeout(closeTimer);
+			closeTimer = window.setTimeout(closeMega, 200);
+		}
+
+		button.addEventListener("mouseenter", function () {
+			if (wideQuery.matches) {
+				openMega();
+			}
+		});
+
+		panel.addEventListener("mouseenter", function () {
+			if (wideQuery.matches) {
+				openMega();
+			}
+		});
+
+		button.addEventListener("mouseleave", function () {
+			if (wideQuery.matches) {
+				scheduleClose();
+			}
+		});
+
+		panel.addEventListener("mouseleave", function () {
+			if (wideQuery.matches) {
+				scheduleClose();
+			}
+		});
+
+		button.addEventListener("focus", function () {
+			if (wideQuery.matches) {
+				openMega();
+			}
+		});
+
+		nav.addEventListener("focusout", function (event) {
+			if (!wideQuery.matches) {
+				return;
+			}
+
+			if (event.relatedTarget && nav.contains(event.relatedTarget)) {
+				return;
+			}
+
+			scheduleClose();
+		});
+
+		button.addEventListener("click", function () {
+			if (wideQuery.matches) {
+				return;
+			}
+
+			if (nav.classList.contains("is-mega-open")) {
+				closeMega();
+			} else {
+				openMega();
+			}
+		});
+
+		document.addEventListener("keydown", function (event) {
+			if ("Escape" !== event.key || !nav.classList.contains("is-mega-open")) {
+				return;
+			}
+
+			closeMega();
+			button.focus();
+		});
+
+		document.addEventListener("click", function (event) {
+			if (!nav.classList.contains("is-mega-open") || nav.contains(event.target)) {
+				return;
+			}
+
+			closeMega();
+		});
+	}
+
 	function init() {
 		var menus = document.querySelectorAll("[data-mega-menu]");
 		var index;
@@ -285,6 +393,7 @@
 		}
 
 		bindTriggers();
+		bindHeaderMega();
 		bindBottomShop();
 	}
 

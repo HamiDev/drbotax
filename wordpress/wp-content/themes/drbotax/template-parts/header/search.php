@@ -22,7 +22,7 @@ $drbotax_search_query = get_search_query();
 			type="search"
 			name="s"
 			value="<?php echo esc_attr( $drbotax_search_query ); ?>"
-			placeholder="<?php esc_attr_e( 'Search…', 'drbotax' ); ?>"
+			placeholder="<?php esc_attr_e( 'Search brand, product, or skin type…', 'drbotax' ); ?>"
 		>
 		<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 			<input type="hidden" name="post_type" value="product">

@@ -12,10 +12,39 @@ $drbotax_categories = drbotax_get_home_product_categories();
 if ( empty( $drbotax_categories ) ) {
 	return;
 }
+
+$drbotax_shop_url   = drbotax_shop_url();
+$drbotax_arrow_icon = is_rtl() ? 'icon-ArrowLeft' : 'icon-ArrowRight';
+$drbotax_highlight  = sprintf(
+	'<span class="home-categories__highlight">%s</span>',
+	esc_html__( 'popular', 'drbotax' )
+);
+$drbotax_title      = wp_kses(
+	sprintf(
+		/* translators: %s: highlighted word in the categories heading, for example "popular". */
+		__( 'Shop %s categories', 'drbotax' ),
+		$drbotax_highlight
+	),
+	array(
+		'span' => array(
+			'class' => true,
+		),
+	)
+);
 ?>
-<section class="home-categories" aria-label="<?php esc_attr_e( 'Product categories', 'drbotax' ); ?>">
+<section class="home-categories" aria-labelledby="drbotax-home-categories-title">
 	<div class="wrap">
 		<div class="home-categories__frame">
+			<header class="home-categories__header">
+				<div class="home-categories__intro">
+					<h2 class="home-categories__title" id="drbotax-home-categories-title"><?php echo $drbotax_title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses(). ?></h2>
+					<p class="home-categories__lead"><?php esc_html_e( 'A quick pick of beauty, hygiene, and care products', 'drbotax' ); ?></p>
+				</div>
+				<a class="home-categories__more" href="<?php echo esc_url( $drbotax_shop_url ); ?>">
+					<span><?php esc_html_e( 'All products', 'drbotax' ); ?></span>
+					<span class="<?php echo esc_attr( $drbotax_arrow_icon ); ?>" aria-hidden="true"></span>
+				</a>
+			</header>
 			<div class="home-categories__list" role="list">
 				<?php foreach ( $drbotax_categories as $drbotax_node ) : ?>
 					<?php
@@ -45,8 +74,6 @@ if ( empty( $drbotax_categories ) ) {
 							)
 						);
 					}
-
-					$drbotax_arrow_icon = is_rtl() ? 'icon-ArrowLeft' : 'icon-ArrowRight';
 					?>
 					<div class="home-categories__item" role="listitem">
 						<a class="home-categories__card" href="<?php echo esc_url( $drbotax_category_url ); ?>">

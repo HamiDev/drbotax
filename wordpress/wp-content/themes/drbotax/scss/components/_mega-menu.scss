@@ -355,3 +355,20 @@
     color: var(--color-accent);
   }
 }
+
+// Header trigger opens the same panel. Reset the hover-only positioning.
+.site-header__mega:not([hidden]) .mega-menu {
+  display: block;
+}
+
+.site-header__mega .mega-menu {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
