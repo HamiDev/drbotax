@@ -20,6 +20,7 @@ return array(
 		'Apply'                        => 'اعمال',
 		'Available on backorder'       => 'موجود با سفارش',
 		'Banner'                       => 'بنر',
+		'Brands'                       => 'برندها',
 		'Base size'                    => 'اندازه پایه',
 		'Base unit'                    => 'واحد پایه',
 		'Beauty'                       => 'زیبایی',

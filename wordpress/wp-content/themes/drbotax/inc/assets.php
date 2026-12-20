@@ -41,6 +41,7 @@ function drbotax_enqueue_assets() {
 	drbotax_enqueue_login_background();
 	drbotax_enqueue_banner_scripts();
 	drbotax_enqueue_testimonial_scripts();
+	drbotax_enqueue_brand_scripts();
 	drbotax_enqueue_strip_banner_scripts();
 	drbotax_enqueue_shop_scripts();
 	drbotax_enqueue_product_scripts();
@@ -161,6 +162,41 @@ function drbotax_enqueue_testimonial_scripts() {
 		'drbotax-testimonials',
 		get_template_directory_uri() . '/assets/js/testimonials.js',
 		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
+		true
+	);
+}
+
+/**
+ * Brand slideshow. Loaded only on the front page when two or more brands exist.
+ */
+function drbotax_enqueue_brand_scripts() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$brands = function_exists( 'drbotax_get_home_brands' ) ? drbotax_get_home_brands() : array();
+
+	if ( count( $brands ) < 2 ) {
+		return;
+	}
+
+	$keen_path = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
+
+	wp_enqueue_script(
+		'drbotax-keen-slider',
+		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
+		array(),
+		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '0.1.0',
+		true
+	);
+
+	$path = get_template_directory() . '/assets/js/brands.js';
+
+	wp_enqueue_script(
+		'drbotax-brands',
+		get_template_directory_uri() . '/assets/js/brands.js',
+		array( 'drbotax-keen-slider' ),
 		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
 		true
 	);
