@@ -32,44 +32,7 @@
 }
 
 .home-categories__highlight {
-  display: inline-block;
-  margin-inline: var(--space-2xs);
-  padding: var(--space-2xs) var(--space-xs);
-  border-radius: var(--space-xs);
-  background: var(--color-accent);
-  color: var(--color-surface);
-  font-size: inherit;
-  font-weight: 800;
-  line-height: 1.2;
-  vertical-align: middle;
-  position: relative;
-  isolation: isolate;
-
-  &:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-muted);
-    border-radius: var(--space-xs);
-    height: 100%;
-    width: calc(100% + 3px);
-    height: 100%;
-    top: 3px;
-    right: 3px;
-    opacity: 0.5;
-    transform: rotate(-4deg);
-    filter: blur(1px);
-  }
-
-  &:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-accent);
-    border-radius: var(--space-xs);
-  }
+  @include mix.highlight-word;
 }
 
 .home-categories__lead {

@@ -28,34 +28,7 @@ function drbotax_customize_header( $wp_customize ) {
 		__( 'Phone', 'drbotax' ),
 		'drbotax_header',
 		'text',
-		__( 'Shown in the header and the footer consultant bar. Leave empty to hide the number.', 'drbotax' )
-	);
-
-	drbotax_register_text(
-		$wp_customize,
-		'header_address',
-		__( 'Address', 'drbotax' ),
-		'drbotax_header',
-		'text',
-		__( 'Shown in the header. Leave empty to hide it.', 'drbotax' )
-	);
-
-	drbotax_register_text(
-		$wp_customize,
-		'header_announcement',
-		__( 'Announcement', 'drbotax' ),
-		'drbotax_header',
-		'text',
-		__( 'Shown at the start of the bar above the header. Leave empty to hide it.', 'drbotax' )
-	);
-
-	drbotax_register_text(
-		$wp_customize,
-		'header_guarantee',
-		__( 'Guarantee note', 'drbotax' ),
-		'drbotax_header',
-		'text',
-		__( 'Shown at the end of the bar above the header. Leave empty to hide it.', 'drbotax' )
+		__( 'Shown in the footer consultant bar. Leave empty to hide the number.', 'drbotax' )
 	);
 
 	drbotax_register_text(
@@ -91,6 +64,6 @@ function drbotax_customize_header( $wp_customize ) {
 		__( 'Offers link', 'drbotax' ),
 		'drbotax_header',
 		'url',
-		__( 'Leave empty to link to the shop.', 'drbotax' )
+		__( 'Leave empty to link to products on sale.', 'drbotax' )
 	);
 }

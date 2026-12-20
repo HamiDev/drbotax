@@ -1,0 +1,160 @@
+@use "../abstracts/mixins" as mixins;
+@use "../abstracts/functions" as fn;
+
+.fresh-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  padding: var(--space-s);
+  border: var(--line-width) solid color-mix(in srgb, var(--color-line) 80%, var(--color-surface));
+  border-radius: var(--radius-soft);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.fresh-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-block-end: var(--space-xs);
+}
+
+.fresh-card__badge {
+  margin: 0;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--space-2xs);
+  background: var(--color-primary-50);
+  color: var(--color-accent);
+  font-size: calc(var(--font-size-small) * 0.8);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fresh-card__brand {
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: calc(var(--font-size-small) * 0.85);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fresh-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--space-2xl) + var(--space-m));
+  margin-block-end: var(--space-s);
+  overflow: hidden;
+  border-radius: calc(var(--radius-soft) - var(--space-2xs));
+  background: color-mix(in srgb, var(--color-line) 28%, var(--color-surface));
+  text-decoration: none;
+}
+
+.fresh-card__image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fresh-card__name {
+  margin: 0 0 var(--space-s);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.fresh-card__name a {
+  display: -webkit-box;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.fresh-card__buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-block-start: auto;
+  padding-block-start: var(--space-s);
+  border-block-start: var(--line-width) solid color-mix(in srgb, var(--color-line) 70%, var(--color-surface));
+}
+
+.fresh-card__price {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: var(--font-size-small);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fresh-card__price .woocommerce-Price-currencySymbol {
+  color: var(--color-muted);
+  font-size: calc(var(--font-size-small) * 0.85);
+  font-weight: 400;
+}
+
+.fresh-card__cart,
+.fresh-card__cart:visited {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--space-s);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: calc(var(--font-size-small) * 0.9);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.fresh-card:hover,
+.fresh-card:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+  box-shadow: var(--shadow-lift);
+}
+
+@include mixins.motion {
+  .fresh-card {
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .fresh-card:hover {
+    transform: fn.shift-y(calc(var(--lift-distance) * -1));
+  }
+
+  .fresh-card__cart,
+  .fresh-card__name a {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .fresh-card__cart:hover,
+  .fresh-card__cart:focus-visible {
+    background: var(--color-primary-700);
+    color: var(--color-surface);
+  }
+
+  .fresh-card__name a:hover {
+    color: var(--color-accent);
+  }
+}

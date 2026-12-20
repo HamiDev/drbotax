@@ -492,21 +492,14 @@ function drbotax_seo_breadcrumb_graph() {
 }
 
 /**
- * ItemList for the homepage discounted products.
+ * ItemList built from WooCommerce products.
  *
+ * @param WC_Product[] $products Products in display order.
+ * @param string       $fragment URL fragment for the list id.
+ * @param string       $name     Visible list name.
  * @return array<string, mixed>|null
  */
-function drbotax_seo_sale_item_list() {
-	if ( ! is_front_page() || ! function_exists( 'drbotax_get_sale_products' ) ) {
-		return null;
-	}
-
-	$products = drbotax_get_sale_products();
-
-	if ( empty( $products ) ) {
-		return null;
-	}
-
+function drbotax_seo_product_item_list( array $products, $fragment, $name ) {
 	$elements = array();
 
 	foreach ( $products as $index => $product ) {
@@ -526,14 +519,60 @@ function drbotax_seo_sale_item_list() {
 		return null;
 	}
 
+	return array(
+		'@type'           => 'ItemList',
+		'@id'             => home_url( '/' ) . '#' . sanitize_title( $fragment ),
+		'name'            => $name,
+		'itemListElement' => $elements,
+	);
+}
+
+/**
+ * ItemList for the homepage discounted products.
+ *
+ * @return array<string, mixed>|null
+ */
+function drbotax_seo_sale_item_list() {
+	if ( ! is_front_page() || ! function_exists( 'drbotax_get_sale_products' ) ) {
+		return null;
+	}
+
+	$products = drbotax_get_sale_products();
+
+	if ( empty( $products ) ) {
+		return null;
+	}
+
 	$heading = trim( (string) drbotax_mod( 'amazing_heading' ) );
 	$heading = str_replace( array( "\r\n", "\r", "\n" ), ' ', $heading );
 
-	return array(
-		'@type'           => 'ItemList',
-		'@id'             => home_url( '/' ) . '#amazing-offer',
-		'name'            => '' !== $heading ? $heading : __( 'Amazing offer', 'drbotax' ),
-		'itemListElement' => $elements,
+	return drbotax_seo_product_item_list(
+		$products,
+		'amazing-offer',
+		'' !== $heading ? $heading : __( 'Amazing offer', 'drbotax' )
+	);
+}
+
+/**
+ * ItemList for the homepage newest products.
+ *
+ * @return array<string, mixed>|null
+ */
+function drbotax_seo_fresh_item_list() {
+	if ( ! is_front_page() || ! function_exists( 'drbotax_get_fresh_products' ) ) {
+		return null;
+	}
+
+	$products = drbotax_get_fresh_products();
+
+	if ( empty( $products ) ) {
+		return null;
+	}
+
+	return drbotax_seo_product_item_list(
+		$products,
+		'fresh-shelf',
+		__( 'Fresh on the shelf', 'drbotax' )
 	);
 }
 
@@ -674,6 +713,11 @@ function drbotax_seo_json_ld() {
 	$sale_offers = drbotax_seo_sale_item_list();
 	if ( null !== $sale_offers ) {
 		$graph[] = $sale_offers;
+	}
+
+	$fresh_products = drbotax_seo_fresh_item_list();
+	if ( null !== $fresh_products ) {
+		$graph[] = $fresh_products;
 	}
 
 	$collection = drbotax_seo_collection_page();

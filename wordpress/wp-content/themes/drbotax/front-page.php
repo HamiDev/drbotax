@@ -14,6 +14,7 @@ get_header();
 	<?php get_template_part( 'template-parts/home/banner' ); ?>
 	<?php get_template_part( 'template-parts/home/product-categories' ); ?>
 	<?php get_template_part( 'template-parts/home/amazing-offer' ); ?>
+	<?php get_template_part( 'template-parts/home/fresh' ); ?>
 </main>
 <?php
 get_footer();

@@ -82,6 +82,36 @@ function drbotax_sanitize_url( $value ) {
 }
 
 /**
+ * Keep a Customizer checkbox as a boolean.
+ *
+ * @param mixed $value Raw value.
+ * @return bool
+ */
+function drbotax_sanitize_checkbox( $value ) {
+	return true === $value || 1 === $value || '1' === $value;
+}
+
+/**
+ * Keep strip banner duration between 1 and 60 seconds.
+ *
+ * @param mixed $value Raw value.
+ * @return int
+ */
+function drbotax_sanitize_strip_banner_duration( $value ) {
+	$seconds = absint( $value );
+
+	if ( $seconds < 1 ) {
+		return 5;
+	}
+
+	if ( $seconds > 60 ) {
+		return 60;
+	}
+
+	return $seconds;
+}
+
+/**
  * Sanitized color for inline CSS.
  *
  * @param string $key Theme-mod suffix.

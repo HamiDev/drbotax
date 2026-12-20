@@ -40,6 +40,7 @@ function drbotax_enqueue_assets() {
 
 	drbotax_enqueue_login_background();
 	drbotax_enqueue_banner_scripts();
+	drbotax_enqueue_strip_banner_scripts();
 	drbotax_enqueue_shop_scripts();
 	drbotax_enqueue_product_scripts();
 
@@ -81,12 +82,14 @@ function drbotax_enqueue_banner_scripts() {
 		true
 	);
 
-	$slides        = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
-	$sale_products = function_exists( 'drbotax_get_sale_products' ) ? drbotax_get_sale_products() : array();
-	$banner_slider = count( $slides ) > 1;
-	$offer_slider  = count( $sale_products ) > 1;
+	$slides         = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
+	$sale_products  = function_exists( 'drbotax_get_sale_products' ) ? drbotax_get_sale_products() : array();
+	$fresh_products = function_exists( 'drbotax_get_fresh_products' ) ? drbotax_get_fresh_products() : array();
+	$banner_slider  = count( $slides ) > 1;
+	$offer_slider   = count( $sale_products ) > 1;
+	$fresh_slider   = count( $fresh_products ) > 1;
 
-	if ( ! $banner_slider && ! $offer_slider ) {
+	if ( ! $banner_slider && ! $offer_slider && ! $fresh_slider ) {
 		return;
 	}
 
@@ -123,6 +126,41 @@ function drbotax_enqueue_banner_scripts() {
 			true
 		);
 	}
+
+	if ( $fresh_slider ) {
+		$fresh_path = get_template_directory() . '/assets/js/fresh-shelf.js';
+
+		wp_enqueue_script(
+			'drbotax-fresh-shelf',
+			get_template_directory_uri() . '/assets/js/fresh-shelf.js',
+			array( 'drbotax-keen-slider' ),
+			file_exists( $fresh_path ) ? (string) filemtime( $fresh_path ) : '0.1.0',
+			true
+		);
+	}
+}
+
+/**
+ * Strip banner rotation. Loaded only when more than one banner is visible.
+ */
+function drbotax_enqueue_strip_banner_scripts() {
+	if ( ! function_exists( 'drbotax_should_show_strip_banners' ) || ! drbotax_should_show_strip_banners() ) {
+		return;
+	}
+
+	if ( count( drbotax_get_strip_banners() ) < 2 ) {
+		return;
+	}
+
+	$path = get_template_directory() . '/assets/js/strip-banners.js';
+
+	wp_enqueue_script(
+		'drbotax-strip-banners',
+		get_template_directory_uri() . '/assets/js/strip-banners.js',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
+		true
+	);
 }
 
 /**

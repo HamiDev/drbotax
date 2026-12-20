@@ -67,6 +67,21 @@ function drbotax_amazing_offer_url() {
 }
 
 /**
+ * Header offers link from the Customizer, or the same sale catalog as “view all”.
+ *
+ * @return string
+ */
+function drbotax_header_offers_url() {
+	$url = trim( (string) drbotax_mod( 'header_offers_url' ) );
+
+	if ( '' !== $url ) {
+		return $url;
+	}
+
+	return drbotax_amazing_offer_url();
+}
+
+/**
  * Discount percent, regular price, and current price for an offer card.
  *
  * Variable products use the variation with the largest discount.

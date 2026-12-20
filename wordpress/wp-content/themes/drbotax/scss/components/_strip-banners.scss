@@ -1,0 +1,67 @@
+@use "../abstracts/mixins" as mixins;
+
+.strip-banners {
+  position: relative;
+  width: 100%;
+  min-height: var(--strip-banner-min-height);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.strip-banners__track {
+  position: relative;
+}
+
+.strip-banners__slide {
+  display: block;
+}
+
+.strip-banners--slider .strip-banners__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.strip-banners--slider .strip-banners__slide.is-current {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.strip-banners__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.strip-banners__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: var(--strip-banner-min-height);
+  max-height: var(--strip-banner-max-height);
+  object-fit: cover;
+  object-position: center;
+}
+
+.strip-banners__pause:focus {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  padding: var(--space-2xs) var(--space-xs);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  white-space: nowrap;
+}
+
+@include mixins.motion {
+  .strip-banners--slider .strip-banners__slide {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+}

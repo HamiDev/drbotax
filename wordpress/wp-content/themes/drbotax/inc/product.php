@@ -171,6 +171,32 @@ function drbotax_product_primary_category( $product_id ) {
 }
 
 /**
+ * First brand name assigned to a product.
+ *
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function drbotax_product_brand_name( WC_Product $product ) {
+	if ( ! taxonomy_exists( 'product_brand' ) ) {
+		return '';
+	}
+
+	$terms = get_the_terms( $product->get_id(), 'product_brand' );
+
+	if ( ! is_array( $terms ) || is_wp_error( $terms ) ) {
+		return '';
+	}
+
+	foreach ( $terms as $term ) {
+		if ( $term instanceof WP_Term && '' !== $term->name ) {
+			return $term->name;
+		}
+	}
+
+	return '';
+}
+
+/**
  * Brand and authenticity meta under the title.
  */
 function drbotax_product_trust_meta() {

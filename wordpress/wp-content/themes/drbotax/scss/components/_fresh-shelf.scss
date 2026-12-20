@@ -1,0 +1,110 @@
+@use "../abstracts/breakpoints" as bp;
+@use "../abstracts/mixins" as mixins;
+
+.fresh-shelf {
+  padding-block: 0 var(--space-2xl);
+}
+
+.fresh-shelf__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-block-end: var(--space-m);
+}
+
+.fresh-shelf__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-card);
+  font-weight: 800;
+  line-height: var(--line-height-heading);
+}
+
+.fresh-shelf__highlight {
+  @include mixins.highlight-word;
+}
+
+.fresh-shelf__nav {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--space-2xs);
+}
+
+.fresh-shelf__shift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.fresh-shelf__track {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.fresh-shelf__track::-webkit-scrollbar {
+  display: none;
+}
+
+.fresh-shelf__track.keen-slider:not([data-keen-slider-disabled]) {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.fresh-shelf__track.keen-slider:not([data-keen-slider-disabled])[data-keen-slider-reverse] {
+  flex-direction: row-reverse;
+}
+
+.fresh-shelf__slide {
+  display: flex;
+  flex: 0 0 min(100%, 16rem);
+  min-width: 0;
+}
+
+.fresh-shelf__track.keen-slider:not([data-keen-slider-disabled]) .fresh-shelf__slide {
+  flex: none;
+}
+
+@include bp.narrow {
+  .fresh-shelf__title {
+    font-size: var(--font-size-brand);
+  }
+}
+
+@include bp.wide {
+  .fresh-shelf__slide {
+    flex-basis: calc((100% - (var(--space-s) * 3)) / 4);
+  }
+}
+
+@include mixins.motion {
+  .fresh-shelf__shift {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .fresh-shelf__shift:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}

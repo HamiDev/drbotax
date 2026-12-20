@@ -36,7 +36,7 @@ if ( $drbotax_logged_in ) {
 $drbotax_cart_count   = drbotax_cart_count();
 $drbotax_links        = function_exists( 'drbotax_get_header_category_links' ) ? drbotax_get_header_category_links() : array();
 $drbotax_offers_label = trim( (string) drbotax_mod( 'header_offers_label' ) );
-$drbotax_offers_url   = drbotax_mod_url_or_shop( 'header_offers_url' );
+$drbotax_offers_url   = function_exists( 'drbotax_header_offers_url' ) ? drbotax_header_offers_url() : drbotax_shop_url();
 ?>
 <header class="site-header">
 	<div class="site-header__shell">

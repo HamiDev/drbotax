@@ -10,6 +10,47 @@
   }
 }
 
+/// Accent chip around one word in a homepage section heading.
+@mixin highlight-word {
+  display: inline-block;
+  margin-inline: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--space-xs);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: inherit;
+  font-weight: 800;
+  line-height: 1.2;
+  vertical-align: middle;
+  position: relative;
+  isolation: isolate;
+
+  &:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-muted);
+    border-radius: var(--space-xs);
+    width: calc(100% + 3px);
+    height: 100%;
+    top: 3px;
+    right: 3px;
+    opacity: 0.5;
+    transform: rotate(-4deg);
+    filter: blur(1px);
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    border-radius: var(--space-xs);
+  }
+}
+
 /// Soft surface circles used on accent banner boxes.
 @mixin banner-orbs {
   &::before,

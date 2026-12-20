@@ -1,54 +1,6 @@
 @use "../abstracts/breakpoints" as bp;
 @use "../abstracts/mixins" as mixins;
 
-.site-announce {
-  background: var(--color-accent);
-  color: var(--color-surface);
-  font-size: calc(var(--font-size-small) * 0.85);
-  line-height: 1.4;
-}
-
-.site-announce__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-s);
-  width: min(calc(100% - var(--space-s) * 2), var(--header-width));
-  margin-inline: auto;
-  padding-block: var(--space-2xs);
-}
-
-.site-announce__note,
-.site-announce__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2xs) var(--space-s);
-  margin: 0;
-}
-
-.site-announce__meta {
-  opacity: 0.92;
-}
-
-.site-announce a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.site-announce__pulse {
-  flex: 0 0 auto;
-  width: var(--space-2xs);
-  height: var(--space-2xs);
-  border-radius: var(--radius-pill);
-  background: currentcolor;
-}
-
-.site-announce__sep {
-  opacity: 0.7;
-}
-
 .site-header {
   position: sticky;
   inset-block-start: 0;
@@ -448,10 +400,6 @@ body.admin-bar .site-header {
 }
 
 @include mixins.motion {
-  .site-announce__pulse {
-    animation: drbotax-announce-pulse 1.6s var(--ease-out) infinite;
-  }
-
   .site-header__account,
   .site-header__cart,
   .site-header__search-submit,
@@ -481,17 +429,6 @@ body.admin-bar .site-header {
 
   .site-header__search-submit:hover {
     background: var(--color-primary-700);
-  }
-}
-
-@keyframes drbotax-announce-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
   }
 }
 
