@@ -1,16 +1,16 @@
 <?php
 /**
- * Site footer: logo, about text, menus, trust seals, and copyright.
+ * Site footer: consultant bar, logo, about text, menus, trust seals, and copyright.
  *
  * @package Drbotax
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_name   = drbotax_site_name();
-$drbotax_about  = trim( (string) drbotax_mod( 'footer_about' ) );
-$drbotax_seals  = drbotax_footer_seals();
-$drbotax_social = drbotax_social_links();
+$drbotax_name       = drbotax_site_name();
+$drbotax_about      = trim( (string) drbotax_mod( 'footer_about' ) );
+$drbotax_seals      = drbotax_footer_seals();
+$drbotax_social     = drbotax_social_links();
 $drbotax_has_social = false;
 
 foreach ( $drbotax_social as $drbotax_link ) {
@@ -21,7 +21,14 @@ foreach ( $drbotax_social as $drbotax_link ) {
 }
 ?>
 <footer class="site-footer">
+	<a class="site-footer__top" href="#top">
+		<span class="icon-CaretUp" aria-hidden="true"></span>
+		<span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'drbotax' ); ?></span>
+	</a>
+
 	<div class="wrap site-footer__inner">
+		<?php get_template_part( 'template-parts/footer/support' ); ?>
+
 		<div class="site-footer__columns">
 			<section class="site-footer__column site-footer__brand">
 				<div class="site-footer__mark">
@@ -46,7 +53,21 @@ foreach ( $drbotax_social as $drbotax_link ) {
 					<p class="site-footer__about"><?php echo esc_html( $drbotax_about ); ?></p>
 				<?php endif; ?>
 
-				<p class="site-footer__copyright"><?php echo esc_html( drbotax_copyright_text() ); ?></p>
+				<?php if ( $drbotax_has_social ) : ?>
+					<nav class="social-links" aria-label="<?php esc_attr_e( 'Social links', 'drbotax' ); ?>">
+						<ul class="social-links__list">
+							<?php foreach ( $drbotax_social as $drbotax_link ) : ?>
+								<?php $drbotax_url = esc_url( $drbotax_link['url'] ); ?>
+								<?php if ( '' === $drbotax_url ) : ?>
+									<?php continue; ?>
+								<?php endif; ?>
+								<li>
+									<a href="<?php echo esc_url( $drbotax_url ); ?>" rel="noopener noreferrer" target="_blank"><?php echo esc_html( $drbotax_link['label'] ); ?></a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</nav>
+				<?php endif; ?>
 			</section>
 
 			<?php drbotax_footer_menu( 'footer', drbotax_mod( 'footer_quick_title' ) ); ?>
@@ -71,22 +92,6 @@ foreach ( $drbotax_social as $drbotax_link ) {
 			</section>
 		</div>
 
-		<?php if ( $drbotax_has_social ) : ?>
-			<div class="site-footer__bottom">
-				<nav class="social-links" aria-label="<?php esc_attr_e( 'Social links', 'drbotax' ); ?>">
-					<ul class="social-links__list">
-						<?php foreach ( $drbotax_social as $drbotax_link ) : ?>
-							<?php $drbotax_url = esc_url( $drbotax_link['url'] ); ?>
-							<?php if ( '' === $drbotax_url ) : ?>
-								<?php continue; ?>
-							<?php endif; ?>
-							<li>
-								<a href="<?php echo esc_url( $drbotax_url ); ?>" rel="noopener noreferrer" target="_blank"><?php echo esc_html( $drbotax_link['label'] ); ?></a>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				</nav>
-			</div>
-		<?php endif; ?>
+		<p class="site-footer__copyright"><?php echo esc_html( drbotax_copyright_text() ); ?></p>
 	</div>
 </footer>

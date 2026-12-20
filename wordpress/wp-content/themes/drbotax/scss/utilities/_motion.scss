@@ -107,8 +107,8 @@
     color: var(--color-accent);
   }
 
-  .site-footer a:hover {
-    color: color-mix(in srgb, var(--color-paper) 72%, white);
+  .footer-menu a:hover {
+    color: var(--color-primary-400);
   }
 }
 

@@ -28,7 +28,7 @@ function drbotax_customize_header( $wp_customize ) {
 		__( 'Phone', 'drbotax' ),
 		'drbotax_header',
 		'text',
-		__( 'Shown in the header. Leave empty to hide it.', 'drbotax' )
+		__( 'Shown in the header and the footer consultant bar. Leave empty to hide the number.', 'drbotax' )
 	);
 
 	drbotax_register_text(

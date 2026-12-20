@@ -58,6 +58,12 @@
   --color-info-line: var(--color-blue-200);
 
   --color-muted: color-mix(in srgb, var(--color-ink) 64%, var(--color-paper));
+  --color-footer: color-mix(in srgb, var(--color-blue-950) 78%, var(--color-ink));
+  --color-footer-raised: color-mix(in srgb, var(--color-blue-900) 62%, var(--color-ink));
+  --color-footer-chip: color-mix(in srgb, var(--color-blue-800) 48%, var(--color-ink));
+  --color-footer-text: color-mix(in srgb, var(--color-paper) 82%, var(--color-blue-100));
+  --color-footer-muted: color-mix(in srgb, var(--color-paper) 72%, transparent);
+  --color-footer-line: color-mix(in srgb, var(--color-paper) 12%, transparent);
   --color-blush: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface));
   --shadow-rest: 0 0 0 transparent;
   --shadow-soft: 0 16px 40px color-mix(in srgb, var(--color-ink) 8%, transparent);
