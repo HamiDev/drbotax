@@ -12,26 +12,11 @@ a {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-gold) 45%, var(--color-paper));
-  color: var(--color-ink);
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .site-main {
   padding-block: var(--space-xl);
 }
 
-.pagination {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-  margin-block-start: var(--space-xl);
-}
-
-.page-numbers {
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.page-numbers.current {
-  color: var(--color-accent);
-}

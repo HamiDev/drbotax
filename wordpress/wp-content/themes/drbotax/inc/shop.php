@@ -610,7 +610,7 @@ function drbotax_shop_header_title() {
  */
 function drbotax_shop_header_badge() {
 	if ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) {
-		return __( 'Specialty category', 'drbotax' );
+		return __( 'Show products in category', 'drbotax' );
 	}
 
 	return __( 'Collection', 'drbotax' );
@@ -830,12 +830,12 @@ function drbotax_shop_header_leaf_pills( $term, $default_id ) {
 }
 
 /**
- * Longer category copy for the buying-guide block.
+ * Category description for the expandable archive box.
  *
  * @return array{title: string, html: string}|array{}
  */
 function drbotax_shop_category_guide() {
-	if ( ! function_exists( 'is_product_taxonomy' ) || ! is_product_taxonomy() ) {
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) {
 		return array();
 	}
 
@@ -849,12 +849,6 @@ function drbotax_shop_category_guide() {
 	$plain = trim( wp_strip_all_tags( $html ) );
 
 	if ( '' === $plain ) {
-		return array();
-	}
-
-	$words = preg_split( '/\s+/u', $plain );
-
-	if ( is_array( $words ) && count( $words ) <= 28 ) {
 		return array();
 	}
 

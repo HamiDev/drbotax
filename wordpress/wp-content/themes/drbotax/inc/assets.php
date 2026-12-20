@@ -154,6 +154,7 @@ function drbotax_enqueue_shop_scripts() {
 
 	$drawer_path = get_template_directory() . '/assets/js/filter-drawer.js';
 	$price_path  = get_template_directory() . '/assets/js/price-filter.js';
+	$guide_path  = get_template_directory() . '/assets/js/category-guide.js';
 
 	wp_enqueue_script(
 		'drbotax-filter-drawer',
@@ -170,6 +171,16 @@ function drbotax_enqueue_shop_scripts() {
 		file_exists( $price_path ) ? (string) filemtime( $price_path ) : '0.1.0',
 		true
 	);
+
+	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		wp_enqueue_script(
+			'drbotax-category-guide',
+			get_template_directory_uri() . '/assets/js/category-guide.js',
+			array(),
+			file_exists( $guide_path ) ? (string) filemtime( $guide_path ) : '0.1.0',
+			true
+		);
+	}
 }
 
 /**

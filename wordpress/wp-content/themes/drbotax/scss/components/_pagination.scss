@@ -1,0 +1,100 @@
+@use "../abstracts/mixins" as mix;
+
+.drbotax .woocommerce-pagination,
+.drbotax .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xl);
+}
+
+.drbotax .woocommerce-pagination ul.page-numbers,
+.drbotax .pagination .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  white-space: normal;
+}
+
+.drbotax .woocommerce-pagination ul.page-numbers li {
+  float: none;
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+}
+
+.drbotax .woocommerce-pagination a.page-numbers,
+.drbotax .woocommerce-pagination span.page-numbers,
+.drbotax .pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  margin: 0;
+  padding-inline: var(--space-2xs);
+  border: var(--line-width) solid var(--color-line);
+  border-radius: calc(var(--space-xs) + var(--space-2xs));
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.drbotax .woocommerce-pagination .prev.page-numbers,
+.drbotax .woocommerce-pagination .next.page-numbers,
+.drbotax .pagination .prev.page-numbers,
+.drbotax .pagination .next.page-numbers {
+  color: var(--color-muted);
+}
+
+.drbotax .woocommerce-pagination .page-numbers.dots,
+.drbotax .pagination .page-numbers.dots {
+  min-inline-size: auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.drbotax .woocommerce-pagination .page-numbers.current,
+.drbotax .pagination .page-numbers.current {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-weight: 700;
+  box-shadow: 0 var(--space-2xs) var(--space-s) color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+.drbotax .woocommerce-pagination a.page-numbers:hover,
+.drbotax .woocommerce-pagination a.page-numbers:focus-visible,
+.drbotax .pagination a.page-numbers:hover,
+.drbotax .pagination a.page-numbers:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+@include mix.motion {
+  .drbotax .woocommerce-pagination a.page-numbers,
+  .drbotax .pagination a.page-numbers {
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+}

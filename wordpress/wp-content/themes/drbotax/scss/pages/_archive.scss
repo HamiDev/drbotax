@@ -70,19 +70,8 @@
   background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary-800) 100%);
   color: var(--color-surface);
   box-shadow: 0 var(--space-s) var(--space-l) color-mix(in srgb, var(--color-accent) 20%, transparent);
-}
 
-.shop-header__hero::before {
-  content: "";
-  position: absolute;
-  inset-block-start: calc(var(--space-xl) * -1);
-  inset-inline-end: calc(var(--space-xl) * -1);
-  inline-size: calc(var(--space-2xl) * 2);
-  block-size: calc(var(--space-2xl) * 2);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
-  filter: blur(var(--space-m));
-  pointer-events: none;
+  @include mix.banner-orbs;
 }
 
 .shop-header__hero-inner {
@@ -175,36 +164,6 @@
 
 .shop-header__pill:focus-visible {
   outline-color: var(--color-surface);
-}
-
-.shop-guide {
-  margin-block-start: var(--space-xl);
-  padding: var(--space-m);
-  border: var(--line-width) solid var(--color-line);
-  border-radius: var(--radius-soft);
-  background: var(--color-surface);
-}
-
-.shop-guide__title {
-  margin: 0 0 var(--space-xs);
-  color: var(--color-ink);
-  font-size: var(--font-size-card);
-  font-weight: 700;
-  line-height: var(--line-height-heading);
-}
-
-.shop-guide__body {
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
-  line-height: 1.8;
-}
-
-.shop-guide__body > *:first-child {
-  margin-block-start: 0;
-}
-
-.shop-guide__body > *:last-child {
-  margin-block-end: 0;
 }
 
 @include mix.motion {
@@ -380,35 +339,6 @@
   .shop-toolbar .woocommerce-ordering::after {
     transition: border-color var(--duration-fast) var(--ease-out);
   }
-}
-
-.shop-layout__products .woocommerce-pagination {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-xs);
-  margin-block-start: var(--space-xl);
-}
-
-.shop-layout__products .woocommerce-pagination .page-numbers {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.25rem;
-  min-height: 2.25rem;
-  padding: var(--space-2xs) var(--space-xs);
-  border-radius: calc(var(--space-xs) + var(--space-2xs));
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font-size: var(--font-size-small);
-  text-decoration: none;
-  box-shadow: var(--shadow-soft);
-}
-
-.shop-layout__products .woocommerce-pagination .page-numbers.current,
-.shop-layout__products .woocommerce-pagination a.page-numbers:hover {
-  background: var(--color-accent);
-  color: var(--color-paper);
 }
 
 .shop-layout__products .woocommerce-info {

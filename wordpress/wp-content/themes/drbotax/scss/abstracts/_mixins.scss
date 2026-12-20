@@ -9,3 +9,30 @@
     @content;
   }
 }
+
+/// Soft surface circles used on accent banner boxes.
+@mixin banner-orbs {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+    pointer-events: none;
+  }
+
+  &::before {
+    width: calc(var(--space-2xl) * 2);
+    height: calc(var(--space-2xl) * 2);
+    inset-inline-start: calc(var(--space-xl) * -1);
+    inset-block-end: calc(var(--space-xl) * -1);
+  }
+
+  &::after {
+    width: calc(var(--space-2xl) + var(--space-l));
+    height: calc(var(--space-2xl) + var(--space-l));
+    inset-inline-end: 30%;
+    inset-block-start: calc(var(--space-l) * -1);
+    background: color-mix(in srgb, var(--color-surface) 8%, transparent);
+  }
+}
