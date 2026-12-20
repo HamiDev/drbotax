@@ -35,6 +35,16 @@
 		exitThreshold = Math.max( 0, SCROLL_BUFFER - 8 );
 	}
 
+	function syncHeaderOffset() {
+		var offset = 0;
+
+		if ( header && wideQuery.matches ) {
+			offset = Math.max( 0, Math.ceil( header.getBoundingClientRect().bottom ) );
+		}
+
+		document.documentElement.style.setProperty( "--header-height", offset + "px" );
+	}
+
 	function setScrolledState() {
 		if ( ! header || ! wideQuery.matches ) {
 			return;
@@ -49,6 +59,8 @@
 			header.classList.remove( "is-scrolled" );
 			isScrolled = false;
 		}
+
+		syncHeaderOffset();
 	}
 
 	/**
@@ -86,12 +98,14 @@
 			header.classList.remove( "is-scrolled" );
 			header.classList.remove( "is-measuring" );
 			isScrolled = false;
+			syncHeaderOffset();
 			return;
 		}
 
 		measureThresholds();
 		isScrolled = header.classList.contains( "is-scrolled" );
 		setScrolledState();
+		syncHeaderOffset();
 	}
 
 	function init() {
@@ -106,6 +120,7 @@
 
 		window.addEventListener( "scroll", onScroll, { passive: true } );
 		window.addEventListener( "resize", onViewportChange, { passive: true } );
+		window.addEventListener( "load", onViewportChange, { passive: true } );
 
 		if ( typeof wideQuery.addEventListener === "function" ) {
 			wideQuery.addEventListener( "change", onViewportChange );

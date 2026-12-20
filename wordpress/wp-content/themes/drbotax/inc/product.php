@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp', 'drbotax_product_hooks' );
 add_filter( 'body_class', 'drbotax_product_body_class' );
+add_filter( 'woocommerce_sale_flash', 'drbotax_sale_flash_html', 10, 3 );
 
 /**
  * Strip default WooCommerce chrome and rebuild the product summary.
@@ -208,4 +209,43 @@ function drbotax_product_trust_meta() {
  */
 function drbotax_product_purchase() {
 	get_template_part( 'template-parts/product/buy-bar' );
+}
+
+/**
+ * Branded sale flash with the product discount percent.
+ *
+ * @param string     $html    Default flash markup.
+ * @param WP_Post    $post    Product post.
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function drbotax_sale_flash_html( $html, $post, $product ) {
+	unset( $post );
+
+	if ( ! $product instanceof WC_Product || ! $product->is_on_sale() ) {
+		return $html;
+	}
+
+	$percent = 0;
+
+	if ( function_exists( 'drbotax_product_sale_offer' ) ) {
+		$offer   = drbotax_product_sale_offer( $product );
+		$percent = isset( $offer['percent'] ) ? (int) $offer['percent'] : 0;
+	}
+
+	if ( $percent < 1 ) {
+		return $html;
+	}
+
+	return sprintf(
+		'<span class="onsale"><span class="screen-reader-text">%1$s</span><span aria-hidden="true">%2$s</span></span>',
+		esc_html(
+			sprintf(
+				/* translators: %s: discount percentage. */
+				__( '%s percent off', 'drbotax' ),
+				(string) $percent
+			)
+		),
+		esc_html( (string) $percent . '%' )
+	);
 }
