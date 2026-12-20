@@ -268,5 +268,11 @@ return array(
 		'popular'                      => 'محبوب',
 		'A quick pick of beauty, hygiene, and care products' => 'انتخاب سریع محصولات آرایشی، بهداشتی و مراقبتی',
 		'All products'                 => 'همه محصولات',
+		'All'                          => 'همه',
+		'Specialty category'           => 'دسته‌بندی تخصصی',
+		'Subcategories'                => 'زیردسته‌ها',
+		'%s products'                  => 'محصولات %s',
+		'Browse %s with original products, clear prices, and stock you can check before you buy.' => 'مجموعه‌ای از محصولات %s با ضمانت اصالت، قیمت روشن و موجودی قابل بررسی پیش از خرید.',
+		'Buying guide for %s'          => 'راهنمای خرید %s',
 	),
 );

@@ -43,13 +43,31 @@
   line-height: 1.2;
   vertical-align: middle;
   position: relative;
+  isolation: isolate;
+
   &:before {
-    content: ""
+    content: "";
     position: absolute;
     inset: 0;
+    z-index: -1;
+    background: var(--color-muted);
+    border-radius: var(--space-xs);
+    height: 100%;
+    width: calc(100% + 3px);
+    height: 100%;
+    top: 3px;
+    right: 3px;
+    opacity: 0.2;
+    transform: rotate(-4deg);
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: var(--color-accent);
     border-radius: var(--space-xs);
-    z-index: -1;
   }
 }
 

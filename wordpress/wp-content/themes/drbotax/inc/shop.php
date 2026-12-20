@@ -516,15 +516,31 @@ function drbotax_shop_breadcrumb_items() {
  * @return string Plain text, ready for escaping or autop.
  */
 function drbotax_shop_header_description() {
-	$content = '';
+	$content = drbotax_shop_header_raw_description();
+	$content = trim( wp_strip_all_tags( $content ) );
 
+	if ( '' === $content ) {
+		return drbotax_shop_header_fallback_description();
+	}
+
+	return wp_trim_words( $content, 28, '…' );
+}
+
+/**
+ * Untrimmed catalog description from the shop page or queried term.
+ *
+ * @return string
+ */
+function drbotax_shop_header_raw_description() {
 	if ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) {
 		$term = get_queried_object();
 
 		if ( $term instanceof WP_Term ) {
-			$content = (string) $term->description;
+			return (string) $term->description;
 		}
-	} elseif ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
+	}
+
+	if ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
 		$shop_id = (int) wc_get_page_id( 'shop' );
 
 		if ( $shop_id > 0 ) {
@@ -536,15 +552,318 @@ function drbotax_shop_header_description() {
 				if ( '' === trim( $content ) ) {
 					$content = (string) $shop_page->post_content;
 				}
+
+				return $content;
 			}
 		}
 	}
 
-	$content = trim( wp_strip_all_tags( $content ) );
+	return '';
+}
 
-	if ( '' === $content ) {
+/**
+ * Fallback lead when a category has no description yet.
+ *
+ * @return string
+ */
+function drbotax_shop_header_fallback_description() {
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) {
 		return '';
 	}
 
-	return wp_trim_words( $content, 28, '…' );
+	$term = get_queried_object();
+
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+
+	return sprintf(
+		/* translators: %s: product category name. */
+		__( 'Browse %s with original products, clear prices, and stock you can check before you buy.', 'drbotax' ),
+		$term->name
+	);
+}
+
+/**
+ * Catalog hero heading.
+ *
+ * @return string
+ */
+function drbotax_shop_header_title() {
+	$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : '';
+
+	if ( function_exists( 'is_product_category' ) && is_product_category() && '' !== $title ) {
+		return sprintf(
+			/* translators: %s: product category name. */
+			__( '%s products', 'drbotax' ),
+			$title
+		);
+	}
+
+	return $title;
+}
+
+/**
+ * Small badge above the catalog hero heading.
+ *
+ * @return string
+ */
+function drbotax_shop_header_badge() {
+	if ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) {
+		return __( 'Specialty category', 'drbotax' );
+	}
+
+	return __( 'Collection', 'drbotax' );
+}
+
+/**
+ * Product category terms for hero pills.
+ *
+ * @param int $parent_id  Parent term ID.
+ * @param int $default_id Default uncategorized term ID.
+ * @return WP_Term[]
+ */
+function drbotax_shop_header_pill_terms( $parent_id, $default_id ) {
+	if ( ! taxonomy_exists( 'product_cat' ) ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => absint( $parent_id ),
+			'hide_empty' => true,
+			'orderby'    => 'menu_order',
+			'order'      => 'ASC',
+		)
+	);
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return array();
+	}
+
+	$kept = array();
+
+	foreach ( $terms as $term ) {
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+
+		if ( (int) $term->term_id === (int) $default_id || 'uncategorized' === $term->slug ) {
+			continue;
+		}
+
+		$kept[] = $term;
+	}
+
+	return $kept;
+}
+
+/**
+ * Build one hero pill from a product category term.
+ *
+ * @param WP_Term $term    Category term.
+ * @param bool    $current Whether this pill is the current view.
+ * @return array{label: string, url: string, current: bool}|null
+ */
+function drbotax_shop_header_pill_from_term( $term, $current = false ) {
+	if ( ! $term instanceof WP_Term ) {
+		return null;
+	}
+
+	$link = get_term_link( $term );
+
+	if ( is_wp_error( $link ) ) {
+		return null;
+	}
+
+	return array(
+		'label'   => $term->name,
+		'url'     => $link,
+		'current' => (bool) $current,
+	);
+}
+
+/**
+ * Quick category pills for the catalog hero.
+ *
+ * @return array<int, array{label: string, url: string, current: bool}>
+ */
+function drbotax_shop_header_pills() {
+	if ( ! drbotax_is_shop_catalog() ) {
+		return array();
+	}
+
+	$default = (int) get_option( 'default_product_cat', 0 );
+
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return drbotax_shop_header_shop_pills( $default );
+	}
+
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() ) {
+		return array();
+	}
+
+	$term = get_queried_object();
+
+	if ( ! $term instanceof WP_Term ) {
+		return array();
+	}
+
+	$children = drbotax_shop_header_pill_terms( (int) $term->term_id, $default );
+
+	if ( ! empty( $children ) ) {
+		return drbotax_shop_header_parent_pills( $term, $children );
+	}
+
+	return drbotax_shop_header_leaf_pills( $term, $default );
+}
+
+/**
+ * Top-level category pills for the shop archive.
+ *
+ * @param int $default_id Default uncategorized term ID.
+ * @return array<int, array{label: string, url: string, current: bool}>
+ */
+function drbotax_shop_header_shop_pills( $default_id ) {
+	$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '';
+	$pills    = array();
+
+	if ( is_string( $shop_url ) && '' !== $shop_url ) {
+		$pills[] = array(
+			'label'   => __( 'All', 'drbotax' ),
+			'url'     => $shop_url,
+			'current' => true,
+		);
+	}
+
+	foreach ( drbotax_shop_header_pill_terms( 0, $default_id ) as $term ) {
+		$pill = drbotax_shop_header_pill_from_term( $term, false );
+
+		if ( null !== $pill ) {
+			$pills[] = $pill;
+		}
+	}
+
+	return count( $pills ) > 1 ? $pills : array();
+}
+
+/**
+ * All + child pills when the current category has children.
+ *
+ * @param WP_Term   $term     Current category.
+ * @param WP_Term[] $children Child categories.
+ * @return array<int, array{label: string, url: string, current: bool}>
+ */
+function drbotax_shop_header_parent_pills( $term, array $children ) {
+	$current = drbotax_shop_header_pill_from_term( $term, true );
+
+	if ( null === $current ) {
+		return array();
+	}
+
+	$pills   = array();
+	$pills[] = array(
+		'label'   => __( 'All', 'drbotax' ),
+		'url'     => $current['url'],
+		'current' => true,
+	);
+
+	foreach ( $children as $child ) {
+		$pill = drbotax_shop_header_pill_from_term( $child, false );
+
+		if ( null !== $pill ) {
+			$pills[] = $pill;
+		}
+	}
+
+	return $pills;
+}
+
+/**
+ * All + sibling pills when the current category is a leaf.
+ *
+ * @param WP_Term $term       Current category.
+ * @param int     $default_id Default uncategorized term ID.
+ * @return array<int, array{label: string, url: string, current: bool}>
+ */
+function drbotax_shop_header_leaf_pills( $term, $default_id ) {
+	$parent_id = (int) $term->parent;
+	$all_url   = '';
+	$pills     = array();
+
+	if ( $parent_id > 0 ) {
+		$parent = get_term( $parent_id, 'product_cat' );
+
+		if ( $parent instanceof WP_Term ) {
+			$link = get_term_link( $parent );
+
+			if ( ! is_wp_error( $link ) ) {
+				$all_url = $link;
+			}
+		}
+	} elseif ( function_exists( 'wc_get_page_permalink' ) ) {
+		$shop_url = wc_get_page_permalink( 'shop' );
+		$all_url  = is_string( $shop_url ) ? $shop_url : '';
+	}
+
+	if ( '' !== $all_url ) {
+		$pills[] = array(
+			'label'   => __( 'All', 'drbotax' ),
+			'url'     => $all_url,
+			'current' => false,
+		);
+	}
+
+	foreach ( drbotax_shop_header_pill_terms( $parent_id, $default_id ) as $sibling ) {
+		$pill = drbotax_shop_header_pill_from_term(
+			$sibling,
+			(int) $sibling->term_id === (int) $term->term_id
+		);
+
+		if ( null !== $pill ) {
+			$pills[] = $pill;
+		}
+	}
+
+	return count( $pills ) > 1 ? $pills : array();
+}
+
+/**
+ * Longer category copy for the buying-guide block.
+ *
+ * @return array{title: string, html: string}|array{}
+ */
+function drbotax_shop_category_guide() {
+	if ( ! function_exists( 'is_product_taxonomy' ) || ! is_product_taxonomy() ) {
+		return array();
+	}
+
+	$term = get_queried_object();
+
+	if ( ! $term instanceof WP_Term ) {
+		return array();
+	}
+
+	$html  = trim( (string) $term->description );
+	$plain = trim( wp_strip_all_tags( $html ) );
+
+	if ( '' === $plain ) {
+		return array();
+	}
+
+	$words = preg_split( '/\s+/u', $plain );
+
+	if ( is_array( $words ) && count( $words ) <= 28 ) {
+		return array();
+	}
+
+	return array(
+		'title' => sprintf(
+			/* translators: %s: product category name. */
+			__( 'Buying guide for %s', 'drbotax' ),
+			$term->name
+		),
+		'html'  => $html,
+	);
 }

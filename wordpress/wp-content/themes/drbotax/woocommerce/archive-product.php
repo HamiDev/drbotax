@@ -57,6 +57,8 @@ get_header( 'shop' );
 				?>
 			</aside>
 		</div>
+
+		<?php get_template_part( 'template-parts/store/category-guide' ); ?>
 	</div>
 
 	<?php get_template_part( 'template-parts/store/filters-drawer' ); ?>
