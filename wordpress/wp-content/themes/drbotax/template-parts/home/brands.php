@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage brand slideshow.
+ * Homepage brand marquee.
  *
  * @package Drbotax
  */
@@ -13,53 +13,39 @@ if ( empty( $drbotax_brands ) ) {
 	return;
 }
 
-$drbotax_slider = count( $drbotax_brands ) > 1;
+$drbotax_marquee = count( $drbotax_brands ) > 1;
 ?>
 <section
-	class="brand-strip"
+	class="brand-strip<?php echo $drbotax_marquee ? ' brand-strip--marquee' : ''; ?>"
 	aria-labelledby="drbotax-brand-strip-title"
-	<?php echo $drbotax_slider ? ' data-brand-strip' : ''; ?>
 >
-	<div class="wrap">
-		<h2 class="screen-reader-text" id="drbotax-brand-strip-title"><?php esc_html_e( 'Brands', 'drbotax' ); ?></h2>
+	<h2 class="screen-reader-text" id="drbotax-brand-strip-title"><?php esc_html_e( 'Brands', 'drbotax' ); ?></h2>
 
-		<ul
-			class="brand-strip__track<?php echo $drbotax_slider ? ' keen-slider' : ''; ?>"
-			<?php echo $drbotax_slider ? ' data-brand-strip-track' : ''; ?>
-		>
-			<?php foreach ( $drbotax_brands as $drbotax_brand ) : ?>
-				<?php
-				$drbotax_logo = '';
+	<div class="brand-strip__viewport">
+		<div class="brand-strip__track">
+			<?php
+			$drbotax_groups = $drbotax_marquee ? array( false, true ) : array( false );
 
-				if ( $drbotax_brand['logo_id'] > 0 ) {
-					$drbotax_logo = wp_get_attachment_image(
-						$drbotax_brand['logo_id'],
-						'medium',
-						false,
-						array(
-							'class'    => 'brand-strip__logo',
-							'alt'      => $drbotax_brand['name'],
-							'loading'  => 'lazy',
-							'decoding' => 'async',
-						)
-					);
-				}
-
-				$drbotax_has_logo = is_string( $drbotax_logo ) && '' !== $drbotax_logo;
+			foreach ( $drbotax_groups as $drbotax_duplicate ) :
 				?>
-				<li
-					class="brand-strip__slide<?php echo $drbotax_slider ? ' keen-slider__slide' : ''; ?>"
-					<?php echo $drbotax_slider ? ' data-brand-slide' : ''; ?>
+				<ul
+					class="brand-strip__group"
+					<?php echo $drbotax_duplicate ? ' aria-hidden="true" inert' : ''; ?>
 				>
-					<a class="brand-strip__item" href="<?php echo esc_url( $drbotax_brand['url'] ); ?>">
-						<?php if ( $drbotax_has_logo ) : ?>
-							<?php echo $drbotax_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?>
-						<?php else : ?>
-							<span class="brand-strip__name"><?php echo esc_html( $drbotax_brand['name'] ); ?></span>
-						<?php endif; ?>
-					</a>
-				</li>
+					<?php foreach ( $drbotax_brands as $drbotax_brand ) : ?>
+						<?php
+						get_template_part(
+							'template-parts/home/brand-card',
+							null,
+							array(
+								'brand'     => $drbotax_brand,
+								'duplicate' => $drbotax_duplicate,
+							)
+						);
+						?>
+					<?php endforeach; ?>
+				</ul>
 			<?php endforeach; ?>
-		</ul>
+		</div>
 	</div>
 </section>
