@@ -84,9 +84,54 @@
 }
 
 .shop-filters__list--nested {
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+  padding-block: var(--space-2xs);
+  padding-inline-start: var(--space-m);
+}
+
+.shop-filters__list--nested .shop-filters__option {
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-2xs);
+}
+
+.shop-filters__list--nested[hidden] {
+  display: none;
+}
+
+.shop-filters__cat-row {
+  display: flex;
+  align-items: center;
   gap: var(--space-2xs);
-  margin-block-start: var(--space-2xs);
-  padding-inline-start: var(--space-2xs);
+}
+
+.shop-filters__cat-row .shop-filters__option {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-filters__cat-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.shop-filters__cat-toggle .icon-CaretDown {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.shop-filters__cat.is-open > .shop-filters__cat-row .shop-filters__cat-toggle .icon-CaretDown {
+  transform: rotate(180deg);
 }
 
 .shop-filters__option {
@@ -322,6 +367,10 @@ body.is-shop-filters-open {
       color var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .shop-filters__cat-toggle .icon-CaretDown {
+    transition: transform var(--duration-fast) var(--ease-out);
   }
 
   .shop-filters-drawer__overlay {

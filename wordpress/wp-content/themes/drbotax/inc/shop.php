@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp', 'drbotax_shop_hooks' );
 add_action( 'woocommerce_product_query', 'drbotax_shop_sale_query' );
+add_action( 'woocommerce_product_query', 'drbotax_shop_category_query' );
 add_filter( 'loop_shop_columns', 'drbotax_shop_loop_columns' );
 add_filter( 'body_class', 'drbotax_shop_body_class' );
 
@@ -98,28 +99,146 @@ function drbotax_shop_sale_query( $query ) {
 }
 
 /**
- * Base URL for building filter links on the current catalog view.
+ * Shop page URL, or home if the shop page is missing.
  *
  * @return string
  */
-function drbotax_shop_filter_base_url() {
-	$link = home_url( '/' );
-
-	if ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
+function drbotax_shop_page_url() {
+	if ( function_exists( 'wc_get_page_id' ) ) {
 		$shop = get_permalink( wc_get_page_id( 'shop' ) );
 		if ( is_string( $shop ) && '' !== $shop ) {
-			$link = $shop;
-		}
-	} elseif ( is_tax() ) {
-		$term = get_queried_object();
-		if ( $term instanceof WP_Term ) {
-			$term_link = get_term_link( $term );
-			if ( ! is_wp_error( $term_link ) ) {
-				$link = $term_link;
-			}
+			return $shop;
 		}
 	}
 
+	return home_url( '/' );
+}
+
+/**
+ * Query argument used for multi-category catalog filters.
+ *
+ * @return string
+ */
+function drbotax_shop_category_filter_arg() {
+	return 'filter_product_cat';
+}
+
+/**
+ * Sanitize a list of product category slugs.
+ *
+ * @param string[] $slugs Raw slugs.
+ * @return string[]
+ */
+function drbotax_shop_normalize_category_slugs( array $slugs ) {
+	$normalized = array();
+
+	foreach ( $slugs as $slug ) {
+		$slug = sanitize_title( (string) $slug );
+
+		if ( '' === $slug || in_array( $slug, $normalized, true ) ) {
+			continue;
+		}
+
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+
+		$normalized[] = $term->slug;
+	}
+
+	return $normalized;
+}
+
+/**
+ * Category slugs requested through the catalog query argument.
+ *
+ * @return string[]
+ */
+function drbotax_shop_query_category_slugs() {
+	$arg = drbotax_shop_category_filter_arg();
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public catalog filter.
+	if ( ! isset( $_GET[ $arg ] ) ) {
+		return array();
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public catalog filter.
+	$raw = wc_clean( wp_unslash( $_GET[ $arg ] ) );
+
+	if ( ! is_string( $raw ) || '' === $raw ) {
+		return array();
+	}
+
+	return drbotax_shop_normalize_category_slugs( explode( ',', $raw ) );
+}
+
+/**
+ * Category slugs currently applied to the catalog.
+ *
+ * Query filters win. A single category archive counts as selected when no query is present.
+ *
+ * @return string[]
+ */
+function drbotax_shop_chosen_category_slugs() {
+	$query_slugs = drbotax_shop_query_category_slugs();
+
+	if ( ! empty( $query_slugs ) ) {
+		return $query_slugs;
+	}
+
+	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		$term = get_queried_object();
+
+		if ( $term instanceof WP_Term && 'product_cat' === $term->taxonomy ) {
+			return array( $term->slug );
+		}
+	}
+
+	return array();
+}
+
+/**
+ * Catalog path for a set of selected category slugs.
+ *
+ * @param string[] $slugs Category slugs.
+ * @return string
+ */
+function drbotax_shop_category_destination_url( array $slugs ) {
+	$slugs = drbotax_shop_normalize_category_slugs( $slugs );
+	$shop  = drbotax_shop_page_url();
+
+	if ( empty( $slugs ) ) {
+		return $shop;
+	}
+
+	if ( 1 === count( $slugs ) ) {
+		$term = get_term_by( 'slug', $slugs[0], 'product_cat' );
+
+		if ( $term instanceof WP_Term ) {
+			$link = get_term_link( $term );
+
+			if ( ! is_wp_error( $link ) ) {
+				return $link;
+			}
+		}
+
+		return $shop;
+	}
+
+	$url = add_query_arg( drbotax_shop_category_filter_arg(), implode( ',', $slugs ), $shop );
+
+	return str_replace( '%2C', ',', $url );
+}
+
+/**
+ * Append the current catalog filter query args to a URL.
+ *
+ * @param string $link Base catalog URL.
+ * @return string
+ */
+function drbotax_shop_append_filter_query_args( $link ) {
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Public catalog filters.
 	if ( isset( $_GET['min_price'] ) ) {
 		$link = add_query_arg( 'min_price', wc_clean( wp_unslash( $_GET['min_price'] ) ), $link );
@@ -159,6 +278,149 @@ function drbotax_shop_filter_base_url() {
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 	return $link;
+}
+
+/**
+ * Catalog path for the current category selection or taxonomy archive.
+ *
+ * @return string
+ */
+function drbotax_shop_filter_path_url() {
+	$slugs = drbotax_shop_chosen_category_slugs();
+
+	if ( count( $slugs ) >= 2 ) {
+		return drbotax_shop_category_destination_url( $slugs );
+	}
+
+	if ( 1 === count( $slugs ) ) {
+		return drbotax_shop_category_destination_url( $slugs );
+	}
+
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return drbotax_shop_page_url();
+	}
+
+	if ( is_tax() ) {
+		$term = get_queried_object();
+
+		if ( $term instanceof WP_Term ) {
+			$term_link = get_term_link( $term );
+
+			if ( ! is_wp_error( $term_link ) ) {
+				return $term_link;
+			}
+		}
+	}
+
+	return home_url( '/' );
+}
+
+/**
+ * Base URL for building filter links on the current catalog view.
+ *
+ * @return string
+ */
+function drbotax_shop_filter_base_url() {
+	return drbotax_shop_append_filter_query_args( drbotax_shop_filter_path_url() );
+}
+
+/**
+ * Limit the shop catalog to the union of queried product categories.
+ *
+ * @param WP_Query $query Product query.
+ */
+function drbotax_shop_category_query( $query ) {
+	if ( is_admin() || ! $query instanceof WP_Query ) {
+		return;
+	}
+
+	if ( ! function_exists( 'drbotax_is_shop_catalog' ) || ! drbotax_is_shop_catalog() ) {
+		return;
+	}
+
+	$slugs = drbotax_shop_query_category_slugs();
+
+	if ( empty( $slugs ) ) {
+		return;
+	}
+
+	$tax_query   = $query->get( 'tax_query' );
+	$tax_query   = is_array( $tax_query ) ? $tax_query : array();
+	$tax_query[] = array(
+		'taxonomy'         => 'product_cat',
+		'field'            => 'slug',
+		'terms'            => $slugs,
+		'operator'         => 'IN',
+		'include_children' => true,
+	);
+
+	$query->set( 'tax_query', $tax_query );
+}
+
+/**
+ * Toggle URL for one product category filter.
+ *
+ * @param WP_Term $term Category term.
+ * @return array{url: string, active: bool}
+ */
+function drbotax_shop_category_filter_link( $term ) {
+	$chosen = drbotax_shop_chosen_category_slugs();
+	$active = false;
+	$next   = $chosen;
+
+	if ( $term instanceof WP_Term ) {
+		$active = in_array( $term->slug, $chosen, true );
+
+		if ( $active ) {
+			$next = array_values( array_diff( $chosen, array( $term->slug ) ) );
+		} else {
+			$next[] = $term->slug;
+		}
+	}
+
+	return array(
+		'url'    => drbotax_shop_append_filter_query_args( drbotax_shop_category_destination_url( $next ) ),
+		'active' => $active,
+	);
+}
+
+/**
+ * Whether a category filter branch should start open.
+ *
+ * @param array{term?: WP_Term, children?: array<int, mixed>} $node Category tree node.
+ * @return bool
+ */
+function drbotax_shop_filter_category_is_open( array $node ) {
+	if ( empty( $node['children'] ) || ! is_array( $node['children'] ) ) {
+		return false;
+	}
+
+	return drbotax_shop_filter_category_contains_chosen( $node, drbotax_shop_chosen_category_slugs() );
+}
+
+/**
+ * Whether a category node or one of its descendants is selected.
+ *
+ * @param array{term?: WP_Term, children?: array<int, mixed>} $node   Category tree node.
+ * @param string[]                                            $chosen Selected category slugs.
+ * @return bool
+ */
+function drbotax_shop_filter_category_contains_chosen( array $node, array $chosen ) {
+	if ( isset( $node['term'] ) && $node['term'] instanceof WP_Term && in_array( $node['term']->slug, $chosen, true ) ) {
+		return true;
+	}
+
+	if ( empty( $node['children'] ) || ! is_array( $node['children'] ) ) {
+		return false;
+	}
+
+	foreach ( $node['children'] as $child ) {
+		if ( is_array( $child ) && drbotax_shop_filter_category_contains_chosen( $child, $chosen ) ) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /**
@@ -324,8 +586,23 @@ function drbotax_shop_has_price_filter() {
  * @return array<int, array{label: string, url: string}>
  */
 function drbotax_shop_active_filters() {
-	$chips = array();
-	$base  = drbotax_shop_filter_base_url();
+	$chips       = array();
+	$base        = drbotax_shop_filter_base_url();
+	$query_slugs = drbotax_shop_query_category_slugs();
+
+	foreach ( $query_slugs as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+
+		$remaining = array_values( array_diff( $query_slugs, array( $slug ) ) );
+		$chips[]   = array(
+			'label' => $term->name,
+			'url'   => drbotax_shop_append_filter_query_args( drbotax_shop_category_destination_url( $remaining ) ),
+		);
+	}
 
 	if ( class_exists( 'WC_Query' ) ) {
 		foreach ( WC_Query::get_layered_nav_chosen_attributes() as $taxonomy => $data ) {
