@@ -266,21 +266,22 @@ a.site-footer__consult-phone {
   }
 
   a.site-footer__consult-phone:hover,
-  .site-footer__top:hover {
+  a.site-footer__top:hover {
     color: var(--color-paper);
   }
 
-  .site-footer__top:hover,
+  a.site-footer__top:hover,
   .site-footer__support-link--primary:hover {
     background: var(--color-primary-700);
   }
 
-  .site-footer__support-link:hover {
+  a.site-footer__support-link:hover {
     color: var(--color-paper);
     background: color-mix(in srgb, var(--color-footer-chip) 72%, var(--color-paper));
   }
 
-  .site-footer__support-link--primary:hover {
+  a.site-footer__support-link--primary:hover {
+    color: var(--color-paper);
     background: var(--color-primary-700);
   }
 

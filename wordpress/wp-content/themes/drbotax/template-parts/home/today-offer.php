@@ -47,9 +47,9 @@ if ( $drbotax_image_id ) {
 	<div class="today-offer__head">
 		<h2 class="today-offer__label" id="drbotax-today-offer-title"><?php esc_html_e( "Today's offer", 'drbotax' ); ?></h2>
 		<?php if ( '' !== $drbotax_clock ) : ?>
-			<p class="today-offer__timer" data-today-offer-end="<?php echo esc_attr( $drbotax_deadline ); ?>">
+			<p class="today-offer__timer" data-offer-end="<?php echo esc_attr( $drbotax_deadline ); ?>">
 				<span class="screen-reader-text"><?php esc_html_e( 'Time left today', 'drbotax' ); ?></span>
-				<span data-today-offer-clock><?php echo esc_html( $drbotax_clock ); ?></span>
+				<span data-offer-clock><?php echo esc_html( $drbotax_clock ); ?></span>
 			</p>
 		<?php endif; ?>
 	</div>

@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp', 'drbotax_shop_hooks' );
+add_action( 'woocommerce_product_query', 'drbotax_shop_sale_query' );
 add_filter( 'loop_shop_columns', 'drbotax_shop_loop_columns' );
 add_filter( 'body_class', 'drbotax_shop_body_class' );
 
@@ -73,6 +74,30 @@ function drbotax_shop_body_class( $classes ) {
 }
 
 /**
+ * Limit the catalog to on-sale products when `on_sale=1` is present.
+ *
+ * @param WP_Query $query Product query.
+ */
+function drbotax_shop_sale_query( $query ) {
+	if ( is_admin() || ! $query instanceof WP_Query ) {
+		return;
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public catalog filter.
+	if ( ! isset( $_GET['on_sale'] ) || '1' !== wc_clean( wp_unslash( $_GET['on_sale'] ) ) ) {
+		return;
+	}
+
+	if ( ! function_exists( 'wc_get_product_ids_on_sale' ) ) {
+		return;
+	}
+
+	$ids = array_values( array_filter( array_map( 'absint', wc_get_product_ids_on_sale() ) ) );
+
+	$query->set( 'post__in', empty( $ids ) ? array( 0 ) : $ids );
+}
+
+/**
  * Base URL for building filter links on the current catalog view.
  *
  * @return string
@@ -114,6 +139,10 @@ function drbotax_shop_filter_base_url() {
 
 	if ( isset( $_GET['post_type'] ) ) {
 		$link = add_query_arg( 'post_type', wc_clean( wp_unslash( $_GET['post_type'] ) ), $link );
+	}
+
+	if ( isset( $_GET['on_sale'] ) && '1' === wc_clean( wp_unslash( $_GET['on_sale'] ) ) ) {
+		$link = add_query_arg( 'on_sale', '1', $link );
 	}
 
 	if ( class_exists( 'WC_Query' ) ) {
@@ -590,6 +619,11 @@ function drbotax_shop_header_fallback_description() {
  * @return string
  */
 function drbotax_shop_header_title() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public catalog filter.
+	if ( isset( $_GET['on_sale'] ) && '1' === wc_clean( wp_unslash( $_GET['on_sale'] ) ) ) {
+		return __( 'Sale products', 'drbotax' );
+	}
+
 	$title = function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : '';
 
 	if ( function_exists( 'is_product_category' ) && is_product_category() && '' !== $title ) {

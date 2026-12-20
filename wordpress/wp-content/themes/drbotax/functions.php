@@ -18,6 +18,7 @@ require get_template_directory() . '/inc/about.php';
 require get_template_directory() . '/inc/cart.php';
 require get_template_directory() . '/inc/shop.php';
 require get_template_directory() . '/inc/product.php';
+require get_template_directory() . '/inc/offer.php';
 require get_template_directory() . '/inc/product-category-home-image.php';
 require get_template_directory() . '/inc/product-categories.php';
 require get_template_directory() . '/inc/banner.php';

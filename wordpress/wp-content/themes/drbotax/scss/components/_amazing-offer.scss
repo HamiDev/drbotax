@@ -1,0 +1,222 @@
+@use "../abstracts/breakpoints" as bp;
+@use "../abstracts/mixins" as mixins;
+
+.amazing-offer {
+  padding-block: 0 var(--space-2xl);
+}
+
+.amazing-offer__panel {
+  position: relative;
+  display: grid;
+  gap: var(--space-m);
+  overflow: hidden;
+  padding: var(--space-m);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary-700) 100%);
+  color: var(--color-surface);
+  box-shadow: 0 var(--space-s) var(--space-l) color-mix(in srgb, var(--color-accent) 18%, transparent);
+
+  @include mixins.banner-orbs;
+}
+
+.amazing-offer__intro,
+.amazing-offer__stage {
+  position: relative;
+  z-index: 1;
+}
+
+.amazing-offer__intro {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: center;
+  text-align: center;
+}
+
+.amazing-offer__eyebrow {
+  justify-self: center;
+  margin: 0;
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 20%, transparent);
+  font-size: calc(var(--font-size-small) * 0.85);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.amazing-offer__title {
+  margin: 0;
+  color: var(--color-surface);
+  font-size: var(--font-size-title);
+  font-weight: 800;
+  line-height: var(--line-height-heading);
+}
+
+.amazing-offer__text {
+  margin: 0;
+  max-width: 22rem;
+  color: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+}
+
+.amazing-offer__timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.amazing-offer__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-xl) + var(--space-xs));
+  height: calc(var(--space-xl) + var(--space-xs));
+  border-radius: var(--space-s);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.amazing-offer__value {
+  font-size: var(--font-size-small);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.amazing-offer__label {
+  font-size: calc(var(--font-size-small) * 0.7);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.amazing-offer__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-m);
+  border: var(--line-width) solid color-mix(in srgb, var(--color-surface) 30%, transparent);
+  border-radius: var(--space-s);
+  background: color-mix(in srgb, var(--color-surface) 15%, transparent);
+  color: var(--color-surface);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.amazing-offer__stage {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.amazing-offer__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  margin-block-end: var(--space-s);
+}
+
+.amazing-offer__shift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: var(--line-width) solid color-mix(in srgb, var(--color-surface) 30%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 15%, transparent);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.amazing-offer__shift:focus-visible {
+  outline-color: var(--color-surface);
+}
+
+.amazing-offer__track {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.amazing-offer__track::-webkit-scrollbar {
+  display: none;
+}
+
+.amazing-offer__track.keen-slider:not([data-keen-slider-disabled]) {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.amazing-offer__track.keen-slider:not([data-keen-slider-disabled])[data-keen-slider-reverse] {
+  flex-direction: row-reverse;
+}
+
+.amazing-offer__slide {
+  display: flex;
+  flex: 0 0 min(100%, 16rem);
+  min-width: 0;
+}
+
+.amazing-offer__track.keen-slider:not([data-keen-slider-disabled]) .amazing-offer__slide {
+  flex: none;
+}
+
+@include bp.narrow {
+  .amazing-offer__panel {
+    padding: var(--space-l);
+  }
+}
+
+@include bp.wide {
+  .amazing-offer__panel {
+    grid-template-columns: minmax(12rem, 3fr) minmax(0, 9fr);
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-l);
+  }
+
+  .amazing-offer__intro {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .amazing-offer__eyebrow {
+    justify-self: start;
+  }
+
+  .amazing-offer__timer {
+    justify-content: flex-start;
+  }
+
+  .amazing-offer__slide {
+    flex-basis: calc((100% - (var(--space-s) * 3)) / 4);
+  }
+}
+
+@include mixins.motion {
+  .amazing-offer__more,
+  .amazing-offer__shift {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .amazing-offer__more:hover,
+  .amazing-offer__shift:hover {
+    background: color-mix(in srgb, var(--color-surface) 25%, transparent);
+    color: var(--color-surface);
+  }
+}

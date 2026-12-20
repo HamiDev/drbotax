@@ -51,7 +51,11 @@ function drbotax_choice_map() {
  */
 function drbotax_get_content_defaults() {
 	return array(
-		'featured_heading'         => __( 'Selected for you', 'drbotax' ),
+		'amazing_eyebrow'          => __( 'Limited discounts', 'drbotax' ),
+		'amazing_heading'          => __( 'Amazing', 'drbotax' ) . "\n" . __( 'offer', 'drbotax' ),
+		'amazing_text'             => __( 'Daily discounts on bestselling beauty brands.', 'drbotax' ),
+		'amazing_link_label'       => __( 'View all', 'drbotax' ),
+		'amazing_url'              => '',
 		'login_title'              => '',
 		'login_text'               => __( 'Sign in to continue to your account.', 'drbotax' ),
 		'empty_cart_title'         => __( 'Your cart is empty', 'drbotax' ),

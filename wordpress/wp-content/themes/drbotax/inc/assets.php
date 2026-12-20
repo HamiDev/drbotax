@@ -81,14 +81,16 @@ function drbotax_enqueue_banner_scripts() {
 		true
 	);
 
-	$slides = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
+	$slides        = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
+	$sale_products = function_exists( 'drbotax_get_sale_products' ) ? drbotax_get_sale_products() : array();
+	$banner_slider = count( $slides ) > 1;
+	$offer_slider  = count( $sale_products ) > 1;
 
-	if ( count( $slides ) < 2 ) {
+	if ( ! $banner_slider && ! $offer_slider ) {
 		return;
 	}
 
-	$keen_path   = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
-	$banner_path = get_template_directory() . '/assets/js/banner.js';
+	$keen_path = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
 
 	wp_enqueue_script(
 		'drbotax-keen-slider',
@@ -98,13 +100,29 @@ function drbotax_enqueue_banner_scripts() {
 		true
 	);
 
-	wp_enqueue_script(
-		'drbotax-banner',
-		get_template_directory_uri() . '/assets/js/banner.js',
-		array( 'drbotax-keen-slider' ),
-		file_exists( $banner_path ) ? (string) filemtime( $banner_path ) : '0.1.0',
-		true
-	);
+	if ( $banner_slider ) {
+		$banner_path = get_template_directory() . '/assets/js/banner.js';
+
+		wp_enqueue_script(
+			'drbotax-banner',
+			get_template_directory_uri() . '/assets/js/banner.js',
+			array( 'drbotax-keen-slider' ),
+			file_exists( $banner_path ) ? (string) filemtime( $banner_path ) : '0.1.0',
+			true
+		);
+	}
+
+	if ( $offer_slider ) {
+		$offer_path = get_template_directory() . '/assets/js/amazing-offer.js';
+
+		wp_enqueue_script(
+			'drbotax-amazing-offer',
+			get_template_directory_uri() . '/assets/js/amazing-offer.js',
+			array( 'drbotax-keen-slider' ),
+			file_exists( $offer_path ) ? (string) filemtime( $offer_path ) : '0.1.0',
+			true
+		);
+	}
 }
 
 /**

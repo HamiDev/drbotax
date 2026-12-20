@@ -151,7 +151,31 @@ function drbotax_customize_homepage( $wp_customize ) {
 		__( 'Optional. The whole card becomes a link.', 'drbotax' )
 	);
 
-	drbotax_register_text( $wp_customize, 'featured_heading', __( 'Featured heading', 'drbotax' ), 'drbotax_homepage' );
+	drbotax_register_text( $wp_customize, 'amazing_eyebrow', __( 'Amazing offer eyebrow', 'drbotax' ), 'drbotax_homepage' );
+	drbotax_register_text(
+		$wp_customize,
+		'amazing_heading',
+		__( 'Amazing offer heading', 'drbotax' ),
+		'drbotax_homepage',
+		'textarea',
+		__( 'A line break starts a second heading line.', 'drbotax' )
+	);
+	drbotax_register_text(
+		$wp_customize,
+		'amazing_text',
+		__( 'Amazing offer text', 'drbotax' ),
+		'drbotax_homepage',
+		'textarea'
+	);
+	drbotax_register_text( $wp_customize, 'amazing_link_label', __( 'Amazing offer link label', 'drbotax' ), 'drbotax_homepage' );
+	drbotax_register_text(
+		$wp_customize,
+		'amazing_url',
+		__( 'Amazing offer link', 'drbotax' ),
+		'drbotax_homepage',
+		'url',
+		__( 'Leave empty to link to products on sale.', 'drbotax' )
+	);
 
 	drbotax_register_text( $wp_customize, 'routine_title', __( 'Routine heading', 'drbotax' ), 'drbotax_homepage' );
 	drbotax_register_text(

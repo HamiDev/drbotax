@@ -492,16 +492,16 @@ function drbotax_seo_breadcrumb_graph() {
 }
 
 /**
- * ItemList for the homepage featured products.
+ * ItemList for the homepage discounted products.
  *
  * @return array<string, mixed>|null
  */
-function drbotax_seo_featured_item_list() {
-	if ( ! is_front_page() || ! function_exists( 'drbotax_get_featured_products' ) ) {
+function drbotax_seo_sale_item_list() {
+	if ( ! is_front_page() || ! function_exists( 'drbotax_get_sale_products' ) ) {
 		return null;
 	}
 
-	$products = drbotax_get_featured_products();
+	$products = drbotax_get_sale_products();
 
 	if ( empty( $products ) ) {
 		return null;
@@ -526,12 +526,13 @@ function drbotax_seo_featured_item_list() {
 		return null;
 	}
 
-	$heading = trim( (string) drbotax_mod( 'featured_heading' ) );
+	$heading = trim( (string) drbotax_mod( 'amazing_heading' ) );
+	$heading = str_replace( array( "\r\n", "\r", "\n" ), ' ', $heading );
 
 	return array(
 		'@type'           => 'ItemList',
-		'@id'             => home_url( '/' ) . '#featured-products',
-		'name'            => '' !== $heading ? $heading : __( 'Featured products', 'drbotax' ),
+		'@id'             => home_url( '/' ) . '#amazing-offer',
+		'name'            => '' !== $heading ? $heading : __( 'Amazing offer', 'drbotax' ),
 		'itemListElement' => $elements,
 	);
 }
@@ -670,9 +671,9 @@ function drbotax_seo_json_ld() {
 		$graph[] = $breadcrumb;
 	}
 
-	$featured = drbotax_seo_featured_item_list();
-	if ( null !== $featured ) {
-		$graph[] = $featured;
+	$sale_offers = drbotax_seo_sale_item_list();
+	if ( null !== $sale_offers ) {
+		$graph[] = $sale_offers;
 	}
 
 	$collection = drbotax_seo_collection_page();

@@ -510,40 +510,6 @@ function drbotax_product_visible_traits( $product ) {
 }
 
 /**
- * Featured products, then the latest published products.
- *
- * @return WC_Product[]
- */
-function drbotax_get_featured_products() {
-	if ( ! function_exists( 'wc_get_products' ) ) {
-		return array();
-	}
-
-	$featured = wc_get_products(
-		array(
-			'status'   => 'publish',
-			'limit'    => 4,
-			'featured' => true,
-			'orderby'  => 'menu_order',
-			'order'    => 'ASC',
-		)
-	);
-
-	if ( ! empty( $featured ) ) {
-		return $featured;
-	}
-
-	return wc_get_products(
-		array(
-			'status'  => 'publish',
-			'limit'   => 4,
-			'orderby' => 'date',
-			'order'   => 'DESC',
-		)
-	);
-}
-
-/**
  * Whether the cart page is showing with no items.
  *
  * @return bool

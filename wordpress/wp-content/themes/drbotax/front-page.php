@@ -13,7 +13,7 @@ get_header();
 	<?php get_template_part( 'template-parts/store/notices' ); ?>
 	<?php get_template_part( 'template-parts/home/banner' ); ?>
 	<?php get_template_part( 'template-parts/home/product-categories' ); ?>
-	<?php get_template_part( 'template-parts/home/featured-products' ); ?>
+	<?php get_template_part( 'template-parts/home/amazing-offer' ); ?>
 </main>
 <?php
 get_footer();
