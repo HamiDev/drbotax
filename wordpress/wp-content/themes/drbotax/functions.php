@@ -24,4 +24,5 @@ require get_template_directory() . '/inc/product-category-home-image.php';
 require get_template_directory() . '/inc/product-categories.php';
 require get_template_directory() . '/inc/banner.php';
 require get_template_directory() . '/inc/strip-banners.php';
+require get_template_directory() . '/inc/testimonials.php';
 require get_template_directory() . '/inc/customizer.php';

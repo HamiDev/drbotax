@@ -1,0 +1,193 @@
+@use "../abstracts/breakpoints" as bp;
+@use "../abstracts/mixins" as mixins;
+
+.testimonials {
+  --testimonials-peek: var(--space-l);
+  --testimonials-shift: calc(var(--testimonials-peek) * 1.35);
+  --testimonials-card-width: min(100%, calc(var(--space-2xl) * 8));
+  padding-block: 0 var(--space-2xl);
+}
+
+.testimonials__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-block-end: var(--space-m);
+}
+
+.testimonials__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-card);
+  font-weight: 800;
+  line-height: var(--line-height-heading);
+}
+
+.testimonials__nav {
+  display: none;
+  flex: 0 0 auto;
+  gap: var(--space-2xs);
+}
+
+.testimonials.is-ready {
+  padding-block-end: 0;
+}
+
+.testimonials.is-ready .testimonials__nav {
+  display: flex;
+}
+
+.testimonials__shift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-l) - var(--space-2xs));
+  height: calc(var(--space-l) - var(--space-2xs));
+  padding: 0;
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.testimonials__stage {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.testimonials__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+  width: 100%;
+  min-height: calc(var(--space-2xl) * 2 + var(--space-l));
+  margin: 0;
+  padding: var(--space-m);
+  border-radius: var(--radius-soft);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.testimonials__quote-icon {
+  color: var(--color-accent);
+  font-size: var(--font-size-brand);
+  line-height: 1;
+}
+
+.testimonials__quote {
+  margin: 0;
+}
+
+.testimonials__quote p {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+}
+
+.testimonials__name {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+}
+
+.testimonials.is-ready .testimonials__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding-inline: var(--testimonials-peek);
+  padding-block-end: var(--space-2xl);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.testimonials.is-ready .testimonials__card {
+  grid-area: 1 / 1;
+  width: var(--testimonials-card-width);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.84);
+}
+
+.testimonials.is-ready .testimonials__card.is-prev,
+.testimonials.is-ready .testimonials__card.is-next {
+  z-index: 1;
+  opacity: 0.58;
+}
+
+.testimonials.is-ready .testimonials__card.is-prev {
+  transform: translateX(calc(var(--testimonials-shift) * -1)) scale(0.84);
+}
+
+.testimonials.is-ready .testimonials__card.is-next {
+  transform: translateX(var(--testimonials-shift)) scale(0.84);
+}
+
+.testimonials.is-ready .testimonials__card.is-active {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  box-shadow: var(--shadow-raised);
+}
+
+[dir="rtl"] .testimonials.is-ready .testimonials__card.is-prev {
+  transform: translateX(var(--testimonials-shift)) scale(0.84);
+}
+
+[dir="rtl"] .testimonials.is-ready .testimonials__card.is-next {
+  transform: translateX(calc(var(--testimonials-shift) * -1)) scale(0.84);
+}
+
+@include bp.narrow {
+  .testimonials {
+    --testimonials-peek: var(--space-xl);
+  }
+
+  .testimonials__title {
+    font-size: var(--font-size-brand);
+  }
+
+  .testimonials__card {
+    padding: var(--space-l);
+  }
+}
+
+@include bp.wide {
+  .testimonials {
+    --testimonials-peek: var(--space-2xl);
+    --testimonials-shift: calc(var(--space-2xl) + var(--space-xl));
+    --testimonials-card-width: min(100%, calc(var(--space-2xl) * 6));
+  }
+
+  .testimonials.is-ready .testimonials__stage {
+    padding-inline: var(--testimonials-shift);
+  }
+}
+
+@include mixins.motion {
+  .testimonials__shift {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .testimonials__shift:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .testimonials.is-ready .testimonials__card {
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out),
+      box-shadow var(--duration-slow) var(--ease-out);
+  }
+}

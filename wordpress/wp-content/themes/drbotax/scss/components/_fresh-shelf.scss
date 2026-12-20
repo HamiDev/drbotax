@@ -50,7 +50,9 @@
   display: flex;
   gap: var(--space-s);
   margin: 0;
+  margin-block-start: calc(-1 * (var(--lift-distance) + var(--line-width)));
   padding: 0;
+  padding-block-start: calc(var(--lift-distance) + var(--line-width));
   overflow-x: auto;
   list-style: none;
   scrollbar-width: none;

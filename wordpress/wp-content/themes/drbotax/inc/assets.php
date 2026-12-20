@@ -40,6 +40,7 @@ function drbotax_enqueue_assets() {
 
 	drbotax_enqueue_login_background();
 	drbotax_enqueue_banner_scripts();
+	drbotax_enqueue_testimonial_scripts();
 	drbotax_enqueue_strip_banner_scripts();
 	drbotax_enqueue_shop_scripts();
 	drbotax_enqueue_product_scripts();
@@ -138,6 +139,31 @@ function drbotax_enqueue_banner_scripts() {
 			true
 		);
 	}
+}
+
+/**
+ * Testimonials slideshow. Loaded only on the front page when two or more quotes exist.
+ */
+function drbotax_enqueue_testimonial_scripts() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$items = function_exists( 'drbotax_get_testimonials' ) ? drbotax_get_testimonials() : array();
+
+	if ( count( $items ) < 2 ) {
+		return;
+	}
+
+	$path = get_template_directory() . '/assets/js/testimonials.js';
+
+	wp_enqueue_script(
+		'drbotax-testimonials',
+		get_template_directory_uri() . '/assets/js/testimonials.js',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
+		true
+	);
 }
 
 /**

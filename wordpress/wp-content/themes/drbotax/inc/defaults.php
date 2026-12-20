@@ -85,6 +85,7 @@ function drbotax_get_content_defaults() {
 		'promo_snapp_url'          => '',
 		'promo_digipay_title'      => __( 'Pay in installments with DigiPay', 'drbotax' ),
 		'promo_digipay_url'        => '',
+		'testimonials_heading'     => __( 'Customer reviews', 'drbotax' ),
 		'footer_about'             => __( 'Scent, shade, and care, chosen for everyday use.', 'drbotax' ),
 		'footer_quick_title'       => __( 'Quick access', 'drbotax' ),
 		'footer_care_title'        => __( 'Customer care', 'drbotax' ),
