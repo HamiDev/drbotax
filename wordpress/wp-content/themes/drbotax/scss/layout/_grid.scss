@@ -1,7 +1,7 @@
 @use "../abstracts/breakpoints" as bp;
 
 .wrap {
-  width: min(calc(100% - var(--space-l) * 2), var(--content-width));
+  width: min(calc(100% - var(--space-s) * 2), var(--content-width));
   margin-inline: auto;
 }
 
@@ -39,6 +39,10 @@
 }
 
 @include bp.wide {
+  .wrap {
+    width: min(calc(100% - var(--space-l) * 2), var(--content-width));
+  }
+
   .product-grid {
     grid-template-columns: repeat(var(--product-columns), minmax(0, 1fr));
   }

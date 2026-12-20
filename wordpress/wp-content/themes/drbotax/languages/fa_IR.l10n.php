@@ -273,7 +273,7 @@ return array(
 		'Subcategories'                => 'زیردسته‌ها',
 		'%s products'                  => 'محصولات %s',
 		'Browse %s with original products, clear prices, and stock you can check before you buy.' => 'مجموعه‌ای از محصولات %s با ضمانت اصالت، قیمت روشن و موجودی قابل بررسی پیش از خرید.',
-		'Buying guide for %s'          => 'راهنمای خرید %s',
+		'Category products %s'         => 'محصولات دسته %s',
 		'Show full description'        => 'نمایش کامل توضیحات',
 		'Show less description'        => 'نمایش کمتر توضیحات',
 	),

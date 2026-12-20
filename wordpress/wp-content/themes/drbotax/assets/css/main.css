@@ -976,7 +976,7 @@ body.admin-bar .site-header {
   }
 }
 .wrap {
-  width: min(100% - var(--space-l) * 2, var(--content-width));
+  width: min(100% - var(--space-s) * 2, var(--content-width));
   margin-inline: auto;
 }
 
@@ -1012,6 +1012,9 @@ body.admin-bar .site-header {
   }
 }
 @media (min-width: 64rem) {
+  .wrap {
+    width: min(100% - var(--space-l) * 2, var(--content-width));
+  }
   .product-grid {
     grid-template-columns: repeat(var(--product-columns), minmax(0, 1fr));
   }
@@ -2875,7 +2878,7 @@ body.admin-bar .bottom-nav__sheet {
 }
 
 .drbotax-account-login .woocommerce-notices-wrapper:not(:empty) {
-  width: min(100% - var(--space-l) * 2, var(--content-width));
+  width: min(100% - var(--space-s) * 2, var(--content-width));
   margin-inline: auto;
   margin-block: var(--space-m) 0;
 }
@@ -3092,6 +3095,9 @@ body.admin-bar .bottom-nav__sheet {
   }
 }
 @media (min-width: 64rem) {
+  .drbotax-account-login .woocommerce-notices-wrapper:not(:empty) {
+    width: min(100% - var(--space-l) * 2, var(--content-width));
+  }
   .drbotax-account-login {
     background-position: left center;
     background-attachment: fixed;

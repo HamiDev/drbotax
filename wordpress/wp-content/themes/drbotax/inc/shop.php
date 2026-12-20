@@ -855,7 +855,7 @@ function drbotax_shop_category_guide() {
 	return array(
 		'title' => sprintf(
 			/* translators: %s: product category name. */
-			__( 'Buying guide for %s', 'drbotax' ),
+			__( 'Category products %s', 'drbotax' ),
 			$term->name
 		),
 		'html'  => $html,

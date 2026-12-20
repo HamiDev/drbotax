@@ -44,7 +44,7 @@
 }
 
 .drbotax-account-login .woocommerce-notices-wrapper:not(:empty) {
-  width: min(calc(100% - var(--space-l) * 2), var(--content-width));
+  width: min(calc(100% - var(--space-s) * 2), var(--content-width));
   margin-inline: auto;
   margin-block: var(--space-m) 0;
 }
@@ -266,6 +266,10 @@
 }
 
 @include bp.wide {
+  .drbotax-account-login .woocommerce-notices-wrapper:not(:empty) {
+    width: min(calc(100% - var(--space-l) * 2), var(--content-width));
+  }
+
   .drbotax-account-login {
     background-position: left center;
     background-attachment: fixed;
