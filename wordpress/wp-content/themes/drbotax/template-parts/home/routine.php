@@ -12,6 +12,7 @@ $drbotax_text  = trim( (string) drbotax_mod( 'routine_text' ) );
 $drbotax_label = trim( (string) drbotax_mod( 'routine_link_label' ) );
 $drbotax_url   = drbotax_mod_url_or_shop( 'routine_url' );
 $drbotax_arrow = is_rtl() ? 'icon-ArrowLeft' : 'icon-ArrowRight';
+$drbotax_mark  = get_template_directory_uri() . '/assets/images/routine-package.webp';
 
 if ( '' === $drbotax_title && '' === $drbotax_text ) {
 	return;
@@ -32,5 +33,12 @@ if ( '' === $drbotax_title && '' === $drbotax_text ) {
 			</a>
 		<?php endif; ?>
 	</div>
-	<span class="routine-card__mark icon-Sparkle" aria-hidden="true"></span>
+	<img
+		class="routine-card__mark"
+		src="<?php echo esc_url( $drbotax_mark ); ?>"
+		alt=""
+		width="1024"
+		height="1024"
+		decoding="async"
+	>
 </section>

@@ -1736,16 +1736,11 @@ body.admin-bar .site-header {
 }
 
 .routine-card__mark {
-  display: inline-flex;
+  display: block;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-xl);
-  height: var(--space-xl);
-  border-radius: var(--radius-soft);
-  background: var(--color-primary-50);
-  color: var(--color-accent);
-  font-size: var(--space-m);
+  width: var(--space-2xl);
+  height: auto;
+  object-fit: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {

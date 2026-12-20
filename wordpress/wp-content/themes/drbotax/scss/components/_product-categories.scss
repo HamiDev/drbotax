@@ -57,8 +57,9 @@
     height: 100%;
     top: 3px;
     right: 3px;
-    opacity: 0.2;
+    opacity: 0.5;
     transform: rotate(-4deg);
+    filter: blur(1px);
   }
 
   &:after {
