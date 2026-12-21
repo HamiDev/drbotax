@@ -27,10 +27,11 @@ if ( ! empty( $drbotax_brand['logo_id'] ) ) {
 		'medium',
 		false,
 		array(
-			'class'    => 'brand-strip__logo',
-			'alt'      => $drbotax_brand['name'],
-			'loading'  => 'lazy',
-			'decoding' => 'async',
+			'class'     => 'brand-strip__logo',
+			'alt'       => '',
+			'loading'   => 'lazy',
+			'decoding'  => 'async',
+			'draggable' => 'false',
 		)
 	);
 }

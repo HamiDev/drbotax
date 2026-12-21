@@ -13,13 +13,33 @@ if ( empty( $drbotax_brands ) ) {
 	return;
 }
 
-$drbotax_marquee = count( $drbotax_brands ) > 1;
+$drbotax_marquee   = count( $drbotax_brands ) > 1;
+$drbotax_highlight = sprintf(
+	'<span class="brand-strip__highlight">%s</span>',
+	esc_html__( 'Brand highlight', 'drbotax' )
+);
+$drbotax_title     = wp_kses(
+	sprintf(
+		/* translators: %s: highlighted word in the brands heading, for example "Brands". */
+		__( '%s cosmetics and hygiene', 'drbotax' ),
+		$drbotax_highlight
+	),
+	array(
+		'span' => array(
+			'class' => true,
+		),
+	)
+);
 ?>
 <section
 	class="brand-strip<?php echo $drbotax_marquee ? ' brand-strip--marquee' : ''; ?>"
 	aria-labelledby="drbotax-brand-strip-title"
 >
-	<h2 class="screen-reader-text" id="drbotax-brand-strip-title"><?php esc_html_e( 'Brands', 'drbotax' ); ?></h2>
+	<div class="wrap">
+		<header class="brand-strip__header">
+			<h2 class="brand-strip__title" id="drbotax-brand-strip-title"><?php echo $drbotax_title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses(). ?></h2>
+		</header>
+	</div>
 
 	<div class="brand-strip__viewport">
 		<div class="brand-strip__track">
@@ -30,7 +50,7 @@ $drbotax_marquee = count( $drbotax_brands ) > 1;
 				?>
 				<ul
 					class="brand-strip__group"
-					<?php echo $drbotax_duplicate ? ' aria-hidden="true" inert' : ''; ?>
+					<?php echo $drbotax_duplicate ? ' aria-hidden="true"' : ''; ?>
 				>
 					<?php foreach ( $drbotax_brands as $drbotax_brand ) : ?>
 						<?php

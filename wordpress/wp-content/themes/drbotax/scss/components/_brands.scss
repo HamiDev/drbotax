@@ -4,7 +4,23 @@
 .brand-strip {
   --brand-strip-width: calc(var(--space-2xl) + var(--space-l));
   --brand-strip-cycle: calc(var(--duration-slow) * 90);
-  padding-block: var(--space-l) var(--space-2xl);
+  padding-block: 0;
+}
+
+.brand-strip__header {
+  margin-block-end: var(--space-m);
+}
+
+.brand-strip__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-card);
+  font-weight: 800;
+  line-height: var(--line-height-heading);
+}
+
+.brand-strip__highlight {
+  @include mixins.highlight-word;
 }
 
 .brand-strip__viewport {
@@ -64,6 +80,7 @@
   height: auto;
   max-height: var(--space-xl);
   object-fit: contain;
+  pointer-events: none;
 }
 
 .brand-strip__name {
@@ -99,6 +116,10 @@
 @include bp.narrow {
   .brand-strip {
     --brand-strip-width: calc(var(--space-2xl) + var(--space-xl));
+  }
+
+  .brand-strip__title {
+    font-size: var(--font-size-brand);
   }
 }
 
