@@ -37,6 +37,9 @@ $drbotax_count = count( $drbotax_crumbs );
 						<?php echo esc_html( $drbotax_name ); ?>
 					</span>
 				<?php endif; ?>
+				<?php if ( ! $drbotax_last ) : ?>
+					<span class="product-breadcrumbs__separator icon-CaretDown-1" aria-hidden="true"></span>
+				<?php endif; ?>
 			</li>
 		<?php endforeach; ?>
 	</ol>

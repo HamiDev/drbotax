@@ -25,6 +25,8 @@ $drbotax_offer     = function_exists( 'drbotax_product_sale_offer' ) ? drbotax_p
 $drbotax_image_id  = $drbotax_product->get_image_id();
 $drbotax_image     = '';
 
+$drbotax_price_tags = wp_kses_allowed_html( 'post' ) + array( 'bdi' => array( 'dir' => true ) );
+
 if ( $drbotax_simple ) {
 	$drbotax_action_url   = $drbotax_product->add_to_cart_url();
 	$drbotax_action_label = sprintf(
@@ -94,7 +96,7 @@ if ( ! is_string( $drbotax_image ) || '' === $drbotax_image ) {
 	<?php if ( ! empty( $drbotax_offer['regular'] ) && ! empty( $drbotax_offer['percent'] ) ) : ?>
 		<p class="offer-card__was">
 			<span class="screen-reader-text"><?php esc_html_e( 'Original price', 'drbotax' ); ?></span>
-			<?php echo wp_kses_post( wc_price( $drbotax_offer['regular'] ) ); ?>
+			<?php echo wp_kses( wc_price( $drbotax_offer['regular'] ), $drbotax_price_tags ); ?>
 		</p>
 	<?php endif; ?>
 
@@ -102,7 +104,7 @@ if ( ! is_string( $drbotax_image ) || '' === $drbotax_image ) {
 		<?php if ( (float) $drbotax_offer['current'] > 0 ) : ?>
 			<p class="offer-card__now">
 				<span class="screen-reader-text"><?php esc_html_e( 'Sale price', 'drbotax' ); ?></span>
-				<?php echo wp_kses_post( wc_price( $drbotax_offer['current'] ) ); ?>
+				<?php echo wp_kses( wc_price( $drbotax_offer['current'] ), $drbotax_price_tags ); ?>
 			</p>
 		<?php endif; ?>
 		<a

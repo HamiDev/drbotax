@@ -291,6 +291,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer);
+  overflow: clip;
   pointer-events: none;
 }
 
@@ -307,15 +308,13 @@
 
 .shop-filters-drawer__panel {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  width: min(100%, 22rem);
+  overflow: hidden;
   background: color-mix(in srgb, var(--color-line) 28%, var(--color-paper));
   box-shadow: var(--shadow-lift);
-  transform: translateX(100%);
+  transform: translateY(100%);
 }
 
 .shop-filters-drawer.is-open .shop-filters-drawer__overlay {
@@ -323,15 +322,17 @@
 }
 
 .shop-filters-drawer.is-open .shop-filters-drawer__panel {
-  transform: translateX(0);
+  transform: translateY(0);
 }
 
 .shop-filters-drawer__header {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
   padding: var(--space-m);
+  padding-block-start: calc(var(--space-m) + max(env(safe-area-inset-top, 0px), var(--wp-admin--admin-bar--height, 0px)));
   background: var(--color-surface);
   border-block-end: var(--line-width) solid var(--color-line);
 }
@@ -350,8 +351,10 @@
 
 .shop-filters-drawer__body {
   flex: 1;
-  overflow: auto;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: var(--space-m);
+  padding-block-end: calc(var(--space-m) + env(safe-area-inset-bottom, 0px));
   -webkit-overflow-scrolling: touch;
 }
 

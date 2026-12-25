@@ -100,12 +100,6 @@
   white-space: nowrap;
 }
 
-.fresh-card__price .woocommerce-Price-currencySymbol {
-  color: var(--color-muted);
-  font-size: calc(var(--font-size-small) * 0.85);
-  font-weight: 400;
-}
-
 .fresh-card__cart,
 .fresh-card__cart:visited {
   display: inline-flex;

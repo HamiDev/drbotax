@@ -85,7 +85,10 @@ if ( ! is_string( $drbotax_image ) || '' === $drbotax_image ) {
 		<div class="product-card__meta">
 			<div class="product-card__meta-text">
 				<?php if ( $drbotax_price ) : ?>
-					<p class="product-card__price"><?php echo wp_kses_post( $drbotax_price ); ?></p>
+					<?php
+					$drbotax_price_tags = wp_kses_allowed_html( 'post' ) + array( 'bdi' => array( 'dir' => true ) );
+					?>
+					<p class="product-card__price"><?php echo wp_kses( $drbotax_price, $drbotax_price_tags ); ?></p>
 				<?php endif; ?>
 				<div
 					class="product-card__rating"

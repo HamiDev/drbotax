@@ -1212,6 +1212,13 @@ a.site-footer__consult-phone {
   line-height: 1.35;
 }
 
+.woocommerce-Price-currencySymbol {
+  color: var(--color-muted);
+  font-size: calc(var(--font-size-small) * 0.85);
+  font-weight: 400;
+  padding: 0 3px;
+}
+
 .product-card__price del {
   margin-inline-end: var(--space-2xs);
   color: var(--color-muted);
@@ -2334,12 +2341,6 @@ a.site-footer__consult-phone {
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   white-space: nowrap;
-}
-
-.fresh-card__price .woocommerce-Price-currencySymbol {
-  color: var(--color-muted);
-  font-size: calc(var(--font-size-small) * 0.85);
-  font-weight: 400;
 }
 
 .fresh-card__cart,
@@ -5178,6 +5179,7 @@ body:is(.drbotax-shop, .drbotax-product) .site-header {
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer);
+  overflow: clip;
   pointer-events: none;
 }
 
@@ -5194,15 +5196,13 @@ body:is(.drbotax-shop, .drbotax-product) .site-header {
 
 .shop-filters-drawer__panel {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  width: min(100%, 22rem);
+  overflow: hidden;
   background: color-mix(in srgb, var(--color-line) 28%, var(--color-paper));
   box-shadow: var(--shadow-lift);
-  transform: translateX(100%);
+  transform: translateY(100%);
 }
 
 .shop-filters-drawer.is-open .shop-filters-drawer__overlay {
@@ -5210,15 +5210,17 @@ body:is(.drbotax-shop, .drbotax-product) .site-header {
 }
 
 .shop-filters-drawer.is-open .shop-filters-drawer__panel {
-  transform: translateX(0);
+  transform: translateY(0);
 }
 
 .shop-filters-drawer__header {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
   padding: var(--space-m);
+  padding-block-start: calc(var(--space-m) + max(env(safe-area-inset-top, 0px), var(--wp-admin--admin-bar--height, 0px)));
   background: var(--color-surface);
   border-block-end: var(--line-width) solid var(--color-line);
 }
@@ -5237,8 +5239,10 @@ body:is(.drbotax-shop, .drbotax-product) .site-header {
 
 .shop-filters-drawer__body {
   flex: 1;
-  overflow: auto;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: var(--space-m);
+  padding-block-end: calc(var(--space-m) + env(safe-area-inset-bottom, 0px));
   -webkit-overflow-scrolling: touch;
 }
 
@@ -5484,9 +5488,13 @@ body.is-shop-filters-open {
   min-width: 0;
 }
 
-.product-breadcrumbs__item:not(:last-child)::after {
-  content: "/";
+.product-breadcrumbs__separator {
+  flex-shrink: 0;
   color: color-mix(in srgb, var(--color-muted) 70%, var(--color-line));
+}
+
+.product-breadcrumbs__separator:dir(ltr) {
+  transform: scaleX(-1);
 }
 
 .product-breadcrumbs__link {
@@ -6154,7 +6162,7 @@ body.is-shop-filters-open {
 }
 
 .shop > .product-breadcrumbs {
-  margin-block-end: var(--space-m);
+  margin-block-end: var(--space-s);
 }
 
 .shop-intro {
@@ -6174,8 +6182,8 @@ body.is-shop-filters-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: calc(var(--space-l) + var(--space-2xs));
-  padding: var(--space-xs) var(--space-s);
+  min-block-size: calc(var(--space-m) + var(--space-2xs));
+  padding: var(--space-2xs) var(--space-s);
   border: var(--line-width) solid var(--color-line);
   border-radius: var(--radius-soft);
   background: var(--color-surface);
@@ -6199,7 +6207,7 @@ body.is-shop-filters-open {
 }
 
 .shop__notices:not(:empty) {
-  margin-block-end: var(--space-m);
+  margin-block-end: var(--space-s);
 }
 
 .shop-layout {
@@ -6221,7 +6229,7 @@ body.is-shop-filters-open {
 .shop-toolbar {
   display: grid;
   direction: ltr;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 50%) auto;
   grid-template-areas: "ordering filters";
   align-items: center;
   gap: var(--space-xs) var(--space-s);
@@ -6230,6 +6238,14 @@ body.is-shop-filters-open {
   border-radius: var(--radius-soft);
   background: var(--color-surface);
   box-shadow: var(--shadow-soft);
+}
+@media (max-width: 40rem) {
+  .shop-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--space-xs);
+    margin: 0 calc(var(--space-s) * -1) var(--space-m);
+    border-radius: 0;
+  }
 }
 
 html[dir=rtl] .shop-toolbar > * {
@@ -6274,6 +6290,7 @@ html[dir=rtl] .shop-toolbar > * {
 .shop-toolbar .woocommerce-ordering {
   position: relative;
   margin: 0;
+  max-width: 100%;
 }
 
 .shop-toolbar .woocommerce-ordering::after {

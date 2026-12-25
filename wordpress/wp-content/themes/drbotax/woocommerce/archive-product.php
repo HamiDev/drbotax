@@ -32,12 +32,12 @@ get_header( 'shop' );
 
 		<div class="shop-layout">
 			<div class="shop-layout__products">
+				<?php get_template_part( 'template-parts/store/shop-intro' ); ?>
+
 				<?php $drbotax_show_product_loop = woocommerce_product_loop(); ?>
 				<?php if ( $drbotax_show_product_loop ) : ?>
 					<?php get_template_part( 'template-parts/store/shop-toolbar' ); ?>
 				<?php endif; ?>
-
-				<?php get_template_part( 'template-parts/store/shop-intro' ); ?>
 
 				<?php if ( $drbotax_show_product_loop ) : ?>
 					<?php

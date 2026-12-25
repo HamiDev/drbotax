@@ -99,6 +99,13 @@
   line-height: 1.35;
 }
 
+.woocommerce-Price-currencySymbol {
+  color: var(--color-muted);
+  font-size: calc(var(--font-size-small) * 0.85);
+  font-weight: 400;
+  padding: 0 3px;
+}
+
 .product-card__price del {
   margin-inline-end: var(--space-2xs);
   color: var(--color-muted);

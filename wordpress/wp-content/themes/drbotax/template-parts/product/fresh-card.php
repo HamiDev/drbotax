@@ -93,7 +93,10 @@ if ( ! is_string( $drbotax_image ) || '' === $drbotax_image ) {
 
 	<div class="fresh-card__buy">
 		<?php if ( $drbotax_amount > 0 ) : ?>
-			<p class="fresh-card__price"><?php echo wp_kses_post( wc_price( $drbotax_amount ) ); ?></p>
+			<?php
+			$drbotax_price_tags = wp_kses_allowed_html( 'post' ) + array( 'bdi' => array( 'dir' => true ) );
+			?>
+			<p class="fresh-card__price"><?php echo wp_kses( wc_price( $drbotax_amount ), $drbotax_price_tags ); ?></p>
 		<?php endif; ?>
 		<a
 			class="fresh-card__cart"

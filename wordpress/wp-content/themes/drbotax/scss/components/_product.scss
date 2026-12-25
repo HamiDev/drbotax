@@ -32,9 +32,13 @@
   min-width: 0;
 }
 
-.product-breadcrumbs__item:not(:last-child)::after {
-  content: "/";
+.product-breadcrumbs__separator {
+  flex-shrink: 0;
   color: color-mix(in srgb, var(--color-muted) 70%, var(--color-line));
+}
+
+.product-breadcrumbs__separator:dir(ltr) {
+  transform: scaleX(-1);
 }
 
 .product-breadcrumbs__link {

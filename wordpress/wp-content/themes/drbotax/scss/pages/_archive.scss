@@ -6,7 +6,7 @@
 }
 
 .shop > .product-breadcrumbs {
-  margin-block-end: var(--space-m);
+  margin-block-end: var(--space-s);
 }
 
 .shop-intro {
@@ -26,8 +26,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: calc(var(--space-l) + var(--space-2xs));
-  padding: var(--space-xs) var(--space-s);
+  min-block-size: calc(var(--space-m) + var(--space-2xs));
+  padding: var(--space-2xs) var(--space-s);
   border: var(--line-width) solid var(--color-line);
   border-radius: var(--radius-soft);
   background: var(--color-surface);
@@ -51,7 +51,7 @@
 }
 
 .shop__notices:not(:empty) {
-  margin-block-end: var(--space-m);
+  margin-block-end: var(--space-s);
 }
 
 .shop-layout {
@@ -74,7 +74,7 @@
 .shop-toolbar {
   display: grid;
   direction: ltr;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 50%) auto;
   grid-template-areas: "ordering filters";
   align-items: center;
   gap: var(--space-xs) var(--space-s);
@@ -83,6 +83,13 @@
   border-radius: var(--radius-soft);
   background: var(--color-surface);
   box-shadow: var(--shadow-soft);
+
+  @include bp.narrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--space-xs);
+    margin: 0 calc(var(--space-s) * -1) var(--space-m);
+    border-radius: 0;
+  }
 }
 
 html[dir="rtl"] .shop-toolbar > * {
@@ -127,6 +134,7 @@ html[dir="rtl"] .shop-toolbar > * {
 .shop-toolbar .woocommerce-ordering {
   position: relative;
   margin: 0;
+  max-width: 100%;
 }
 
 .shop-toolbar .woocommerce-ordering::after {
