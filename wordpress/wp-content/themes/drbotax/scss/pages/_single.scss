@@ -1,4 +1,7 @@
-.site-main--product {
+@use "../abstracts/breakpoints" as bp;
+
+.site-main--product,
+.site-main--post {
   padding-block: 0;
 }
 
@@ -10,4 +13,144 @@
 
 .product-page .woocommerce-notices-wrapper:empty {
   display: none;
+}
+
+.site-main--post .wrap,
+.post-hero__media.wrap {
+  width: min(calc(100% - var(--space-s) * 2), var(--post-width));
+}
+
+@include bp.wide {
+  .site-main--post .wrap,
+  .post-hero__media.wrap {
+    width: min(calc(100% - var(--space-l) * 2), var(--post-width));
+  }
+}
+
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+  padding-block-start: var(--space-xl);
+}
+
+.post-hero:not(:has(.post-hero__media)) + .post-layout {
+  padding-block-start: var(--space-xl);
+}
+
+.post-comments-wrap {
+  margin-block-start: var(--space-xl);
+}
+
+.post-article__content {
+  color: var(--color-ink);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+}
+
+.post-article__content > * + * {
+  margin-block-start: var(--space-s);
+}
+
+.post-article__content h2,
+.post-article__content h3 {
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.post-article__content h2 {
+  margin-block-start: var(--space-l);
+  font-size: var(--font-size-card);
+}
+
+.post-article__content h3 {
+  margin-block-start: var(--space-m);
+  font-size: calc(var(--font-size-base) * 1.1);
+}
+
+.post-article__content a {
+  color: var(--color-accent);
+}
+
+.post-article__content ul,
+.post-article__content ol {
+  padding-inline-start: var(--space-m);
+}
+
+.post-article__content ul {
+  list-style: disc;
+}
+
+.post-article__content ol {
+  list-style: decimal;
+}
+
+.post-article__content li + li {
+  margin-block-start: var(--space-xs);
+}
+
+.post-article__content blockquote {
+  margin: 0;
+  padding: var(--space-m);
+  border-inline-start: var(--space-2xs) solid var(--color-accent);
+  border-radius: var(--radius-soft);
+  background: var(--color-blush);
+}
+
+.post-article__content hr,
+.post-article__content .wp-block-separator {
+  margin-block: var(--space-l);
+  border: 0;
+  border-block-start: var(--line-width) solid var(--color-line);
+}
+
+.post-article__content img {
+  border-radius: var(--radius-soft);
+}
+
+.post-article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-l);
+}
+
+.post-article__tags-label {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.post-article__tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-article__tag-list a {
+  display: inline-flex;
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+  border: var(--line-width) solid var(--color-line);
+}
+
+@include bp.wide {
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr) var(--post-sidebar-width);
+    gap: var(--space-xl);
+  }
+
+  .post-layout .post-sidebar {
+    grid-column: 2;
+  }
 }

@@ -45,6 +45,7 @@ function drbotax_enqueue_assets() {
 	drbotax_enqueue_shop_scripts();
 	drbotax_enqueue_product_scripts();
 	drbotax_enqueue_empty_cart_scripts();
+	drbotax_enqueue_post_scripts();
 
 	$header_script = get_template_directory() . '/assets/js/header.js';
 	$mega_script   = get_template_directory() . '/assets/js/mega-menu.js';
@@ -345,6 +346,35 @@ function drbotax_enqueue_login_background() {
 	wp_add_inline_style(
 		'drbotax-main',
 		'body.drbotax-account-login{--login-bg-image:url("' . esc_url( $url ) . '")}'
+	);
+}
+
+/**
+ * Share control on single journal articles.
+ */
+function drbotax_enqueue_post_scripts() {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+
+	$path = get_template_directory() . '/assets/js/post-share.js';
+
+	wp_enqueue_script(
+		'drbotax-post-share',
+		get_template_directory_uri() . '/assets/js/post-share.js',
+		array(),
+		file_exists( $path ) ? (string) filemtime( $path ) : '0.1.0',
+		true
+	);
+
+	wp_localize_script(
+		'drbotax-post-share',
+		'drbotaxPostShare',
+		array(
+			'share'  => __( 'Share article', 'drbotax' ),
+			'copied' => __( 'Link copied', 'drbotax' ),
+			'failed' => __( 'Could not share this article', 'drbotax' ),
+		)
 	);
 }
 

@@ -90,6 +90,10 @@ function drbotax_body_class( $classes ) {
 		$classes[] = 'drbotax-cart-empty';
 	}
 
+	if ( is_singular( 'post' ) ) {
+		$classes[] = 'drbotax-post';
+	}
+
 	return $classes;
 }
 

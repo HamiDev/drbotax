@@ -1,0 +1,66 @@
+@use "../abstracts/breakpoints" as bp;
+
+.post-hero__band {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-paper);
+}
+
+.post-hero__band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--color-blush) 62%, var(--color-paper));
+  background-image: url("../images/bg-pattern.webp");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: min(28rem, 92vw);
+  opacity: 0.5;
+}
+
+.post-hero__intro {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+  padding-block: var(--space-l) calc(var(--space-2xl) + var(--space-s));
+  text-align: center;
+}
+
+.post-hero__title {
+  max-width: 46rem;
+  color: var(--color-ink);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.post-hero .product-breadcrumbs__list {
+  justify-content: center;
+}
+
+.post-hero__media {
+  margin-block-start: calc(var(--space-2xl) * -1);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.post-hero__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-panel);
+  clip-path: inset(0 round var(--radius-panel));
+}
+
+@include bp.narrow {
+  .post-hero__intro {
+    padding-block: var(--space-xl) calc(var(--space-2xl) + var(--space-m));
+  }
+}
+

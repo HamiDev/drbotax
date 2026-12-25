@@ -15,6 +15,7 @@ require get_template_directory() . '/inc/inline-css.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/about.php';
+require get_template_directory() . '/inc/blog.php';
 require get_template_directory() . '/inc/cart.php';
 require get_template_directory() . '/inc/checkout.php';
 require get_template_directory() . '/inc/shop.php';

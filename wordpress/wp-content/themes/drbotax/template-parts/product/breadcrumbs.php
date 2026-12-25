@@ -13,7 +13,8 @@ if ( empty( $drbotax_crumbs ) ) {
 	return;
 }
 
-$drbotax_count = count( $drbotax_crumbs );
+$drbotax_count        = count( $drbotax_crumbs );
+$drbotax_mark_current = ! isset( $args['mark_last_current'] ) || (bool) $args['mark_last_current'];
 ?>
 <nav class="product-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'drbotax' ); ?>">
 	<ol class="product-breadcrumbs__list">
@@ -21,7 +22,7 @@ $drbotax_count = count( $drbotax_crumbs );
 			<?php
 			$drbotax_name = isset( $drbotax_crumb['name'] ) ? (string) $drbotax_crumb['name'] : '';
 			$drbotax_url  = isset( $drbotax_crumb['url'] ) ? (string) $drbotax_crumb['url'] : '';
-			$drbotax_last = ( $drbotax_index === $drbotax_count - 1 );
+			$drbotax_last = $drbotax_mark_current && ( $drbotax_index === $drbotax_count - 1 );
 
 			if ( '' === $drbotax_name ) {
 				continue;
@@ -37,7 +38,7 @@ $drbotax_count = count( $drbotax_crumbs );
 						<?php echo esc_html( $drbotax_name ); ?>
 					</span>
 				<?php endif; ?>
-				<?php if ( ! $drbotax_last ) : ?>
+				<?php if ( $drbotax_index < $drbotax_count - 1 ) : ?>
 					<span class="product-breadcrumbs__separator icon-CaretDown-1" aria-hidden="true"></span>
 				<?php endif; ?>
 			</li>

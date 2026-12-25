@@ -459,6 +459,26 @@ function drbotax_seo_breadcrumb_graph() {
 				'url'  => $product->get_permalink(),
 			);
 		}
+	} elseif ( is_singular( 'post' ) && function_exists( 'drbotax_post_breadcrumb_items' ) ) {
+		$items = array();
+
+		foreach ( drbotax_post_breadcrumb_items() as $crumb ) {
+			$name = isset( $crumb['name'] ) ? (string) $crumb['name'] : '';
+			$url  = isset( $crumb['url'] ) ? (string) $crumb['url'] : '';
+
+			if ( '' === $name ) {
+				continue;
+			}
+
+			if ( '' === $url ) {
+				$url = get_permalink();
+			}
+
+			$items[] = array(
+				'name' => $name,
+				'url'  => $url,
+			);
+		}
 	} else {
 		return null;
 	}
@@ -696,6 +716,55 @@ function drbotax_seo_product_graph() {
 }
 
 /**
+ * BlogPosting node for a single journal article.
+ *
+ * @return array<string, mixed>|null
+ */
+function drbotax_seo_article_graph() {
+	if ( ! is_singular( 'post' ) ) {
+		return null;
+	}
+
+	$post = get_queried_object();
+
+	if ( ! $post instanceof WP_Post ) {
+		return null;
+	}
+
+	$node = array(
+		'@type'            => 'BlogPosting',
+		'@id'              => drbotax_seo_canonical_url() . '#article',
+		'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
+		'datePublished'    => get_post_time( DATE_W3C, true, $post ),
+		'dateModified'     => get_post_modified_time( DATE_W3C, true, $post ),
+		'mainEntityOfPage' => drbotax_seo_canonical_url(),
+		'author'           => array(
+			'@type' => 'Person',
+			'name'  => get_the_author_meta( 'display_name', (int) $post->post_author ),
+		),
+		'publisher'        => array(
+			'@id' => home_url( '/' ) . '#organization',
+		),
+	);
+
+	$description = drbotax_seo_get_description();
+
+	if ( '' !== $description ) {
+		$node['description'] = $description;
+	}
+
+	if ( has_post_thumbnail( $post ) ) {
+		$image = get_the_post_thumbnail_url( $post, 'large' );
+
+		if ( is_string( $image ) && '' !== $image ) {
+			$node['image'] = $image;
+		}
+	}
+
+	return $node;
+}
+
+/**
  * Print one JSON-LD graph for the current view.
  */
 function drbotax_seo_json_ld() {
@@ -728,6 +797,11 @@ function drbotax_seo_json_ld() {
 	$product = drbotax_seo_product_graph();
 	if ( null !== $product ) {
 		$graph[] = $product;
+	}
+
+	$article = drbotax_seo_article_graph();
+	if ( null !== $article ) {
+		$graph[] = $article;
 	}
 
 	$payload = array(
