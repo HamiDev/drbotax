@@ -16,6 +16,15 @@ $drbotax_hide_title = ( function_exists( 'is_account_page' ) && is_account_page(
 		<header class="entry__header">
 			<?php if ( is_singular() ) : ?>
 				<?php the_title( '<h1 class="entry__title">', '</h1>' ); ?>
+				<?php if ( function_exists( 'is_cart' ) && is_cart() ) : ?>
+					<a class="purchase-return" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">
+						<?php esc_html_e( 'Continue shopping', 'woocommerce' ); ?>
+					</a>
+				<?php elseif ( function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url() ) : ?>
+					<a class="purchase-return" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+						<?php esc_html_e( 'Return to cart', 'woocommerce' ); ?>
+					</a>
+				<?php endif; ?>
 			<?php else : ?>
 				<?php
 				the_title(

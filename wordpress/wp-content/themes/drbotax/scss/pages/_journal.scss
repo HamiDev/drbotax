@@ -1,0 +1,49 @@
+@use "../abstracts/breakpoints" as bp;
+
+.journal__header {
+  text-align: center;
+  margin-block-end: var(--space-l);
+  color: var(--color-muted);
+
+  h1 {
+    color: var(--color-ink);
+    font-weight: 700;
+    margin-block-end: var(--space-xs);
+  }
+}
+
+.journal__topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-block-end: var(--space-l);
+
+  a {
+    padding: var(--space-xs) var(--space-m);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current] {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+}
+
+.journal__grid {
+  display: grid;
+  gap: var(--space-l) var(--space-m);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include bp.narrow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

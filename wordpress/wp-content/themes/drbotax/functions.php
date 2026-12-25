@@ -16,6 +16,7 @@ require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/about.php';
 require get_template_directory() . '/inc/cart.php';
+require get_template_directory() . '/inc/checkout.php';
 require get_template_directory() . '/inc/shop.php';
 require get_template_directory() . '/inc/product.php';
 require get_template_directory() . '/inc/offer.php';

@@ -1,0 +1,129 @@
+@use "../abstracts/breakpoints" as bp;
+@use "../abstracts/mixins" as mix;
+
+.post-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+  border-radius: var(--radius-soft);
+}
+
+.post-card__media {
+  overflow: hidden;
+  border-radius: inherit;
+  aspect-ratio: 16 / 10;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.post-card__body {
+  display: grid;
+  align-content: center;
+  gap: var(--space-xs);
+}
+
+.post-card__meta,
+.post-card__more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.post-card__meta span,
+.post-card__more {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.post-card__meta span {
+  padding-inline: var(--space-s);
+  background: var(--color-blush);
+  border-radius: var(--radius-pill);
+}
+
+.post-card__title {
+  font-size: var(--font-size-card);
+  line-height: 1.5;
+  font-weight: 700;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-soft);
+  }
+}
+
+.post-card__excerpt {
+  color: var(--color-muted);
+}
+
+.post-card__more {
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+  font-size: var(--font-size-base);
+}
+
+[dir="rtl"] .post-card__more span {
+  transform: scaleX(-1);
+}
+
+.post-card--lead {
+  grid-column: 1 / -1;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
+  gap: 0;
+
+  .post-card__body {
+    padding: var(--space-m);
+    gap: var(--space-s);
+  }
+
+  .post-card__title {
+    font-size: var(--font-size-title);
+  }
+
+  @include bp.wide {
+    grid-template-columns: minmax(0, 1fr);
+
+    &:has(.post-card__media) {
+      grid-template-columns: 55% minmax(0, 1fr);
+    }
+
+    .post-card__media {
+      aspect-ratio: 16 / 9;
+      align-self: center;
+    }
+
+    .post-card__body {
+      padding: var(--space-l);
+    }
+  }
+}
+
+.post-card:hover .post-card__title,
+.post-card:focus-within .post-card__title {
+  color: var(--color-accent);
+}
+
+@include mix.motion {
+  .post-card__media img {
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .post-card:hover img {
+    transform: scale(1.03);
+  }
+}

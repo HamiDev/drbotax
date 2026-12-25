@@ -1,0 +1,50 @@
+@use "../abstracts/breakpoints" as bp;
+
+.drbotax:is(.woocommerce-cart, .woocommerce-checkout):not(.drbotax-cart-empty, .woocommerce-order-received, .woocommerce-order-pay) {
+  .site-main {
+    padding-block: var(--space-m) var(--space-xl);
+  }
+
+  .entry__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-m);
+  }
+
+  .entry__title {
+    font-weight: 700;
+  }
+
+  .purchase-return {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(var(--space-l) + var(--space-xs));
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-underline-offset: var(--space-2xs);
+  }
+
+  .entry__content {
+    font-size: var(--font-size-small);
+  }
+
+  @include bp.wide {
+    .site-main {
+      padding-block-start: var(--space-l);
+    }
+  }
+}
+
+@mixin panel {
+  padding: var(--space-s);
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-soft);
+  background: var(--color-surface);
+
+  @include bp.narrow {
+    padding: var(--space-m);
+  }
+}
