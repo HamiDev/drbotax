@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 global $product;
 
 $price_html  = $product->get_price_html();
+$price_tags  = wp_kses_allowed_html( 'post' ) + array( 'bdi' => array( 'dir' => true ) );
 $is_simple   = $product->is_type( 'simple' );
 $is_variable = $product->is_type( 'variable' );
 $offer       = $is_simple && $product->is_on_sale() ? drbotax_product_sale_offer( $product ) : array();
@@ -23,7 +24,7 @@ if ( '' === $price_html && ! $is_variable ) {
 <div class="product-purchase__price">
 	<?php if ( '' !== $price_html ) : ?>
 		<p class="price">
-			<?php echo wp_kses_post( $price_html ); ?>
+			<?php echo wp_kses( $price_html, $price_tags ); ?>
 			<?php if ( $discount > 0 ) : ?>
 				<bdi class="product-buy-bar__discount">
 					<span class="screen-reader-text">
@@ -49,10 +50,11 @@ if ( '' === $price_html && ! $is_variable ) {
 			$amount = str_replace( range( 0, 9 ), $persian_digits, $amount );
 		}
 		$amount_html = sprintf(
-			get_woocommerce_price_format(),
+			$persian_digits ? '%1$s %2$s' : get_woocommerce_price_format(),
 			esc_html( get_woocommerce_currency_symbol() ),
-			'<span data-buy-bar-installment-amount>' . esc_html( $amount ) . '</span>'
+			'<span dir="ltr" data-buy-bar-installment-amount>' . esc_html( $amount ) . '</span>'
 		);
+		$amount_html = ( $persian_digits ? '<bdi dir="ltr">' : '<bdi>' ) . $amount_html . '</bdi>';
 		?>
 		<p class="product-buy-bar__installment"
 			data-buy-bar-installment
@@ -66,7 +68,7 @@ if ( '' === $price_html && ! $is_variable ) {
 		>
 			<?php
 			/* translators: %s: the price of one of four installments. */
-			echo wp_kses_post( sprintf( __( '4 installments of %s with Snapp Pay', 'drbotax' ), '<bdi>' . $amount_html . '</bdi>' ) );
+			echo wp_kses( sprintf( __( '4 installments of %s with Snapp Pay', 'drbotax' ), $amount_html ), $price_tags );
 			?>
 		</p>
 	<?php endif; ?>

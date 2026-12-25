@@ -67,22 +67,13 @@
 
 .drbotax.woocommerce div.product .product-buy-bar .product-cart-form__details {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: var(--space-xs);
+  padding: var(--space-xs) var(--buy-bar-inline) var(--space-s);
 
-  &:dir(rtl):has(> .product-quantity) {
-    grid-template-columns: auto minmax(0, 1fr);
-
-    > .product-purchase__price {
-      grid-column: 2;
-      padding-inline: 0 var(--buy-bar-inline);
-    }
-
-    > .product-quantity {
-      grid-column: 1;
-      margin-inline: var(--buy-bar-inline) 0;
-    }
+  &:dir(rtl) {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   > * {
@@ -90,29 +81,33 @@
   }
 
   > .product-purchase__price {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
-    padding-inline-end: 0;
+    padding: 0;
   }
 
   > .product-quantity {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
-    margin-inline-end: var(--buy-bar-inline);
+  }
+
+  &:dir(rtl) > .product-purchase__price {
+    grid-column: 1;
+  }
+
+  &:dir(rtl) > .product-quantity {
+    grid-column: 2;
   }
 
   &:not(:has(> .product-quantity)) > .product-purchase__price {
     grid-column: 1 / -1;
-    padding-inline-end: var(--buy-bar-inline);
   }
 }
 
 .drbotax.woocommerce div.product .product-buy-bar .product-quantity {
   float: none;
-  justify-self: end;
   direction: ltr;
-  margin-block: 0;
-  margin-inline-start: 0;
+  margin: 0;
   border-color: var(--buy-bar-stepper-line);
   border-radius: var(--space-xs);
   padding: 0;
@@ -142,7 +137,7 @@
   min-block-size: calc(var(--space-l) + var(--space-s));
   margin: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-pill);
   padding: var(--space-s) var(--buy-bar-inline);
   background: var(--color-accent);
   color: var(--color-surface);
@@ -181,7 +176,12 @@
     box-shadow: var(--shadow-soft);
   }
 
+  .drbotax.woocommerce div.product .product-buy-bar .product-cart-form__details {
+    padding: var(--space-s);
+  }
+
   .drbotax.woocommerce div.product .product-buy-bar .single_add_to_cart_button {
+    border-radius: 0;
     padding-block-end: calc(var(--space-s) + env(safe-area-inset-bottom, 0px));
   }
 
