@@ -992,7 +992,7 @@ a.site-footer__consult-phone {
 .product-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-l);
+  gap: var(--space-s);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1127,7 +1127,7 @@ a.site-footer__consult-phone {
   position: relative;
   display: block;
   flex-shrink: 0;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1/1;
   overflow: hidden;
   background: color-mix(in srgb, var(--color-line) 40%, var(--color-surface));
 }
@@ -2640,7 +2640,7 @@ a.site-footer__consult-phone {
 .home-categories__card {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 3/2;
   overflow: hidden;
   border: var(--focus-width) solid transparent;
   border-radius: var(--radius-soft);
@@ -2858,7 +2858,7 @@ a.site-footer__consult-phone {
 }
 
 .testimonials.is-ready .testimonials__card {
-  grid-area: 1 / 1;
+  grid-area: 1/1;
   width: var(--testimonials-card-width);
   opacity: 0;
   pointer-events: none;
@@ -5473,7 +5473,7 @@ body.is-shop-filters-open {
   width: 100%;
   height: auto;
   margin: 0 auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1/1;
   object-fit: contain;
   object-position: center;
 }
@@ -5541,7 +5541,7 @@ body.is-shop-filters-open {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1/1;
   border: 1.5px solid transparent;
   border-radius: calc(var(--radius-soft) / 1.75);
   background: color-mix(in srgb, var(--color-line) 35%, var(--color-surface));
@@ -6251,6 +6251,12 @@ body.is-shop-filters-open {
   align-items: start;
 }
 
+@media (width < 40rem) {
+  .shop-layout__products > .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+}
 .shop-layout__filters {
   display: none;
 }
