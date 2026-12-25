@@ -393,7 +393,44 @@ function drbotax_get_mega_menu_tree_from_location( $location ) {
  * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>
  */
 function drbotax_get_mega_menu_category_tree( $parent_item_id = 0 ) {
-	$fallback = drbotax_get_product_category_tree();
+	$tree    = drbotax_resolve_mega_menu_category_tree( $parent_item_id );
+	$default = (int) get_option( 'default_product_cat', 0 );
+
+	return $default ? drbotax_exclude_menu_category( $tree, $default ) : $tree;
+}
+
+/**
+ * Hide a category while keeping its children in menu order.
+ *
+ * @param array $nodes   Category tree.
+ * @param int   $term_id Category to hide.
+ * @return array
+ */
+function drbotax_exclude_menu_category( array $nodes, $term_id ) {
+	$visible = array();
+
+	foreach ( $nodes as $node ) {
+		$node['children'] = drbotax_exclude_menu_category( $node['children'], $term_id );
+
+		if ( $term_id === (int) $node['term']->term_id ) {
+			$visible = array_merge( $visible, $node['children'] );
+			continue;
+		}
+
+		$visible[] = $node;
+	}
+
+	return $visible;
+}
+
+/**
+ * Resolve the menu source before filtering categories for display.
+ *
+ * @param int $parent_item_id Mega trigger menu item ID.
+ * @return array
+ */
+function drbotax_resolve_mega_menu_category_tree( $parent_item_id ) {
+	$fallback           = drbotax_get_product_category_tree();
 	$from_mega_location = drbotax_get_mega_menu_tree_from_location( 'mega' );
 
 	if ( ! empty( $from_mega_location ) ) {

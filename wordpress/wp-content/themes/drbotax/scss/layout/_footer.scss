@@ -4,7 +4,7 @@
 .site-footer {
   position: relative;
   margin-block-start: var(--space-xl);
-  padding-block: calc(var(--space-xl) + var(--space-s)) var(--space-l);
+  padding-block: calc(var(--space-l) + var(--space-s)) var(--space-l);
   padding-block-end: calc(
     var(--space-l) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px)
   );
@@ -18,7 +18,7 @@
 
 .site-footer__inner {
   display: grid;
-  gap: var(--space-l);
+  gap: var(--space-m);
 }
 
 .site-footer a {
@@ -293,18 +293,14 @@ a.site-footer__consult-phone {
 
 @include bp.narrow {
   .site-footer {
-    padding-block: calc(var(--space-xl) + var(--space-m)) var(--space-xl);
+    padding-block: calc(var(--space-l) + var(--space-m)) var(--space-l);
     padding-block-end: calc(
-      var(--space-xl) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px)
+      var(--space-l) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px)
     );
   }
 
   .site-footer .wrap {
     width: min(calc(100% - var(--space-l) * 2), var(--header-width));
-  }
-
-  .site-footer__inner {
-    gap: var(--space-xl);
   }
 
   .site-footer__support {

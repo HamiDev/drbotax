@@ -684,7 +684,7 @@ body.admin-bar .site-header {
 .site-footer {
   position: relative;
   margin-block-start: var(--space-xl);
-  padding-block: calc(var(--space-xl) + var(--space-s)) var(--space-l);
+  padding-block: calc(var(--space-l) + var(--space-s)) var(--space-l);
   padding-block-end: calc(var(--space-l) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px));
   color: var(--color-footer-text);
   background: var(--color-footer);
@@ -696,7 +696,7 @@ body.admin-bar .site-header {
 
 .site-footer__inner {
   display: grid;
-  gap: var(--space-l);
+  gap: var(--space-m);
 }
 
 .site-footer a {
@@ -962,14 +962,11 @@ a.site-footer__consult-phone {
 }
 @media (min-width: 40rem) {
   .site-footer {
-    padding-block: calc(var(--space-xl) + var(--space-m)) var(--space-xl);
-    padding-block-end: calc(var(--space-xl) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px));
+    padding-block: calc(var(--space-l) + var(--space-m)) var(--space-l);
+    padding-block-end: calc(var(--space-l) + var(--bottom-nav-clearance, 0px) + env(safe-area-inset-bottom, 0px));
   }
   .site-footer .wrap {
     width: min(100% - var(--space-l) * 2, var(--header-width));
-  }
-  .site-footer__inner {
-    gap: var(--space-xl);
   }
   .site-footer__support {
     padding: var(--space-m);
@@ -3327,6 +3324,7 @@ a.site-footer__consult-phone {
   text-align: center;
   white-space: normal;
   cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
 }
 
 .mega-menu__parent {
@@ -3365,7 +3363,7 @@ a.site-footer__consult-phone {
 
 .mega-menu__panels {
   min-width: 0;
-  background: var(--color-paper);
+  background: var(--color-surface);
 }
 
 .mega-menu__panel {
@@ -3560,7 +3558,7 @@ a.site-footer__consult-phone {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-    margin-block-end: var(--space-s);
+    margin-block-end: var(--space-xs);
     color: var(--color-ink);
     font-weight: 700;
     text-decoration: none;
@@ -3574,7 +3572,7 @@ a.site-footer__consult-phone {
   }
   .mega-menu__links {
     display: grid;
-    gap: var(--space-xs);
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
