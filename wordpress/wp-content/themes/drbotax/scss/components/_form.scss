@@ -1,3 +1,5 @@
+@use "../abstracts/mixins" as mix;
+
 .site-main input[type="text"],
 .site-main input[type="email"],
 .site-main input[type="search"],
@@ -11,4 +13,19 @@
   border-radius: var(--button-radius);
   padding: var(--space-xs) var(--space-s);
   background: var(--color-paper);
+}
+
+.drbotax :is(
+  input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="range"]),
+  textarea,
+  select,
+  .select2-search__field
+):focus-visible,
+.drbotax .select2-container--focus .select2-selection,
+.drbotax .select2-container--open .select2-selection {
+  @include mix.control-focus;
+}
+
+#wpadminbar :is(input, textarea, select):focus-visible {
+  box-shadow: none;
 }

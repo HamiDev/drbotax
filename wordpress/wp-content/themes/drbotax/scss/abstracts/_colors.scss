@@ -70,6 +70,12 @@
   --shadow-soft: 0 16px 40px color-mix(in srgb, var(--color-ink) 8%, transparent);
   --shadow-lift: 0 12px 28px color-mix(in srgb, var(--color-ink) 10%, transparent);
   --shadow-raised: 0 24px 56px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --shadow-focus:
+    0 0 0 var(--focus-width) var(--color-surface),
+    0 0 0 calc(var(--focus-width) + var(--focus-offset)) color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --shadow-focus-inverse:
+    0 0 0 var(--focus-width) var(--color-ink),
+    0 0 0 calc(var(--focus-width) + var(--focus-offset)) color-mix(in srgb, var(--color-surface) 78%, transparent);
   --line-width: 1px;
   --focus-width: 2px;
   --focus-offset: 3px;

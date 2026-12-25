@@ -54,7 +54,7 @@
   text-decoration: none;
 }
 
-.fresh-card__image {
+.drbotax .fresh-card__image {
   display: block;
   width: auto;
   max-width: 100%;
@@ -100,8 +100,10 @@
   white-space: nowrap;
 }
 
-.fresh-card__cart,
-.fresh-card__cart:visited {
+.fresh-card a.fresh-card__cart,
+.fresh-card a.fresh-card__cart:visited,
+.drbotax .fresh-card a.fresh-card__cart,
+.drbotax .fresh-card a.fresh-card__cart:visited {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;

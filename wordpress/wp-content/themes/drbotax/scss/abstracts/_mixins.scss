@@ -10,6 +10,24 @@
   }
 }
 
+/// Soft theme halo for keyboard focus on controls. Replaces the outline.
+@mixin control-focus {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/// Focus halo for controls on dark or accent surfaces.
+@mixin control-focus-inverse {
+  outline: none;
+  box-shadow: var(--shadow-focus-inverse);
+}
+
+/// Inset halo when an outer ring would clip, such as a sticky buy bar.
+@mixin control-focus-inset {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--focus-width) var(--color-surface);
+}
+
 /// Accent chip around one word in a homepage section heading.
 @mixin highlight-word {
   display: inline-block;

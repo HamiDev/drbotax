@@ -1,3 +1,5 @@
+@use "../abstracts/mixins" as mix;
+
 .drbotax a.button,
 .drbotax button.button,
 .drbotax input.button,
@@ -85,4 +87,26 @@
   padding-inline: 0;
   background: transparent;
   color: var(--color-accent);
+}
+
+.drbotax :is(
+  button,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  a.button,
+  a.checkout-button,
+  .button,
+  .wp-element-button,
+  .wp-block-button__link,
+  .wc-block-components-button,
+  .woocommerce a.button,
+  .woocommerce button.button,
+  .woocommerce input.button
+):focus-visible {
+  @include mix.control-focus;
+}
+
+#wpadminbar button:focus-visible {
+  box-shadow: none;
 }

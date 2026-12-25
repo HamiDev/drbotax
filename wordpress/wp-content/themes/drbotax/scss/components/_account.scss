@@ -17,7 +17,7 @@
 }
 
 .drbotax-account .site-main {
-  padding-block: var(--space-m) var(--space-xl);
+  padding-block: var(--space-m) var(--space-l);
 }
 
 .drbotax-account .entry__header {
@@ -289,7 +289,7 @@
 
 @include bp.narrow {
   .drbotax-account .site-main {
-    padding-block: var(--space-l) var(--space-xl);
+    padding-block: var(--space-l) var(--space-l);
   }
 
   .account-panel {

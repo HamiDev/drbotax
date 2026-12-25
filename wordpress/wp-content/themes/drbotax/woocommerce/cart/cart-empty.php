@@ -15,3 +15,10 @@ defined( 'ABSPATH' ) || exit;
 do_action( 'woocommerce_cart_is_empty' );
 
 get_template_part( 'template-parts/cart/empty' );
+get_template_part(
+	'template-parts/home/fresh',
+	null,
+	array(
+		'wrap' => false,
+	)
+);

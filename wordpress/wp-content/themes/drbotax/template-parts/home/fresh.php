@@ -1,8 +1,12 @@
 <?php
 /**
- * Homepage slideshow of the newest products.
+ * Slideshow of the newest products.
  *
  * @package Drbotax
+ *
+ * @var array $args {
+ *     @type bool $wrap Whether to wrap the shelf in the page content width. Default true.
+ * }
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,6 +20,9 @@ $drbotax_products = function_exists( 'drbotax_get_fresh_products' ) ? drbotax_ge
 if ( empty( $drbotax_products ) ) {
 	return;
 }
+
+$drbotax_args = isset( $args ) && is_array( $args ) ? $args : array();
+$drbotax_wrap = ! array_key_exists( 'wrap', $drbotax_args ) || ! empty( $drbotax_args['wrap'] );
 
 $drbotax_slider    = count( $drbotax_products ) > 1;
 $drbotax_prev      = is_rtl() ? 'icon-ArrowRight' : 'icon-ArrowLeft';
@@ -38,7 +45,9 @@ $drbotax_title     = wp_kses(
 );
 ?>
 <section class="fresh-shelf" aria-labelledby="drbotax-fresh-shelf-title"<?php echo $drbotax_slider ? ' data-fresh-shelf' : ''; ?>>
-	<div class="wrap">
+	<?php if ( $drbotax_wrap ) : ?>
+		<div class="wrap">
+	<?php endif; ?>
 		<header class="fresh-shelf__header">
 			<h2 class="fresh-shelf__title" id="drbotax-fresh-shelf-title"><?php echo $drbotax_title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses(). ?></h2>
 
@@ -82,5 +91,7 @@ $drbotax_title     = wp_kses(
 				</li>
 			<?php endforeach; ?>
 		</ul>
-	</div>
+	<?php if ( $drbotax_wrap ) : ?>
+		</div>
+	<?php endif; ?>
 </section>

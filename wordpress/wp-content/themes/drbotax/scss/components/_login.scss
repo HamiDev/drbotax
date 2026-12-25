@@ -336,9 +336,9 @@
   .login-panel__register a:hover {
     color: var(--color-ink);
   }
+}
 
-  .drbotax .woocommerce .login-field .input-text:focus-visible {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 var(--focus-width) color-mix(in srgb, var(--color-accent) 25%, transparent);
-  }
+.drbotax .woocommerce .login-field .input-text:focus-visible {
+  border-color: var(--color-accent);
+  @include mix.control-focus;
 }

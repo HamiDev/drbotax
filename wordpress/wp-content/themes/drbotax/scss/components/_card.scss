@@ -99,7 +99,7 @@
   line-height: 1.35;
 }
 
-.woocommerce-Price-currencySymbol {
+.woocommerce-Price-currencySymbol, .wc-block-components-formatted-money-amount__currency-symbol {
   color: var(--color-muted);
   font-size: calc(var(--font-size-small) * 0.85);
   font-weight: 400;

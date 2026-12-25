@@ -188,7 +188,7 @@
 }
 
 .home-hero__dot:focus-visible {
-  outline-color: var(--color-surface);
+  @include mixins.control-focus-inverse;
 }
 
 .home-hero__aside {

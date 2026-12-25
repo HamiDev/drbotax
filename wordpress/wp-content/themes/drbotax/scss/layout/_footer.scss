@@ -29,6 +29,10 @@
   outline-color: var(--color-paper);
 }
 
+.site-footer :is(button, input, select, textarea, a.button, .button):focus-visible {
+  @include mixins.control-focus-inverse;
+}
+
 .site-footer__top {
   position: absolute;
   inset-block-start: calc(var(--space-m) * -1);

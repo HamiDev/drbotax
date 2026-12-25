@@ -2,7 +2,7 @@
 
 .drbotax:is(.woocommerce-cart, .woocommerce-checkout):not(.drbotax-cart-empty, .woocommerce-order-received, .woocommerce-order-pay) {
   .site-main {
-    padding-block: var(--space-m) var(--space-xl);
+    padding-block: var(--space-m) var(--space-l);
   }
 
   .entry__header {
@@ -29,6 +29,10 @@
 
   .entry__content {
     font-size: var(--font-size-small);
+  }
+
+  .wc-block-components-product-metadata__description {
+    display: none;
   }
 
   @include bp.wide {

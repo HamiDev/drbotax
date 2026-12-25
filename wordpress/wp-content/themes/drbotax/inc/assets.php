@@ -44,6 +44,7 @@ function drbotax_enqueue_assets() {
 	drbotax_enqueue_strip_banner_scripts();
 	drbotax_enqueue_shop_scripts();
 	drbotax_enqueue_product_scripts();
+	drbotax_enqueue_empty_cart_scripts();
 
 	$header_script = get_template_directory() . '/assets/js/header.js';
 	$mega_script   = get_template_directory() . '/assets/js/mega-menu.js';
@@ -83,26 +84,14 @@ function drbotax_enqueue_banner_scripts() {
 		true
 	);
 
-	$slides         = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
-	$sale_products  = function_exists( 'drbotax_get_sale_products' ) ? drbotax_get_sale_products() : array();
-	$fresh_products = function_exists( 'drbotax_get_fresh_products' ) ? drbotax_get_fresh_products() : array();
-	$banner_slider  = count( $slides ) > 1;
-	$offer_slider   = count( $sale_products ) > 1;
-	$fresh_slider   = count( $fresh_products ) > 1;
+	$slides        = function_exists( 'drbotax_get_banner_slides' ) ? drbotax_get_banner_slides() : array();
+	$sale_products = function_exists( 'drbotax_get_sale_products' ) ? drbotax_get_sale_products() : array();
+	$banner_slider = count( $slides ) > 1;
+	$offer_slider  = count( $sale_products ) > 1;
 
-	if ( ! $banner_slider && ! $offer_slider && ! $fresh_slider ) {
-		return;
+	if ( $banner_slider || $offer_slider ) {
+		drbotax_enqueue_keen_slider();
 	}
-
-	$keen_path = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
-
-	wp_enqueue_script(
-		'drbotax-keen-slider',
-		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
-		array(),
-		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '0.1.0',
-		true
-	);
 
 	if ( $banner_slider ) {
 		$banner_path = get_template_directory() . '/assets/js/banner.js';
@@ -128,17 +117,70 @@ function drbotax_enqueue_banner_scripts() {
 		);
 	}
 
-	if ( $fresh_slider ) {
-		$fresh_path = get_template_directory() . '/assets/js/fresh-shelf.js';
+	drbotax_enqueue_fresh_shelf_scripts();
+}
 
-		wp_enqueue_script(
-			'drbotax-fresh-shelf',
-			get_template_directory_uri() . '/assets/js/fresh-shelf.js',
-			array( 'drbotax-keen-slider' ),
-			file_exists( $fresh_path ) ? (string) filemtime( $fresh_path ) : '0.1.0',
-			true
-		);
+/**
+ * Keen Slider vendor, shared by homepage and empty-cart slideshows.
+ */
+function drbotax_enqueue_keen_slider() {
+	if ( wp_script_is( 'drbotax-keen-slider', 'enqueued' ) ) {
+		return;
 	}
+
+	$keen_path = get_template_directory() . '/assets/js/vendor/keen-slider.min.js';
+
+	wp_enqueue_script(
+		'drbotax-keen-slider',
+		get_template_directory_uri() . '/assets/js/vendor/keen-slider.min.js',
+		array(),
+		file_exists( $keen_path ) ? (string) filemtime( $keen_path ) : '0.1.0',
+		true
+	);
+}
+
+/**
+ * Newest-products slideshow. Loaded on the front page and the empty cart.
+ */
+function drbotax_enqueue_fresh_shelf_scripts() {
+	$fresh_products = function_exists( 'drbotax_get_fresh_products' ) ? drbotax_get_fresh_products() : array();
+
+	if ( count( $fresh_products ) < 2 ) {
+		return;
+	}
+
+	drbotax_enqueue_keen_slider();
+
+	$fresh_path = get_template_directory() . '/assets/js/fresh-shelf.js';
+
+	wp_enqueue_script(
+		'drbotax-fresh-shelf',
+		get_template_directory_uri() . '/assets/js/fresh-shelf.js',
+		array( 'drbotax-keen-slider' ),
+		file_exists( $fresh_path ) ? (string) filemtime( $fresh_path ) : '0.1.0',
+		true
+	);
+}
+
+/**
+ * Fresh-shelf slideshow on the cart page, including the empty state.
+ */
+function drbotax_enqueue_empty_cart_scripts() {
+	if ( ! function_exists( 'is_cart' ) || ! is_cart() ) {
+		return;
+	}
+
+	drbotax_enqueue_fresh_shelf_scripts();
+
+	$empty_path = get_template_directory() . '/assets/js/cart-empty.js';
+
+	wp_enqueue_script(
+		'drbotax-cart-empty',
+		get_template_directory_uri() . '/assets/js/cart-empty.js',
+		array(),
+		file_exists( $empty_path ) ? (string) filemtime( $empty_path ) : '0.1.0',
+		true
+	);
 }
 
 /**

@@ -270,6 +270,19 @@
   cursor: pointer;
 }
 
+.shop-filters__range-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.shop-filters__range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--shadow-focus), var(--shadow-soft);
+}
+
+.shop-filters__range-input:focus-visible::-moz-range-thumb {
+  box-shadow: var(--shadow-focus), var(--shadow-soft);
+}
+
 .shop-filters__range-label {
   margin: 0;
   color: var(--color-muted);

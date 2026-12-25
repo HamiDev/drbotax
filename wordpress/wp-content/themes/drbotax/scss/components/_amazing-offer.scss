@@ -134,7 +134,7 @@
 }
 
 .amazing-offer__shift:focus-visible {
-  outline-color: var(--color-surface);
+  @include mixins.control-focus-inverse;
 }
 
 .amazing-offer__track {
