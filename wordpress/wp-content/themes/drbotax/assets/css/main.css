@@ -813,7 +813,7 @@ a.site-footer__consult-phone {
 
 .site-footer__brand,
 .site-footer__seals {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   align-items: center;
   justify-items: center;
   text-align: center;
@@ -1149,7 +1149,7 @@ a.site-footer__consult-phone {
   position: relative;
   display: block;
   flex-shrink: 0;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: color-mix(in srgb, var(--color-line) 40%, var(--color-surface));
 }
@@ -2668,7 +2668,7 @@ a.site-footer__consult-phone {
 .home-categories__card {
   position: relative;
   display: block;
-  aspect-ratio: 3/2;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border: var(--focus-width) solid transparent;
   border-radius: var(--radius-soft);
@@ -2899,7 +2899,7 @@ a.site-footer__consult-phone {
 }
 
 .testimonials.is-ready .testimonials__card {
-  grid-area: 1/1;
+  grid-area: 1 / 1;
   width: var(--testimonials-card-width);
   opacity: 0;
   pointer-events: none;
@@ -3147,6 +3147,68 @@ a.site-footer__consult-phone {
   }
   .brand-strip--marquee .brand-strip__group[aria-hidden=true] {
     display: none;
+  }
+}
+.home-advantages {
+  padding-block: var(--space-l) var(--space-xs);
+}
+
+.home-advantages__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-advantages__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-width: 0;
+  padding: var(--space-s);
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-soft);
+  background: var(--color-surface);
+}
+
+.home-advantages__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-l) + var(--space-2xs));
+  height: calc(var(--space-l) + var(--space-2xs));
+  border-radius: var(--space-xs);
+  background: var(--color-primary-50);
+  color: var(--color-accent);
+  font-size: var(--font-size-card);
+  line-height: 1;
+}
+
+.home-advantages__copy {
+  min-width: 0;
+}
+
+.home-advantages__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+}
+
+.home-advantages__text {
+  margin: var(--space-2xs) 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+}
+
+@media (min-width: 64rem) {
+  .home-advantages__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .primary-nav {
@@ -5635,7 +5697,7 @@ body.is-shop-filters-open {
   width: 100%;
   height: auto;
   margin: 0 auto;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   object-position: center;
 }
@@ -5703,7 +5765,7 @@ body.is-shop-filters-open {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   border: 1.5px solid transparent;
   border-radius: calc(var(--radius-soft) / 1.75);
   background: color-mix(in srgb, var(--color-line) 35%, var(--color-surface));
@@ -6063,7 +6125,7 @@ body.is-shop-filters-open {
   grid-template-columns: minmax(0, 1fr) auto;
 }
 .drbotax.woocommerce div.product .product-buy-bar .product-cart-form__details > * {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 .drbotax.woocommerce div.product .product-buy-bar .product-cart-form__details > .product-purchase__price {
   grid-column: 2;
@@ -6081,7 +6143,7 @@ body.is-shop-filters-open {
   grid-column: 2;
 }
 .drbotax.woocommerce div.product .product-buy-bar .product-cart-form__details:not(:has(> .product-quantity)) > .product-purchase__price {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 
 .drbotax.woocommerce div.product .product-buy-bar .product-quantity {
@@ -6590,3 +6652,5 @@ html[dir=rtl] .shop-toolbar > * {
     scroll-behavior: auto !important;
   }
 }
+
+/*# sourceMappingURL=main.css.map */

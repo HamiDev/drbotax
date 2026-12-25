@@ -17,6 +17,7 @@ get_header();
 	<?php get_template_part( 'template-parts/home/fresh' ); ?>
 	<?php get_template_part( 'template-parts/home/testimonials' ); ?>
 	<?php get_template_part( 'template-parts/home/brands' ); ?>
+	<?php get_template_part( 'template-parts/home/advantages' ); ?>
 </main>
 <?php
 get_footer();

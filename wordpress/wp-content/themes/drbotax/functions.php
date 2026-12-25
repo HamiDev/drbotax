@@ -26,4 +26,5 @@ require get_template_directory() . '/inc/banner.php';
 require get_template_directory() . '/inc/strip-banners.php';
 require get_template_directory() . '/inc/testimonials.php';
 require get_template_directory() . '/inc/brands.php';
+require get_template_directory() . '/inc/advantages.php';
 require get_template_directory() . '/inc/customizer.php';

@@ -342,5 +342,12 @@ return array(
 		'Leave empty to hide this testimonial.' => 'برای پنهان کردن این نظر، خالی بگذارید.',
 		'Previous testimonial'         => 'نظر قبلی',
 		'Next testimonial'             => 'نظر بعدی',
+		'Why shop with us'             => 'چرا از ما خرید کنید',
+		'Authenticity guarantee'       => 'ضمانت اصالت کالا',
+		'Every product is guaranteed 100% original.' => 'تضمین ۱۰۰٪ اورجینال بودن تمام محصولات',
+		'Fast delivery across Iran'    => 'ارسال سریع به سراسر ایران',
+		'Priority post delivery across Iran.' => 'ارسال با پست پیشتاز به سراسر ایران',
+		'Packaging choice'             => 'انتخاب بسته‌بندی',
+		'Secure packaging with the option to send as a gift.' => 'بسته‌بندی ایمن و امکان ارسال هدیه',
 	),
 );
