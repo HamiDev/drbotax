@@ -8,12 +8,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$drbotax_show_catalog_meta = is_product_category() || ( is_shop() && ! is_search() );
+$drbotax_header_args       = $drbotax_show_catalog_meta ? array( 'product_count' => (int) wc_get_loop_prop( 'total', 0 ) ) : array();
+
 get_header( 'shop' );
 ?>
 <main id="main" class="site-main site-main--shop">
-	<?php get_template_part( 'template-parts/store/shop-header' ); ?>
+	<?php get_template_part( 'template-parts/store/shop-header', null, $drbotax_header_args ); ?>
 
 	<div class="wrap shop">
+		<?php if ( $drbotax_show_catalog_meta ) : ?>
+			<?php
+			$drbotax_category = is_product_category() ? get_queried_object() : null;
+			get_template_part( 'template-parts/product/breadcrumbs', null, array( 'items' => drbotax_catalog_breadcrumb_items( $drbotax_category ) ) );
+			?>
+		<?php endif; ?>
+
 		<?php if ( function_exists( 'woocommerce_output_all_notices' ) ) : ?>
 			<div class="shop__notices">
 				<?php woocommerce_output_all_notices(); ?>
@@ -22,9 +32,14 @@ get_header( 'shop' );
 
 		<div class="shop-layout">
 			<div class="shop-layout__products">
-				<?php if ( woocommerce_product_loop() ) : ?>
+				<?php $drbotax_show_product_loop = woocommerce_product_loop(); ?>
+				<?php if ( $drbotax_show_product_loop ) : ?>
 					<?php get_template_part( 'template-parts/store/shop-toolbar' ); ?>
+				<?php endif; ?>
 
+				<?php get_template_part( 'template-parts/store/shop-intro' ); ?>
+
+				<?php if ( $drbotax_show_product_loop ) : ?>
 					<?php
 					woocommerce_product_loop_start();
 
@@ -45,7 +60,7 @@ get_header( 'shop' );
 				<?php endif; ?>
 			</div>
 
-			<aside class="shop-layout__filters" aria-label="<?php esc_attr_e( 'Product filters', 'drbotax' ); ?>">
+			<aside id="drbotax-shop-filter-sidebar" class="shop-layout__filters" aria-label="<?php esc_attr_e( 'Product filters', 'drbotax' ); ?>" tabindex="-1">
 				<?php
 				get_template_part(
 					'template-parts/store/filters',

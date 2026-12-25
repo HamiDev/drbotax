@@ -7,7 +7,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_name        = drbotax_site_name();
 $drbotax_tagline     = trim( (string) drbotax_mod( 'header_tagline' ) );
 $drbotax_logged_in   = is_user_logged_in();
 $drbotax_account_url = '';
@@ -42,21 +41,7 @@ $drbotax_offers_url   = function_exists( 'drbotax_header_offers_url' ) ? drbotax
 	<div class="site-header__shell">
 		<div class="site-header__row">
 			<div class="site-header__brand">
-				<?php if ( has_custom_logo() ) : ?>
-					<?php the_custom_logo(); ?>
-				<?php else : ?>
-					<a class="site-header__logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-						<img
-							class="site-header__logo"
-							src="<?php echo esc_url( drbotax_default_logo_url() ); ?>"
-							alt="<?php echo esc_attr( $drbotax_name ); ?>"
-							width="1024"
-							height="460"
-							loading="eager"
-							decoding="async"
-						>
-					</a>
-				<?php endif; ?>
+				<?php get_template_part( 'template-parts/header/logo' ); ?>
 				<?php if ( '' !== $drbotax_tagline ) : ?>
 					<p class="site-header__tagline"><?php echo esc_html( $drbotax_tagline ); ?></p>
 				<?php endif; ?>

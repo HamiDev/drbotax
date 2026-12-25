@@ -587,19 +587,13 @@
 
   .product-summary {
     position: sticky;
-    top: var(--space-m);
+    inset-block-start: calc(var(--shop-sticky-top) + var(--shop-header-height) + var(--space-m));
     padding: var(--space-l);
   }
 
   .product-purchase__price {
     margin-inline: calc(var(--space-l) * -1);
     padding: var(--space-s) var(--space-l);
-  }
-}
-
-@include bp.wide {
-  .product-summary {
-    top: calc(var(--header-height) + var(--space-m));
   }
 }
 

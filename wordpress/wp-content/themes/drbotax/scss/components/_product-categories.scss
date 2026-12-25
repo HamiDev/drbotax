@@ -59,12 +59,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
-  gap: var(--space-m) var(--space-s);
+  gap: var(--space-s) var(--space-xs);
   width: 100%;
 }
 
 .home-categories__item {
-  flex: 1 1 100%;
+  flex: 0 0 calc((100% - var(--space-xs)) / 2);
   min-width: 0;
 }
 
@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-xs) var(--space-s) calc(var(--space-l) + var(--space-xs));
+  padding: var(--space-2xs) var(--space-xs) var(--space-l);
 }
 
 .home-categories__image {
@@ -108,16 +108,16 @@
 
 .home-categories__caption {
   position: absolute;
-  inset-inline: var(--space-xs);
-  bottom: var(--space-xs);
+  inset-inline: var(--space-2xs);
+  bottom: var(--space-2xs);
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   min-width: 0;
   padding-block: var(--space-2xs);
-  padding-inline: var(--space-s) var(--space-2xs);
+  padding-inline: var(--space-xs) var(--space-2xs);
   border-radius: calc(var(--radius-soft) - var(--space-2xs));
   background: color-mix(in srgb, var(--color-primary-100) 92%, var(--color-surface));
 }
@@ -138,8 +138,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: calc(var(--space-m) + var(--space-xs));
-  height: calc(var(--space-m) + var(--space-xs));
+  width: var(--space-m);
+  height: var(--space-m);
   border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-surface);
@@ -156,7 +156,23 @@
   }
 
   .home-categories__item {
-    flex-basis: calc((100% - (2 * var(--space-m))) / 3);
+    flex: 1 1 calc((100% - (2 * var(--space-m))) / 3);
+  }
+
+  .home-categories__media {
+    padding: var(--space-xs) var(--space-s) calc(var(--space-l) + var(--space-xs));
+  }
+
+  .home-categories__caption {
+    inset-inline: var(--space-xs);
+    bottom: var(--space-xs);
+    gap: var(--space-xs);
+    padding-inline-start: var(--space-s);
+  }
+
+  .home-categories__go {
+    width: calc(var(--space-m) + var(--space-xs));
+    height: calc(var(--space-m) + var(--space-xs));
   }
 }
 

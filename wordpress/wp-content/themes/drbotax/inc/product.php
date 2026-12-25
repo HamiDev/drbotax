@@ -67,59 +67,7 @@ function drbotax_product_breadcrumb_items() {
 		return array();
 	}
 
-	$items = array(
-		array(
-			'name' => __( 'Home', 'drbotax' ),
-			'url'  => home_url( '/' ),
-		),
-	);
-
-	$shop_id = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'shop' ) : 0;
-
-	if ( $shop_id > 0 ) {
-		$shop_url = get_permalink( $shop_id );
-
-		if ( is_string( $shop_url ) && '' !== $shop_url ) {
-			$items[] = array(
-				'name' => get_the_title( $shop_id ),
-				'url'  => $shop_url,
-			);
-		}
-	}
-
-	$primary = drbotax_product_primary_category( $product->get_id() );
-
-	if ( $primary instanceof WP_Term ) {
-		$ancestors = array_reverse( get_ancestors( $primary->term_id, 'product_cat' ) );
-
-		foreach ( $ancestors as $ancestor_id ) {
-			$ancestor = get_term( (int) $ancestor_id, 'product_cat' );
-
-			if ( ! $ancestor instanceof WP_Term || is_wp_error( $ancestor ) ) {
-				continue;
-			}
-
-			$link = get_term_link( $ancestor );
-
-			if ( is_wp_error( $link ) ) {
-				continue;
-			}
-
-			$items[] = array(
-				'name' => $ancestor->name,
-				'url'  => $link,
-			);
-		}
-
-		$primary_link = get_term_link( $primary );
-
-		if ( ! is_wp_error( $primary_link ) ) {
-			$items[] = array(
-				'name' => $primary->name,
-				'url'  => $primary_link,
-			);
-		}
-	}
+	$items = drbotax_catalog_breadcrumb_items( drbotax_product_primary_category( $product->get_id() ) );
 
 	$items[] = array(
 		'name' => $product->get_name(),

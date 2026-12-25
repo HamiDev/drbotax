@@ -1,13 +1,13 @@
 <?php
 /**
- * Visible product breadcrumb trail.
+ * Visible catalog and product breadcrumb trail.
  *
  * @package Drbotax
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$drbotax_crumbs = function_exists( 'drbotax_product_breadcrumb_items' ) ? drbotax_product_breadcrumb_items() : array();
+$drbotax_crumbs = $args['items'] ?? drbotax_product_breadcrumb_items();
 
 if ( empty( $drbotax_crumbs ) ) {
 	return;

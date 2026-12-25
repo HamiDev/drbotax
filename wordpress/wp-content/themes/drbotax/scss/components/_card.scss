@@ -1,3 +1,5 @@
+@use "../abstracts/breakpoints" as bp;
+
 .product-card {
   display: flex;
   flex-direction: column;
@@ -37,7 +39,11 @@
   flex-grow: 1;
   gap: var(--space-s);
   margin: 0;
-  padding: var(--space-s) var(--space-m) var(--space-m);
+  padding: var(--space-xs) var(--space-s) var(--space-s);
+
+  @include bp.narrow {
+    padding: var(--space-s) var(--space-m) var(--space-m);
+  }
 }
 
 .product-card__title {

@@ -1,9 +1,5 @@
-@use "../abstracts/breakpoints" as bp;
-
 .site-main--product {
-  padding-block-start: var(--space-m);
-  padding-block-end: 0;
-  // background: color-mix(in srgb, var(--color-line) 28%, var(--color-paper));
+  padding-block: 0;
 }
 
 .product-page {
@@ -14,10 +10,4 @@
 
 .product-page .woocommerce-notices-wrapper:empty {
   display: none;
-}
-
-@include bp.narrow {
-  .site-main--product {
-    padding-block-start: var(--space-l);
-  }
 }
