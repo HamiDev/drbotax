@@ -135,6 +135,7 @@ return array(
 		'Password'                     => 'رمز عبور',
 		'Pay in installments with DigiPay' => 'خرید اقساطی با دیجی‌پی',
 		'Pay in installments with Snapp Pay' => 'خرید اقساطی با اسنپ پی',
+		'4 installments of %s with Snapp Pay' => '۴ قسط %s با اسنپ پی',
 		'Phone'                        => 'تلفن',
 		'Pill'                         => 'کپسولی',
 		'Previous'                     => 'قبلی',

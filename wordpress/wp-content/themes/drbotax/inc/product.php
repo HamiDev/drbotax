@@ -160,6 +160,13 @@ function drbotax_product_purchase() {
 }
 
 /**
+ * Render the buy bar price and installment details.
+ */
+function drbotax_product_buy_bar_price() {
+	get_template_part( 'template-parts/product/buy-bar-price' );
+}
+
+/**
  * Branded sale flash with the product discount percent.
  *
  * @param string     $html    Default flash markup.

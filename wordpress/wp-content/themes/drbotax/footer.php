@@ -9,7 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! drbotax_is_account_login() ) {
 	get_template_part( 'template-parts/footer/site-footer' );
-	get_template_part( 'template-parts/header/bottom-nav' );
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		get_template_part( 'template-parts/header/bottom-nav' );
+	}
 }
 wp_footer();
 ?>

@@ -190,15 +190,24 @@ function drbotax_enqueue_strip_banner_scripts() {
 }
 
 /**
- * Quantity stepper and gallery thumbnails on the single product page.
+ * Interactive assets for the single product page.
  */
 function drbotax_enqueue_product_scripts() {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 		return;
 	}
 
-	$qty_path    = get_template_directory() . '/assets/js/product-quantity.js';
-	$thumbs_path = get_template_directory() . '/assets/js/product-gallery-thumbs.js';
+	$qty_path     = get_template_directory() . '/assets/js/product-quantity.js';
+	$thumbs_path  = get_template_directory() . '/assets/js/product-gallery-thumbs.js';
+	$buy_bar_path = get_template_directory() . '/assets/js/product-buy-bar.js';
+
+	wp_enqueue_script(
+		'drbotax-product-buy-bar',
+		get_template_directory_uri() . '/assets/js/product-buy-bar.js',
+		array( 'jquery' ),
+		(string) filemtime( $buy_bar_path ),
+		true
+	);
 
 	wp_enqueue_script(
 		'drbotax-product-quantity',
