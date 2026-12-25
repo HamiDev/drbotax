@@ -807,7 +807,16 @@ a.site-footer__consult-phone {
 
 .site-footer__columns {
   display: grid;
-  gap: var(--space-l);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+.site-footer__brand,
+.site-footer__seals {
+  grid-column: 1/-1;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
 }
 
 .site-footer__column {
@@ -971,8 +980,12 @@ a.site-footer__consult-phone {
   .site-footer__support {
     padding: var(--space-m);
   }
-  .site-footer__columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .site-footer__brand,
+  .site-footer__seals {
+    grid-column: auto;
+    align-items: normal;
+    justify-items: normal;
+    text-align: start;
   }
 }
 @media (min-width: 64rem) {
@@ -1109,7 +1122,12 @@ a.site-footer__consult-phone {
 }
 
 .drbotax a.button--quiet,
-.drbotax button.button--quiet {
+.drbotax button.button--quiet,
+.drbotax a.button--quiet:visited,
+.drbotax a.button--quiet:hover,
+.drbotax button.button--quiet:hover,
+.drbotax a.button--quiet:focus-visible,
+.drbotax button.button--quiet:focus-visible {
   border-color: transparent;
   padding-inline: 0;
   background: transparent;
@@ -2548,7 +2566,7 @@ a.site-footer__consult-phone {
   }
 }
 .home-categories {
-  padding-block: 0 var(--space-2xl);
+  padding-block: 0 var(--space-xl);
 }
 
 .home-categories__frame {
@@ -5630,7 +5648,7 @@ body.is-shop-filters-open {
   flex-wrap: nowrap;
   gap: var(--product-thumb-gap);
   margin: 0;
-  padding: var(--space-s);
+  padding: var(--space-xs) !important;
   list-style: none;
   border-block-start: var(--line-width) solid color-mix(in srgb, var(--color-line) 65%, transparent);
 }

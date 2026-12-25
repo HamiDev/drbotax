@@ -48,7 +48,19 @@
 					return;
 				}
 
-				button.addEventListener("click", function () {
+				button.addEventListener("click", function (event) {
+					if (wideQuery.matches) {
+						var panel = document.getElementById(button.getAttribute("aria-controls"));
+						var category = panel && panel.querySelector(".mega-menu__see-all");
+
+						if (category) {
+							window.location.assign(category.href);
+							return;
+						}
+					} else {
+						event.stopPropagation();
+					}
+
 					activateParent(root, parentId);
 				});
 

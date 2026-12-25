@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'wp', 'drbotax_shop_hooks' );
 add_action( 'woocommerce_product_query', 'drbotax_shop_sale_query' );
 add_action( 'woocommerce_product_query', 'drbotax_shop_category_query' );
+add_filter( 'posts_clauses', 'drbotax_shop_capture_filter_scope', PHP_INT_MAX, 2 );
 add_filter( 'loop_shop_columns', 'drbotax_shop_loop_columns' );
 add_filter( 'body_class', 'drbotax_shop_body_class' );
 
@@ -424,6 +425,51 @@ function drbotax_shop_filter_category_contains_chosen( array $node, array $chose
 }
 
 /**
+ * Reuse WooCommerce's product conditions without sorting or pagination.
+ */
+function drbotax_shop_capture_filter_scope( $clauses, $query ) {
+	global $wpdb;
+
+	if ( $query->is_main_query() && 'product_query' === $query->get( 'wc_query' ) ) {
+		$query->set( 'drbotax_filter_scope', "SELECT {$wpdb->posts}.ID FROM {$wpdb->posts} {$clauses['join']} WHERE 1=1 {$clauses['where']}" );
+	}
+
+	return $clauses;
+}
+
+/**
+ * Get the current archive's product ID subquery.
+ */
+function drbotax_shop_filter_scope() {
+	$query = class_exists( 'WC_Query' ) ? WC_Query::get_main_query() : null;
+	return $query instanceof WP_Query ? $query->get( 'drbotax_filter_scope' ) : '';
+}
+
+/**
+ * Share matching terms between the sidebar and mobile drawer.
+ */
+function drbotax_shop_filter_term_ids() {
+	global $wpdb;
+	static $ids = null;
+
+	if ( null === $ids ) {
+		$scope = drbotax_shop_filter_scope();
+		$ids   = array();
+		if ( $scope ) {
+			$terms = $wpdb->get_col(
+				"SELECT DISTINCT tt.term_id
+				FROM {$wpdb->term_taxonomy} AS tt
+				INNER JOIN {$wpdb->term_relationships} AS tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
+				WHERE tr.object_id IN ( {$scope} )"
+			);
+			$ids = array_fill_keys( $terms, true );
+		}
+	}
+
+	return $ids;
+}
+
+/**
  * Nested product category tree for the filter panel.
  *
  * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>
@@ -433,16 +479,17 @@ function drbotax_shop_filter_categories() {
 		return array();
 	}
 
-	return drbotax_prune_shop_filter_categories( drbotax_get_product_category_tree() );
+	return drbotax_prune_shop_filter_categories( drbotax_get_product_category_tree(), drbotax_shop_filter_term_ids() );
 }
 
 /**
  * Keep parents that still have children; drop empty leaves.
  *
  * @param array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}> $nodes Tree nodes.
+ * @param array<int, bool> $term_ids Matching term IDs.
  * @return array<int, array{term: WP_Term, thumbnail_id: int, children: array<int, mixed>}>
  */
-function drbotax_prune_shop_filter_categories( array $nodes ) {
+function drbotax_prune_shop_filter_categories( array $nodes, array $term_ids ) {
 	$default = (int) get_option( 'default_product_cat', 0 );
 	$kept    = array();
 
@@ -458,10 +505,10 @@ function drbotax_prune_shop_filter_categories( array $nodes ) {
 		$children = array();
 
 		if ( ! empty( $node['children'] ) && is_array( $node['children'] ) ) {
-			$children = drbotax_prune_shop_filter_categories( $node['children'] );
+			$children = drbotax_prune_shop_filter_categories( $node['children'], $term_ids );
 		}
 
-		if ( (int) $node['term']->count < 1 && empty( $children ) ) {
+		if ( ! isset( $term_ids[ $node['term']->term_id ] ) && empty( $children ) ) {
 			continue;
 		}
 
@@ -477,7 +524,7 @@ function drbotax_prune_shop_filter_categories( array $nodes ) {
 }
 
 /**
- * Global product attribute taxonomies with their terms.
+ * Product attribute taxonomies with matching terms.
  *
  * @return array<int, array{taxonomy: string, label: string, slug: string, terms: WP_Term[]}>
  */
@@ -486,7 +533,12 @@ function drbotax_shop_filter_attributes() {
 		return array();
 	}
 
-	$groups = array();
+	$groups   = array();
+	$term_ids = drbotax_shop_filter_term_ids();
+
+	if ( empty( $term_ids ) ) {
+		return array();
+	}
 
 	foreach ( wc_get_attribute_taxonomies() as $attribute ) {
 		$taxonomy = wc_attribute_taxonomy_name( $attribute->attribute_name );
@@ -498,7 +550,8 @@ function drbotax_shop_filter_attributes() {
 		$terms = get_terms(
 			array(
 				'taxonomy'   => $taxonomy,
-				'hide_empty' => true,
+				'include'    => array_keys( $term_ids ),
+				'hide_empty' => false,
 			)
 		);
 
@@ -520,18 +573,22 @@ function drbotax_shop_filter_attributes() {
 /**
  * Catalog price bounds for the price filter form.
  *
- * @return array{min: float, max: float, current_min: float, current_max: float}
+ * @return array{min: float, max: float, current_min: float, current_max: float, step: float, available: bool}
  */
 function drbotax_shop_price_range() {
 	global $wpdb;
+	static $row = null;
 
 	$min = 0.0;
 	$max = 0.0;
 
-	if ( isset( $wpdb ) && $wpdb instanceof wpdb ) {
+	$scope = drbotax_shop_filter_scope();
+	if ( $scope ) {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Aggregate over WC lookup table.
-		$row = $wpdb->get_row(
-			"SELECT MIN( min_price ) AS min_price, MAX( max_price ) AS max_price FROM {$wpdb->wc_product_meta_lookup} WHERE min_price IS NOT NULL AND max_price IS NOT NULL AND max_price > 0"
+		$row = $row ?? $wpdb->get_row(
+			"SELECT MIN( min_price ) AS min_price, MAX( max_price ) AS max_price
+			FROM {$wpdb->wc_product_meta_lookup}
+			WHERE product_id IN ( {$scope} ) AND min_price IS NOT NULL AND max_price > 0"
 		);
 
 		if ( $row ) {
@@ -553,8 +610,10 @@ function drbotax_shop_price_range() {
 	$current_max = isset( $_GET['max_price'] ) ? (float) wp_unslash( $_GET['max_price'] ) : $max;
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-	$current_min = max( $min, min( $current_min, $max ) );
-	$current_max = max( $min, min( $current_max, $max ) );
+	$current_min = max( 0, $current_min );
+	$current_max = max( 0, $current_max );
+	$min         = min( $min, $current_min );
+	$max         = max( $max, $current_max );
 
 	if ( $current_min > $current_max ) {
 		$current_min = $min;
@@ -562,6 +621,7 @@ function drbotax_shop_price_range() {
 	}
 
 	return array(
+		'available'   => ! empty( $row->max_price ),
 		'min'         => $min,
 		'max'         => $max,
 		'current_min' => $current_min,

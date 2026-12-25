@@ -75,7 +75,12 @@
 }
 
 .drbotax a.button--quiet,
-.drbotax button.button--quiet {
+.drbotax button.button--quiet,
+.drbotax a.button--quiet:visited,
+.drbotax a.button--quiet:hover,
+.drbotax button.button--quiet:hover,
+.drbotax a.button--quiet:focus-visible,
+.drbotax button.button--quiet:focus-visible {
   border-color: transparent;
   padding-inline: 0;
   background: transparent;

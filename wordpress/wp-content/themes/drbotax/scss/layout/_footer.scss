@@ -129,7 +129,16 @@ a.site-footer__consult-phone {
 
 .site-footer__columns {
   display: grid;
-  gap: var(--space-l);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+.site-footer__brand,
+.site-footer__seals {
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
 }
 
 .site-footer__column {
@@ -307,8 +316,12 @@ a.site-footer__consult-phone {
     padding: var(--space-m);
   }
 
-  .site-footer__columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .site-footer__brand,
+  .site-footer__seals {
+    grid-column: auto;
+    align-items: normal;
+    justify-items: normal;
+    text-align: start;
   }
 }
 

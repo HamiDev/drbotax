@@ -170,7 +170,7 @@
   flex-wrap: nowrap;
   gap: var(--product-thumb-gap);
   margin: 0;
-  padding: var(--space-s);
+  padding: var(--space-xs) !important;
   list-style: none;
   border-block-start: var(--line-width) solid color-mix(in srgb, var(--color-line) 65%, transparent);
 }

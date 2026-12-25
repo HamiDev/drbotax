@@ -496,6 +496,11 @@ function drbotax_get_header_category_links() {
 function drbotax_get_home_product_categories() {
 	$categories = array();
 	$tree       = drbotax_get_product_category_tree();
+	$default    = (int) get_option( 'default_product_cat', 0 );
+
+	if ( $default ) {
+		$tree = drbotax_exclude_menu_category( $tree, $default );
+	}
 
 	drbotax_collect_home_product_categories( $tree, $categories );
 
